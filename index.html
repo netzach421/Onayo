@@ -1401,7 +1401,7 @@ function renderGroup(){
   $('#gv').style.setProperty('--ac',acOf(g));
   $('#gName').textContent=g.name||'이름 없는 모임';$('#gDescT').textContent=g.desc||'';
   const mem=membersOf(gcur),hn=nickOf(g.host)||acct(g.host);
-  $('#gInfo').textContent=`멤버 ${mem.length}명`+(hn?' · 주최 '+hn:isGroupMine(gcur)?' · 주최 '+(savedName()||''):'');
+  $('#gInfo').textContent=`멤버 ${mem.length}명`;
   $('#gCodeT').textContent=codeOf(gcur);
   const gmine=isGroupMine(gcur);if(gmine&&!needPin())unlocked[gcur]=true;const gopen=!!unlocked[gcur];
   $('#gHostBtn').classList.toggle('hidden',!gmine||gopen);
