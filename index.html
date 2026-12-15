@@ -1182,7 +1182,7 @@ function renderPoll(){
   $('#pBody').classList.toggle('hidden',!P);
   if(!P){$('#pTitle').textContent=loaded?'날짜 조율을 찾을 수 없어요':'불러오는 중…';for(const s of ['#pRange','#pDescT','#pHostT'])$(s).textContent='';$('#pDel').classList.add('hidden');return}
   $('#pv').style.setProperty('--ac',acOf(P.grp&&groups[P.grp]||P));
-  $('#pCodePill').classList.toggle('hidden',!!P.grp);if(P.grp)hideCode('p');
+  $('#pCodePill').classList.toggle('hidden',!!P.grp);$('#pShare').classList.toggle('hidden',!!P.grp);if(P.grp)hideCode('p');
   const gb=P.grp&&groups[P.grp];$('#pBack').href=gb?'#'+P.grp:'#dates';$('#pBack').textContent=gb?'← '+(gb.name||'모임'):'← 날짜 조율';
   $('#pTitle').textContent=P.title||'제목 없음';
   $('#pRange').textContent=rangeText(P);
