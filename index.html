@@ -340,6 +340,7 @@ textarea{resize:vertical}
 .s-yes .tag{color:var(--ac)}
 .pi .acct{font-size:13px;margin-top:1px}
 .x{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:18px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.yn .btn{width:100%;margin:0}.yn .no{background:var(--line);color:var(--mute)}.yn .yes{background:var(--ac);color:#fff}
 </style>
 <section class="wrap two" id="twoSec">
 <form id="rsvp" class="card" novalidate>
@@ -347,7 +348,7 @@ textarea{resize:vertical}
 <div id="rFields">
 <h3>오실 건가요?</h3>
 <div class="seg" role="radiogroup" aria-label="참석 여부" id="seg"><button type="button" role="radio" data-s="yes">갈게요</button><button type="button" role="radio" data-s="maybe">아마도</button><button type="button" role="radio" data-s="no">못 가요</button></div>
-<label>이름<input id="rName" maxlength="30" autocomplete="name" placeholder="다른 손님에게 보일 이름"></label>
+<input type="hidden" id="rName">
 <div class="lab" id="plusWrap">함께 오는 사람<div class="step"><button type="button" id="minus" aria-label="한 명 빼기">−</button><output id="rPlus">0</output><button type="button" id="plus" aria-label="한 명 더하기">+</button><span class="note">명</span></div></div>
 <label>한마디 (선택)<textarea id="rNote" rows="3" maxlength="200" placeholder="축하 메시지나 전할 말"></textarea></label>
 <button class="btn big" id="rSubmit">답장 보내기</button>
@@ -499,7 +500,7 @@ textarea{resize:vertical}
 </div></section>
 <section class="wrap pBody" id="gBody">
 <p class="note hidden" id="gKicked">주최자가 이 모임에서 내보냈어요.</p>
-<div id="gJoin" class="card hidden"><h3>이 모임에 참여할까요?</h3><div class="meBar"><label>내 이름<input id="gJoinName" maxlength="30" autocomplete="name" placeholder="멤버들에게 보일 이름"></label></div><button type="button" class="btn big" id="gJoinBtn">참여하기</button><p class="note" id="gJoinMsg"></p></div>
+<div id="gJoin" class="card hidden"><h3>이 모임에 들어갈까요?</h3><div class="yn"><button type="button" class="btn big no" id="gJoinNo">아니요</button><button type="button" class="btn big yes" id="gJoinBtn">네</button></div><p class="note" id="gJoinMsg"></p></div>
 <div class="gHead"><h3>다음 모임</h3><button type="button" class="btn" id="gNew">+ 다음 모임 날짜 정하기</button></div>
 <div id="gRounds" class="grid g1"></div>
 <details id="gPast" class="card hidden"><summary>지난 모임<small id="gPastN"></small></summary><ul id="gPastList"></ul></details>
@@ -656,7 +657,7 @@ const $=s=>document.querySelector(s);
 let lang='ko';try{lang=localStorage.getItem('onayo-lang')||'ko'}catch(e){}
 const WDE={'일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat'};
 const MONE=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const I18N={
+const I18N={'이 모임에 들어갈까요?':'Join this group?','아니요':'No','네':'Yes',
 '월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun','참여 코드':'Join code','참여 코드 6자리':'6-character join code','입장':'Go','멤버 관리':'Members','내보내기':'Remove','정말 내보낼까요?':'Remove?','내보낼 멤버가 없어요.':'No members to remove.','주최자가 이 모임에서 내보냈어요.':'The host removed you from this group.','주최자가 이 날짜 조율에서 내보내서 칠할 수 없어요.':'The host removed you from this poll.','내 일정':'My schedule','내 캘린더에 추가':'Add to my calendar','내 캘린더에 보낼 다가오는 일정이 없어요.':'No upcoming plans to export.','캘린더 보내기는 웹사이트 버전에서 돼요.':'Calendar export works on the website version.','캘린더 파일을 만들지 못했어요.':'Could not create the calendar file.','새 행사':'New event','새 날짜 조율':'New poll','새 모임':'New group','다가오는 일정':'Upcoming','이 날은 일정이 없어요.':'Nothing on this day.','다가오는 일정이 없어요.':'Nothing upcoming.','이전 달':'Previous month','다음 달':'Next month','다음 모임':'Next','로그인하지 않고 쓰는 사람만 정해요. 구글로 로그인하면 필요 없어요.':'Only for guests. Not needed when signed in with Google.','멤버 모두 보기':'Show all members','내가 고른 시간':'My picks','아직 고른 시간이 없어요.':'Nothing picked yet.','내 시간표':'My timetable','수정을 누르고 칸을 누르거나 쭉 문질러서 안 되는 시간(×)을 칠하세요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap Edit, then tap or drag to mark busy times (×). Repeats every week.','완료':'Done','새 날짜 조율':'New date poll','빈 칸을 누르거나 쭉 문질러서 안 되는 시간(×)을 칠하고, 완료를 눌러 저장하세요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap or drag to mark busy times (×), then tap Done. Repeats every week.','이전 주':'Previous week','다음 주':'Next week','종일':'All day','빈 칸을 누르면 안 되는 시간(×)이 돼요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap empty slots to mark busy (×). Repeats every week.','안 되는 시간을 날짜 조율·모임에 표시하기':'Show my busy times in polls & groups','켜면 칠할 때 내 안 되는 시간이 회색 ×로 보이고, 다른 멤버도 결과에서 볼 수 있어요.':'When on, your busy times show as gray × while painting, and members can see them in results.','저장했어요.':'Saved.','저장하지 못했어요.':"Couldn't save.",'로그인해야 저장돼요.':'Sign in to save.','진짜 안됨':'Really busy','안됨':'Busy','주최자 메뉴':'Host menu','모임 수정':'Edit group','날짜 조율 수정':'Edit poll','이 행사 설정':'Event settings','이 날짜 조율 설정':'Poll settings','이 모임 설정':'Group settings','주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'As the host, delete it from the host menu instead.','아직 참여하지 않았어요.':"You haven't joined yet.",'그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.':'Nothing found with that code.','해당하는 사람이 없어요.':'No one here.','+ 새 행사':'+ New event','+ 날짜 조율':'+ New poll','+ 새 모임':'+ New group','+ 다음 모임 날짜 정하기':'+ Pick next date',
 '행사':'Events','날짜 조율':'Dates','날짜 정하기':'Dates','모임':'Groups','전체':'All','내가 만든':'Mine','내가 답한':'Answered',
 '← 날짜 조율':'← Dates','← 행사':'← Events','← 모임':'← Groups',
@@ -844,6 +845,7 @@ const clampP=v=>Math.max(0,Math.min(20,v|0));
 function countFor(id){let p=0,m=0,n=0;for(const u in rs){const r=rOf(u,id);if(!r)continue;if(r.s==='yes')p+=1+clampP(r.p);else if(r.s==='maybe')m++;else n++}return{p,m,n}}
 function savedName(){try{return localStorage.getItem('onayo-name')||''}catch(e){return ''}}
 function nickOf(u){const v=users&&users[u]&&users[u].nick;return typeof v==='string'&&v.trim()?v.trim().slice(0,30):''}
+function myNick(){return (nickOf(me)||savedName()||acct(me)||'이름 없음').slice(0,30)}
 function nm(u,stored,fb){return nickOf(u)||(stored?String(stored):'')||fb}
 async function saveNick(n){if(!db||!me)return;try{await db.doc('users/'+me).set({...(users[me]||{}),nick:n.slice(0,30)});users={...users,[me]:{...(users[me]||{}),nick:n.slice(0,30)}};rerender()}catch(e){}}
 
@@ -957,7 +959,7 @@ function route(){
   if(!isG)gcur=null;
   if(TABS.includes(h)){cur=null;pcur=null;$('#home').classList.remove('hidden');renderHome();requestAnimationFrame(()=>goTab(h,false))}
   else if(isG){
-    cur=null;pcur=null;markSeen(h);if(gcur!==h){gcur=h;$('#gCodeBox').classList.add('hidden');$('#gCodeBtn').classList.remove('hidden');$('#gShareMsg').textContent='';$('#gJoinMsg').textContent='';$('#gJoinName').value=''}
+    cur=null;pcur=null;markSeen(h);if(gcur!==h){gcur=h;$('#gCodeBox').classList.add('hidden');$('#gCodeBtn').classList.remove('hidden');$('#gShareMsg').textContent='';$('#gJoinMsg').textContent=''}
     $('#gv').classList.remove('hidden');renderGroup();window.scrollTo(0,0);
   }else if(/^e[a-z0-9]{4,}$/.test(h)){
     pcur=null;
@@ -991,7 +993,7 @@ $('#rCancel').addEventListener('click',()=>{editMode=false;dirty=false;$('#rMsg'
 $('#rsvp').addEventListener('submit',async ev=>{
   ev.preventDefault();const msg=t=>{$('#rMsg').textContent=t};
   if(!db||!me){msg('로그인한 상태에서만 답할 수 있어요.');return}
-  const n=$('#rName').value.trim();if(!n){msg('이름을 적어 주세요.');$('#rName').focus();return}
+  const n=myNick();
   const btn=$('#rSubmit');btn.disabled=true;msg('보내는 중…');
   try{
     const ref=db.doc('rsvps/'+me);const s=await ref.get();
@@ -1286,7 +1288,7 @@ function queueSave(){clearTimeout(saveT);saveT=setTimeout(savePoll,700)}
 async function savePoll(){
   const msg=t=>{$('#pSave').textContent=t};
   if(!db||!me){msg('로그인해야 저장돼요.');return}
-  const n=$('#pName').value.trim()||myPollName();
+  const n=myNick();
   if(kickedOf(polls[pcur]).includes(me)){msg('주최자가 이 날짜 조율에서 내보내서 칠할 수 없어요.');return}
   if(saving){saveAgain=true;return}
   saving=true;msg('저장하는 중…');const id=pcur;
@@ -1408,7 +1410,6 @@ function renderGroup(){
   const joined=isMember(gcur),kickedMe=!!(me&&kickedOf(g).includes(me));
   $('#gJoin').classList.toggle('hidden',joined||kickedMe);
   $('#gKicked').classList.toggle('hidden',!kickedMe);
-  if(!joined&&!$('#gJoinName').value)$('#gJoinName').value=savedName();
   $('#gLeave').classList.toggle('hidden',!(me&&memOf(me,gcur)&&!isGroupMine(gcur)));
   $('#gNew').classList.toggle('hidden',!(isGroupMine(gcur)||owner));
   const rs=roundsOf(gcur),live=rs.filter(([,P])=>pollState(P)!=='past').sort((a,b)=>(pollState(b[1])==='today')-(pollState(a[1])==='today')),past=rs.filter(([,P])=>pollState(P)==='past');
@@ -1422,12 +1423,12 @@ function renderGroup(){
 async function editDoc(col,field,uid,fn){const ref=db.doc(col+'/'+uid);const s=await ref.get();const o={...(s.exists&&obj(s.data()&&s.data()[field])||{})};fn(o);await ref.set({[field]:o});return o}
 async function editMem(uid,fn){const g=await editDoc('gmem','g',uid,fn);gm={...gm,[uid]:g};rebuildGroups();rerender()}
 
+$('#gJoinNo').addEventListener('click',()=>{location.hash='#groups'});
 $('#gJoinBtn').addEventListener('click',async()=>{
-  const n=$('#gJoinName').value.trim(),m=x=>{$('#gJoinMsg').textContent=x};
-  if(!n){m('이름을 적어 주세요.');sfx.err();return}
+  const n=myNick(),m=x=>{$('#gJoinMsg').textContent=x};
   if(!db||!me){m('로그인해야 참여할 수 있어요.');return}
   $('#gJoinBtn').disabled=true;
-  try{await editMem(me,g=>{g[gcur]={n:n.slice(0,30),at:Date.now()}});try{localStorage.setItem('onayo-name',n)}catch(e){}m('');sfx.chime()}
+  try{await editMem(me,g=>{g[gcur]={n:n.slice(0,30),at:Date.now()}});m('');sfx.chime()}
   catch(e){m('참여하지 못했어요. 잠시 후 다시 시도해 주세요.');sfx.err()}
   finally{$('#gJoinBtn').disabled=false}
 });
