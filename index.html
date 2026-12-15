@@ -120,6 +120,7 @@ button{cursor:pointer}
 .gCode b{font-size:20px;letter-spacing:.12em;background:rgba(0,0,0,.18);padding:2px 10px;border-radius:10px}
 .gCode button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:700}
 .codeBar{display:flex;gap:8px;margin-bottom:18px;max-width:440px}
+#codeMsg:empty{display:none}
 .codeBar input{flex:1;padding:12px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);letter-spacing:.1em;text-transform:uppercase}
 .codeBar input:focus{border-color:var(--ac);outline:0}
 #gLeave{justify-self:start}
@@ -128,6 +129,8 @@ button{cursor:pointer}
 <main id="home" class="wrap">
 <section class="hero" id="hero"><div><div class="todayRow"><p class="today" id="today"></p><button type="button" id="setBtn" class="snd" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><h1>초대하고,<br>누가 <em>오나요</em>?</h1></div><button id="newBtn" class="btn hidden" type="button">+ 새 행사</button></section>
 <div class="switch" id="hnav" role="tablist" aria-label="메뉴"><span class="knob" id="knob"></span><button type="button" role="tab" data-t="events">행사<small id="cEv"></small></button><button type="button" role="tab" data-t="dates">날짜 정하기<small id="cPo"></small></button><button type="button" role="tab" data-t="groups">모임<small id="cGr"></small></button></div>
+<form class="codeBar" id="codeForm" novalidate><input id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="참여 코드 6자리" aria-label="참여 코드"><button class="btn">들어가기</button></form>
+<p class="note" id="codeMsg" style="margin:-10px 0 14px"></p>
 <div class="pager2" id="pager">
 <div id="evSec" class="pane">
 <div class="tabs" id="tabs" role="tablist" aria-label="행사 보기"><button type="button" role="tab" data-f="all" aria-selected="true">전체</button><button type="button" role="tab" data-f="mine" aria-selected="false">내가 만든</button><button type="button" role="tab" data-f="ans" aria-selected="false">내가 답한</button></div>
@@ -139,8 +142,6 @@ button{cursor:pointer}
 <div id="plist" class="grid"></div>
 </div>
 <div id="gSec" class="pane">
-<form class="codeBar" id="codeForm" novalidate><input id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="참여 코드 6자리" aria-label="참여 코드"><button class="btn">들어가기</button></form>
-<p class="note" id="codeMsg" style="margin:-8px 0 14px"></p>
 <p id="gstatus" class="note"></p>
 <div id="glist" class="grid"></div>
 </div>
@@ -177,7 +178,8 @@ button{cursor:pointer}
 .legend i{width:120px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--ac))}
 .lgAll{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 2.5px var(--ink);margin-left:12px}
 .pSaveMsg:empty{display:none}.pSaveMsg{font-weight:700;color:var(--ac)}
-#pLeave{justify-self:start}
+.iBtns .btn{margin-top:8px}
+#iNote:empty{display:none}
 .pDetail p{margin-top:8px;overflow-wrap:anywhere}.pDetail .btn{margin-top:14px}
 .ok.no{background:var(--mute)}
 .pDetail .ok{margin:0 6px 0 0}
@@ -185,9 +187,9 @@ button{cursor:pointer}
 </style>
 <main id="pv" class="hidden">
 <section class="evHero"><div class="wrap">
-<a href="#dates" class="back" id="pBack">← 날짜 정하기</a>
+<a href="#dates" class="back" id="pBack">← 날짜 정하기</a><button type="button" class="itemGear" id="pGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <h2 id="pTitle"></h2><p id="pRange" class="pRange"></p><p id="pDescT"></p><p id="pHostT" class="eHost"></p>
-<div class="ownerRow"><button id="pHostBtn" type="button" class="hidden">주최자 메뉴 열기</button><button id="pShare" type="button" class="iconBtn" aria-label="이 날짜 조율 링크 공유" title="링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="pFixEdit" type="button" class="hidden">확정 수정</button><button id="pDel" type="button" class="hidden">삭제</button><button id="pLock" type="button" class="hidden">잠그기</button><span class="hint" id="pShareMsg"></span></div>
+<div class="ownerRow"><button id="pHostBtn" type="button" class="hidden">주최자 메뉴 열기</button><button id="pCodeBtn" type="button">참여 코드 보기</button><span id="pCodeBox" class="gCode hidden"><b id="pCodeT"></b><button type="button" id="pCodeCopy">복사</button><button type="button" id="pCodeClose">닫기</button></span><button id="pShare" type="button" class="iconBtn" aria-label="이 날짜 조율 링크 공유" title="링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="pFixEdit" type="button" class="hidden">확정 수정</button><button id="pDel" type="button" class="hidden">삭제</button><button id="pLock" type="button" class="hidden">잠그기</button><span class="hint" id="pShareMsg"></span></div>
 </div></section>
 <section class="wrap pBody" id="pBody">
 <div class="seg pmode" id="pMode" role="radiogroup" aria-label="보기"><button type="button" role="radio" data-m="me">내 시간 칠하기</button><button type="button" role="radio" data-m="all">모두의 결과</button></div>
@@ -200,7 +202,6 @@ button{cursor:pointer}
 <div id="pDetail" class="card pDetail hidden"></div>
 <p class="note pSaveMsg" id="pSave"></p>
 <div class="card" id="pPeople"></div>
-<button type="button" class="btn ghost hidden" id="pLeave">이 날짜 조율에서 나가기</button>
 </section>
 </main>
 
@@ -212,6 +213,9 @@ button{cursor:pointer}
 #eWhen{font-size:clamp(19px,2.6vw,24px);font-weight:700}
 #ePlace{font-size:18px;margin-top:4px;opacity:.92}
 #ePlace:empty{display:none}
+.evHero .wrap{position:relative}
+.itemGear{position:absolute;top:2px;right:20px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.itemGear svg{width:19px;height:19px}
 .iconBtn{width:44px;padding:0!important;display:grid;place-items:center}
 .iconBtn svg{width:20px;height:20px}
 #shareMsg{font-size:14px;align-self:center}
@@ -230,10 +234,10 @@ button{cursor:pointer}
 </style>
 <main id="ev" class="hidden">
 <section class="evHero"><div class="wrap">
-<a href="#" class="back">← 모든 행사</a>
+<a href="#" class="back">← 모든 행사</a><button type="button" class="itemGear" id="evGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <div class="evTop" id="evTop"><div><h2 id="eTitle"></h2><p id="eWhen"></p><p id="ePlace"></p><p id="eHost" class="eHost"></p></div></div>
 <p id="eDesc"></p>
-<div class="ownerRow hidden" id="ownerRow"><button id="hostBtn" type="button">주최자 메뉴 열기</button><button id="shareBtn" type="button" class="iconBtn" aria-label="이 행사 링크 공유" title="이 행사 링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="editBtn" type="button" class="hidden">수정</button><button id="delBtn" type="button" class="hidden">삭제</button><button id="lockBtn" type="button" class="hidden">잠그기</button><span class="hint" id="shareMsg"></span></div>
+<div class="ownerRow hidden" id="ownerRow"><button id="hostBtn" type="button">주최자 메뉴 열기</button><button id="eCodeBtn" type="button">참여 코드 보기</button><span id="eCodeBox" class="gCode hidden"><b id="eCodeT"></b><button type="button" id="eCodeCopy">복사</button><button type="button" id="eCodeClose">닫기</button></span><button id="shareBtn" type="button" class="iconBtn" aria-label="이 행사 링크 공유" title="이 행사 링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="editBtn" type="button" class="hidden">수정</button><button id="delBtn" type="button" class="hidden">삭제</button><button id="lockBtn" type="button" class="hidden">잠그기</button><span class="hint" id="shareMsg"></span></div>
 <div class="ownerRow hidden" id="adminRow"><button id="adminDel" type="button">관리자 삭제</button><span class="hint">사이트 관리자에게만 보여요</span></div>
 </div></section>
 
@@ -261,9 +265,11 @@ textarea{resize:vertical}
 .big{width:100%;min-height:52px;font-size:17px;background:var(--ac);color:#fff;margin-top:4px}
 #rMsg{margin-top:10px}
 .counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
-.counts div{background:var(--bg);border-radius:18px;padding:14px 16px}
+.counts .cf{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:box-shadow .15s}
+.counts .cf.on{box-shadow:inset 0 0 0 2.5px var(--ac)}
+.counts>*{background:var(--bg);border-radius:18px;padding:14px 16px}
 .counts b{display:block;font-size:34px;font-weight:900;line-height:1.1}
-.counts div:first-child b{color:var(--ac)}
+.counts>:first-child b{color:var(--ac)}
 .counts span{font-size:13px;color:var(--mute)}
 .person{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
 .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--ac);color:#fff}
@@ -278,7 +284,7 @@ textarea{resize:vertical}
 </style>
 <section class="wrap two" id="twoSec">
 <form id="rsvp" class="card" novalidate>
-<div id="doneBox" class="hidden"><span class="ok">답장 완료</span><h3 id="doneName"></h3><p id="doneTxt"></p><button type="button" class="btn ghost wide" id="editR">답장 고치기</button><button type="button" class="btn ghost wide" id="leaveEv">이 행사에서 나가기</button></div>
+<div id="doneBox" class="hidden"><span class="ok">답장 완료</span><h3 id="doneName"></h3><p id="doneTxt"></p><button type="button" class="btn ghost wide" id="editR">답장 고치기</button></div>
 <div id="rFields">
 <h3>오실 건가요?</h3>
 <div class="seg" role="radiogroup" aria-label="참석 여부" id="seg"><button type="button" role="radio" data-s="yes">갈게요</button><button type="button" role="radio" data-s="maybe">아마도</button><button type="button" role="radio" data-s="no">못 가요</button></div>
@@ -311,15 +317,23 @@ textarea{resize:vertical}
 <div class="row"><label>날짜<input type="date" id="fDate"></label><label>시간<input type="time" id="fTime" step="600"></label></div>
 <label>장소<input id="fPlace" maxlength="80" placeholder="예: 우리 집"></label>
 <label>안내 문구<textarea id="fDesc" rows="4" maxlength="600" placeholder="준비물, 주차, 드레스코드 같은 안내"></textarea></label>
-<div class="lab">누가 볼 수 있나요<div class="seg vis" id="fVis" role="radiogroup" aria-label="공개 범위"><button type="button" role="radio" data-v="all">누구나</button><button type="button" role="radio" data-v="link">링크 받은 사람만</button></div><span class="note" id="visNote" style="font-weight:400"></span></div>
+<div class="lab hidden">누가 볼 수 있나요<div class="seg vis" id="fVis" role="radiogroup" aria-label="공개 범위"><button type="button" role="radio" data-v="all">누구나</button><button type="button" role="radio" data-v="link">링크 받은 사람만</button></div><span class="note" id="visNote" style="font-weight:400"></span></div>
 <label class="chk"><input type="checkbox" id="fHide"> 주최자만 멤버 보기</label>
 <div class="lab">강조색<div class="swatches" id="sw" role="radiogroup" aria-label="강조색"></div></div>
-<label><span id="fPinLab">주최자 비밀번호 (숫자 4자리)</span><input id="fPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="수정·삭제할 때 필요해요"></label>
+<label id="fPinWrap"><span id="fPinLab">주최자 비밀번호 (숫자 4자리)</span><input id="fPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="수정·삭제할 때 필요해요"></label>
 <p id="fMsg" class="note"></p>
 <div class="actions"><button type="button" id="mCancel" class="btn ghost">취소</button><button class="btn" id="fSave">저장</button></div>
 </form>
 </div>
 
+<div id="itemModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="iT">
+<div class="sheet">
+<h3 id="iT">설정</h3>
+<p class="note" id="iNote"></p>
+<div class="iBtns"><button type="button" class="btn ghost wide hidden" id="leaveEv">이 행사에서 나가기</button><button type="button" class="btn ghost wide hidden" id="pLeave">이 날짜 조율에서 나가기</button><button type="button" class="btn ghost wide hidden" id="gLeave">모임 나가기</button></div>
+<div class="actions"><button type="button" class="btn" id="iClose">닫기</button></div>
+</div>
+</div>
 <div id="setModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sT">
 <form id="setForm" class="sheet" novalidate>
 <h3 id="sT">설정</h3>
@@ -345,7 +359,7 @@ textarea{resize:vertical}
 
 <main id="gv" class="hidden">
 <section class="evHero"><div class="wrap">
-<a href="#groups" class="back">← 모임</a>
+<a href="#groups" class="back">← 모임</a><button type="button" class="itemGear" id="gGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <h2 id="gName"></h2><p id="gDescT"></p><p id="gInfo" class="eHost"></p>
 <div class="gMemRow" id="gMemRow"></div>
 <div class="ownerRow"><button id="gHostBtn" type="button" class="hidden">주최자 메뉴 열기</button><button id="gCodeBtn" type="button">참여 코드 보기</button><span id="gCodeBox" class="gCode hidden"><b id="gCodeT"></b><button type="button" id="gCodeCopy">복사</button><button type="button" id="gCodeClose">닫기</button></span><button id="gShare" type="button" class="iconBtn" aria-label="모임 초대 링크 공유" title="초대 링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="gDel" type="button" class="hidden">모임 삭제</button><button id="gLock" type="button" class="hidden">잠그기</button><span class="hint" id="gShareMsg"></span></div>
@@ -355,7 +369,6 @@ textarea{resize:vertical}
 <div class="gHead"><h3>다음 모임</h3><button type="button" class="btn" id="gNew">+ 다음 모임 날짜 정하기</button></div>
 <div id="gRounds" class="grid g1"></div>
 <details id="gPast" class="card hidden"><summary>지난 모임<small id="gPastN"></small></summary><ul id="gPastList"></ul></details>
-<button type="button" class="btn ghost hidden" id="gLeave">모임 나가기</button>
 </section>
 </main>
 <div id="gModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gT">
@@ -363,7 +376,7 @@ textarea{resize:vertical}
 <h3 id="gT">새 모임 만들기</h3>
 <label>모임 이름<input id="gfName" maxlength="40" placeholder="예: 한국사 스터디"></label>
 <label>소개 (선택)<textarea id="gfDesc" rows="2" maxlength="200" placeholder="예: 매주 한 번 두 시간씩 모여요"></textarea></label>
-<label>주최자 비밀번호 (숫자 4자리)<input id="gfPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="모임 삭제할 때 필요해요"></label>
+<label id="gfPinWrap">주최자 비밀번호 (숫자 4자리)<input id="gfPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="모임 삭제할 때 필요해요"></label>
 <label>내 이름<input id="gfMe" maxlength="30" autocomplete="name" placeholder="멤버들에게 보일 이름"></label>
 <p id="gfMsg" class="note"></p>
 <div class="actions"><button type="button" id="gfCancel" class="btn ghost">취소</button><button class="btn" id="gfSave">만들기</button></div>
@@ -375,7 +388,7 @@ textarea{resize:vertical}
 <label>제목<input id="qTitle" maxlength="60" placeholder="예: 1월 모임 날짜 정하기"></label>
 <div class="row"><label>시작 날짜<input type="date" id="qStart"></label><label>끝 날짜<input type="date" id="qEnd"></label></div>
 <div class="row"><label>몇 시부터<select id="qFrom"></select></label><label>몇 시까지<select id="qTo"></select></label></div>
-<label>주최자 비밀번호 (숫자 4자리)<input id="qPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="확정 수정·삭제할 때 필요해요"></label>
+<label id="qPinWrap">주최자 비밀번호 (숫자 4자리)<input id="qPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="확정 수정·삭제할 때 필요해요"></label>
 <label>메모 (선택)<textarea id="qDesc" rows="2" maxlength="300" placeholder="예: 저녁 약속이라 오후만 골라 주세요"></textarea></label>
 <p id="qMsg" class="note"></p>
 <div class="actions"><button type="button" id="qCancel" class="btn ghost">취소</button><button class="btn" id="qSave">만들기</button></div>
@@ -427,6 +440,10 @@ const ADMIN_UID="EW6gxIcZSbP4y52NpBJWHejKdW33";
   const L=(ko,en)=>EN?en:ko;
   let resolveReady;const ready=new Promise(r=>resolveReady=r);
   let fdb=null,auth=null,uid=null,cu=null;
+  const why=e=>{const c=(e&&e.code)||'';return c.includes('unauthorized-domain')?L('Firebase 승인된 도메인에 '+location.hostname+' 을(를) 추가해야 해요.','Add '+location.hostname+' to Authorized domains.')
+    :c.includes('operation-not-allowed')||c.includes('admin-restricted')?L('Firebase Authentication에서 이 로그인 방법(Google/익명)을 켜야 해요.','Enable this sign-in method in Firebase Authentication.')
+    :c.includes('popup-blocked')?L('팝업이 막혔어요. 설정 > Safari > 팝업 차단을 끄고 다시 눌러 주세요.','Popup blocked. Allow popups and try again.')
+    :c.includes('network')?L('인터넷 연결을 확인해 주세요.','Check your connection.'):''};
   const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
   if(!window.firebase||String(FIREBASE_CONFIG.apiKey).includes('여기')){
     gate.classList.remove('hidden');msg.textContent=L('아직 Firebase 설정이 안 들어갔어요. 안내대로 FIREBASE_CONFIG를 채워 주세요.','Firebase is not set up yet. Fill in FIREBASE_CONFIG.');
@@ -442,9 +459,9 @@ const ADMIN_UID="EW6gxIcZSbP4y52NpBJWHejKdW33";
     document.getElementById('gLogin').onclick=async()=>{
       msg.textContent='';
       if(inApp){msg.textContent=L('카카오톡·인스타 안에서는 구글 로그인이 막혀요. 오른쪽 위 메뉴에서 ‘다른 브라우저로 열기’를 누르거나, 로그인 없이 계속하기를 눌러 주세요.','Google sign-in is blocked inside in-app browsers. Open in Safari/Chrome, or continue without signing in.');return}
-      try{await auth.signInWithPopup(prov())}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(prov());else if(e.code!=='auth/popup-closed-by-user')msg.textContent=L('로그인하지 못했어요. 사파리나 크롬으로 열어 주세요.','Could not sign in. Try Safari or Chrome.')}
+      try{await auth.signInWithPopup(prov())}catch(e){if(e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(prov());else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg.textContent=(why(e)||L('로그인하지 못했어요.','Could not sign in.'))+' ('+(e.code||e.message)+')'}
     };
-    document.getElementById('gAnon').onclick=async()=>{msg.textContent='';try{await auth.signInAnonymously()}catch(e){msg.textContent=L('시작하지 못했어요: ','Could not start: ')+(e.code||'')}};
+    document.getElementById('gAnon').onclick=async()=>{msg.textContent='';try{await auth.signInAnonymously()}catch(e){msg.textContent=(why(e)||L('시작하지 못했어요.','Could not start.'))+' ('+(e.code||e.message)+')'}};
     window.onayoLogout=()=>auth.signOut().then(()=>location.reload());
     window.onayoAccount={
       info:()=>({anon:!!(cu&&cu.isAnonymous),name:(cu&&cu.displayName)||''}),
@@ -472,7 +489,14 @@ const ADMIN_UID="EW6gxIcZSbP4y52NpBJWHejKdW33";
     id:async()=>uid,
     profiles:async ids=>{const out={};await Promise.all(ids.map(async id=>{try{const s=await fdb.doc('users/'+id).get();out[id]={name:(s.exists&&s.data().name)||''}}catch(e){out[id]={name:''}}}));return out}
   };
-  window.claude={use:async n=>{await ready;return n==='db'?fdb:n==='user'?userApi:null}};
+  /* 저장 실패 이유를 화면 아래에 잠깐 보여줘요 */
+  function showErr(e){const code=(e&&e.code)||String(e&&e.message||e);let t=document.getElementById('errToast');
+    if(!t){t=document.createElement('div');t.id='errToast';t.style.cssText='position:fixed;left:16px;right:16px;bottom:20px;z-index:99;padding:12px 14px;border-radius:14px;background:#111;color:#fff;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(t)}
+    const hint=/permission/.test(code)?L(' → Firebase 규칙이 제대로 게시 안 됐어요',' → Firestore rules not published'):'';
+    t.textContent=L('오류 코드: ','Error: ')+code+hint;clearTimeout(t._h);t._h=setTimeout(()=>t.remove(),9000)}
+  const wrapDoc=p=>{const d=fdb.doc(p);return{get:()=>d.get().catch(e=>{showErr(e);throw e}),set:v=>d.set(v).catch(e=>{showErr(e);throw e}),delete:()=>d.delete().catch(e=>{showErr(e);throw e})}};
+  const dbApi={doc:wrapDoc,collection:c=>({onSnapshot:(cb,err)=>fdb.collection(c).onSnapshot(cb,e=>{showErr(e);err&&err(e)})})};
+  window.claude={use:async n=>{await ready;return n==='db'?(fdb&&dbApi):n==='user'?userApi:null}};
 }
 </script>
 <script>
@@ -483,7 +507,7 @@ let lang='ko';try{lang=localStorage.getItem('onayo-lang')||'ko'}catch(e){}
 const WDE={'일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat'};
 const MONE=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const I18N={
-'월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun','+ 새 행사':'+ New event','+ 날짜 조율':'+ New poll','+ 새 모임':'+ New group','+ 다음 모임 날짜 정하기':'+ Pick next date',
+'월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun','이 행사 설정':'Event settings','이 날짜 조율 설정':'Poll settings','이 모임 설정':'Group settings','주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'As the host, delete it from the host menu instead.','아직 참여하지 않았어요.':"You haven't joined yet.",'그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.':'Nothing found with that code.','해당하는 사람이 없어요.':'No one here.','+ 새 행사':'+ New event','+ 날짜 조율':'+ New poll','+ 새 모임':'+ New group','+ 다음 모임 날짜 정하기':'+ Pick next date',
 '행사':'Events','날짜 정하기':'Dates','모임':'Groups','전체':'All','내가 만든':'Mine','내가 답한':'Answered',
 '← 날짜 정하기':'← Dates','← 모든 행사':'← All events','← 모임':'← Groups',
 '갈게요':'Going','아마도':'Maybe','못 가요':"Can't go",'못 와요':"Can't come",'참석 인원(동행 포함)':'Attending (incl. guests)',
@@ -520,7 +544,7 @@ const I18N={
 '행사 목록에 보여서 이 사이트에 들어온 사람은 누구나 볼 수 있어요.':'Shown in the list — anyone on this site can see it.','행사 목록에 안 보이고, 주최자가 보낸 링크로 들어온 사람만 볼 수 있어요.':'Hidden from the list — only people with the link can see it.',
 '링크를 복사했어요. 카톡이나 문자에 붙여 넣어 보내세요.':'Link copied. Paste it into a chat.','아래 링크를 길게 눌러 복사해 주세요.':'Press and hold the link below to copy.',
 '초대 링크를 복사했어요. 멤버들에게 보내면 링크로 들어와서 참여할 수 있어요.':'Invite link copied. Members can join from it.',
-'그 코드의 모임이 없어요. 다시 확인해 주세요.':'No group with that code.','코드 6자리를 넣어 주세요.':'Enter the 6-character code.',
+'그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.':'No group with that code.','코드 6자리를 넣어 주세요.':'Enter the 6-character code.',
 '이름을 적어 주세요.':'Please enter a name.','제목을 적어 주세요.':'Please enter a title.','모임 이름을 적어 주세요.':'Please enter a group name.','멤버들에게 보일 내 이름을 적어 주세요.':'Please enter your name.',
 '행사 이름과 날짜는 꼭 적어 주세요.':'Event name and date are required.','비밀번호는 숫자 4자리로 정해 주세요.':'PIN must be 4 digits.','수정·삭제할 때 쓸 숫자 4자리 비밀번호를 정해 주세요.':'Set a 4-digit PIN for editing.',
 '주최자 비밀번호를 숫자 4자리로 정해 주세요.':'Set a 4-digit host PIN.','끝 날짜가 시작 날짜보다 뒤여야 해요.':'End date must be after start date.','끝나는 시각이 시작 시각보다 뒤여야 해요.':'End time must be after start time.',
@@ -583,7 +607,9 @@ const ORD={yes:0,maybe:1,no:2};
 const WD=['일','월','화','수','목','금','토'];
 let U=null,db=null,me=null,owner=false,loaded=false,migrating=false;
 let legacy={},hosted={},events={},rs={},names={};
+let evFilt=null;
 let seen={};try{seen=JSON.parse(localStorage.getItem('onayo-seen')||'{}')||{}}catch(e){}
+function unSeen(id){delete seen[id];try{localStorage.setItem('onayo-seen',JSON.stringify(seen))}catch(e){}}
 function markSeen(id){seen[id]=Date.now();try{localStorage.setItem('onayo-seen',JSON.stringify(seen))}catch(e){}}
 const dotIf=(id,t)=>t&&t>(seen[id]||0)?'<span class="dot" aria-label="바뀐 내용이 있어요"></span>':'';
 const BASE=location.origin+location.pathname;
@@ -632,8 +658,8 @@ function setUpdate(){
 }
 function renderPast(){
   const td=ymd(today()),items=[];
-  for(const [id,e] of Object.entries(events)){if(pd(e.date)&&String(e.date)<td&&(e.vis!=='link'||isMine(id)||owner||(me&&rOf(me,id))))items.push([e.date,id,e.title||'행사'])}
-  for(const [id,P] of Object.entries(polls)){if(!P.grp&&pollState(P)==='past'){const fx=fixedOf(P).map(k=>k.split('_')[0]).sort();items.push([fx[fx.length-1]||P.end||'',id,P.title||'날짜 조율'])}}
+  for(const [id,e] of Object.entries(events)){if(pd(e.date)&&String(e.date)<td&&(isMine(id)||(me&&rOf(me,id))||seen[id]))items.push([e.date,id,e.title||'행사'])}
+  for(const [id,P] of Object.entries(polls)){if(!P.grp&&pollState(P)==='past'&&(isPollMine(id)||(me&&respOf(me,id))||seen[id])){const fx=fixedOf(P).map(k=>k.split('_')[0]).sort();items.push([fx[fx.length-1]||P.end||'',id,P.title||'날짜 조율'])}}
   items.sort((a,b)=>String(b[0]).localeCompare(String(a[0])));
   $('#sPastN').textContent=items.length?items.length+'개':'';
   $('#sPast').innerHTML=items.length?items.slice(0,40).map(([d,id,t])=>{const dd=pd(d);return `<li><a href="#${esc(id)}">${esc(t)}</a> · ${dd?esc(dLabel(dd)):''}</li>`}).join(''):'<li>아직 지난 게 없어요.</li>';
@@ -676,6 +702,7 @@ function needNames(ids){
   U.profiles(need).then(ps=>{for(const id of need){const p=ps&&ps[id];names[id]=(p&&p.name)||''}rerender()}).catch(()=>{});
 }
 const acct=id=>names[id]||'';
+const needPin=()=>{const A=window.onayoAccount;try{return !!(A&&A.info().anon)}catch(e){return false}};
 const ACCT_PREFIX='구글 계정 · ',NO_ACCT='로그인 안 함';
 function acctLabel(u){const v=names[u];if(v===undefined||v===null)return '계정 이름 확인 중…';return v?ACCT_PREFIX+v:NO_ACCT}
 
@@ -695,7 +722,7 @@ function rebuild(){
   needNames([...Object.values(n).map(e=>e.host),...Object.keys(rs)]);
 }
 
-function evVisible(){const td=TD();return Object.entries(events).filter(([id,e])=>(e.vis!=='link'||isMine(id)||owner||(me&&rOf(me,id)))&&!(String(e.date||'')<td&&pd(e.date)))}
+function evVisible(){const td=TD();return Object.entries(events).filter(([id,e])=>(isMine(id)||(me&&rOf(me,id))||seen[id])&&!(String(e.date||'')<td&&pd(e.date)))}
 function renderTabs(){
   const ids=evVisible().map(([id])=>id);
   const c={all:ids.length,mine:ids.filter(isMine).length,ans:ids.filter(id=>me&&rOf(me,id)).length};
@@ -711,7 +738,7 @@ function renderList(){
   const t=today();
   const up=arr.filter(([,e])=>!(pd(e.date)<t)),past=arr.filter(([,e])=>pd(e.date)<t);
   $('#list').innerHTML=[...up,...past].map(([id,e])=>{const d=pd(e.date),c=countFor(id),mine=me&&rOf(me,id);
-    const chips=(e.vis==='link'?'<button type="button" class="chip lk lockChip" aria-label="링크 전용 행사"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>링크 전용</span></button>':'')+(mine?`<span class="chip ans">${ST[mine.s]}</span>`:'');
+    const chips=(false?'<button type="button" class="chip lk lockChip" aria-label="링크 전용 행사"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>링크 전용</span></button>':'')+(mine?`<span class="chip ans">${ST[mine.s]}</span>`:'');
     const isT=e.date===td;
     return `<a class="ecard${isT?' isToday':''}${isMine(id)?' mine':''}" href="#${esc(id)}" style="--ac:${acOf(e)}">${dotIf(id,e.host!==me?e.upd:0)}${isMine(id)?'<span class="chip host corner">주최</span>':''}<div class="eDate"><b>${d?d.getDate():'?'}</b><span>${d?(d.getMonth()+1)+'월 ('+WD[d.getDay()]+')':'미정'}</span></div><div class="eBody"><h3>${esc(e.title||'제목 없음')}</h3>${isT?'<span class="chip todayChip">오늘</span>':''}<p>${esc([e.time,e.place].filter(Boolean).join(' · '))}</p><p class="cnt"><strong>${c.p}명</strong> 참석 예정${c.m?' · 아마도 '+c.m:''}</p>${chips?`<div class="chips">${chips}</div>`:''}</div></a>`}).join('');
   if(loaded)status(arr.length?'':(filt==='mine'?'아직 만든 행사가 없어요. 위의 ‘+ 새 행사’로 첫 초대장을 만들어 보세요.':filt==='ans'?'아직 답장한 행사가 없어요.':'아직 열린 행사가 없어요. 위의 ‘+ 새 행사’로 첫 초대장을 만들어 보세요.'));
@@ -724,10 +751,11 @@ function segUpdate(){
 }
 
 function renderOwner(){
-  const mine=isMine(cur),open=!!unlocked[cur];
-  $('#ownerRow').classList.toggle('hidden',!mine);
-  $('#hostBtn').classList.toggle('hidden',open);
-  for(const s of ['#editBtn','#delBtn','#lockBtn'])$(s).classList.toggle('hidden',!open);
+  const mine=isMine(cur);if(mine&&!needPin())unlocked[cur]=true;const open=!!unlocked[cur];
+  $('#ownerRow').classList.remove('hidden');
+  $('#hostBtn').classList.toggle('hidden',!mine||open);
+  for(const s of ['#editBtn','#delBtn'])$(s).classList.toggle('hidden',!mine||!open);
+  $('#lockBtn').classList.toggle('hidden',!mine||!open||!needPin());
   $('#adminRow').classList.toggle('hidden',!(owner&&!mine));
 }
 
@@ -745,13 +773,13 @@ function renderEvent(){
   $('#eHost').textContent=hn?'주최 · '+hn:(isMine(cur)?'주최 · 나':'');
   renderOwner();
   const c=countFor(cur);
-  $('#counts').innerHTML=`<div><b>${c.p}</b><span>참석 인원(동행 포함)</span></div><div><b>${c.m}</b><span>아마도</span></div><div><b>${c.n}</b><span>못 와요</span></div>`;
+  $('#counts').innerHTML=[['yes',c.p,'갈게요'],['maybe',c.m,'아마도'],['no',c.n,'못 와요']].map(([k,v,l])=>`<button type="button" class="cf${evFilt===k?' on':''}" data-f="${k}" aria-pressed="${evFilt===k}"><b>${v}</b><span>${l}</span></button>`).join('');
   const hidden=!!e.hide&&!isMine(cur)&&!owner;
-  const list=[];for(const u in rs){const r=rOf(u,cur);if(r&&(!hidden||u===me))list.push([u,r])}
+  const list=[];for(const u in rs){const r=rOf(u,cur);if(r&&(!hidden||u===me)&&(!evFilt||r.s===evFilt))list.push([u,r])}
   list.sort((a,b)=>ORD[a[1].s]-ORD[b[1].s]||(+a[1].at||0)-(+b[1].at||0));
   const canDel=isMine(cur)||owner;
   $('#people').innerHTML=list.length?list.map(([u,r])=>{const p=clampP(r.p);const n=String(r.n||'이름 없음');const an=acct(u);
-    return `<div class="person s-${r.s}"><div class="av">${esc(n.slice(0,1))}</div><div class="pi"><b>${esc(n)}${p&&r.s!=='no'?` <small>+${p}명</small>`:''}${u===me?' <small>· 나</small>':''}${u===e.host?'<span class="chip hostTag">주최</span>':''}</b><p class="acct">${esc(acctLabel(u))}</p>${r.m?`<p>${esc(r.m)}</p>`:''}</div><span class="tag">${ST[r.s]}</span>${canDel&&u!==me?`<button class="x" type="button" data-u="${esc(u)}" aria-label="${esc(n)} 답장 지우기">×</button>`:''}</div>`}).join('')+(hidden?'<p class="note" style="margin-top:12px">이 행사는 주최자만 참석 명단을 볼 수 있어요.</p>':''):(hidden?'<p class="note">이 행사는 주최자만 참석 명단을 볼 수 있어요.</p>':'<p class="note">아직 답한 사람이 없어요. 첫 번째로 답해 보세요!</p>');
+    return `<div class="person s-${r.s}"><div class="av">${esc(n.slice(0,1))}</div><div class="pi"><b>${esc(n)}${p&&r.s!=='no'?` <small>+${p}명</small>`:''}${u===me?' <small>· 나</small>':''}${u===e.host?'<span class="chip hostTag">주최</span>':''}</b><p class="acct">${esc(acctLabel(u))}</p>${r.m?`<p>${esc(r.m)}</p>`:''}</div><span class="tag">${ST[r.s]}</span>${canDel&&u!==me?`<button class="x" type="button" data-u="${esc(u)}" aria-label="${esc(n)} 답장 지우기">×</button>`:''}</div>`}).join('')+(hidden?'<p class="note" style="margin-top:12px">이 행사는 주최자만 참석 명단을 볼 수 있어요.</p>':''):(hidden?'<p class="note">이 행사는 주최자만 참석 명단을 볼 수 있어요.</p>':(evFilt?'<p class="note">해당하는 사람이 없어요.</p>':'<p class="note">아직 답한 사람이 없어요. 첫 번째로 답해 보세요!</p>'));
   const mine=me&&rOf(me,cur);
   if(mine&&!dirty){pick=mine.s;plus=clampP(mine.p);$('#rName').value=String(mine.n||'');$('#rNote').value=String(mine.m||'')}
   const done=!!mine&&!editMode;
@@ -779,11 +807,11 @@ function route(){
     $('#gv').classList.remove('hidden');renderGroup();window.scrollTo(0,0);
   }else if(/^e[a-z0-9]{4,}$/.test(h)){
     pcur=null;
-    markSeen(h);if(cur!==h){cur=h;dirty=false;editMode=false;pick='yes';plus=0;$('#rName').value=savedName();$('#rNote').value='';$('#rMsg').textContent='';$('#shareMsg').textContent=''}
+    markSeen(h);if(cur!==h){cur=h;evFilt=null;hideCode('e');dirty=false;editMode=false;pick='yes';plus=0;$('#rName').value=savedName();$('#rNote').value='';$('#rMsg').textContent='';$('#shareMsg').textContent=''}
     $('#ev').classList.remove('hidden');renderEvent();window.scrollTo(0,0);
   }else if(/^p[a-z0-9]{4,}$/.test(h)){
     cur=null;
-    markSeen(h);if(pcur!==h){pcur=h;fixing=false;pDirty=false;pNameTouched=false;pPage=0;pSel=null;$('#pShareMsg').textContent='';$('#pName').value=savedName();pMode=(me&&respOf(me,h))||(polls[h]&&fixedOf(polls[h]).length)?'all':'me';$('#pSave').textContent=''}
+    markSeen(h);if(pcur!==h){pcur=h;hideCode('p');fixing=false;pDirty=false;pNameTouched=false;pPage=0;pSel=null;$('#pShareMsg').textContent='';$('#pName').value=savedName();pMode=(me&&respOf(me,h))||(polls[h]&&fixedOf(polls[h]).length)?'all':'me';$('#pSave').textContent=''}
     $('#pv').classList.remove('hidden');renderPoll();window.scrollTo(0,0);
   }else{cur=null;pcur=null;const t=TABS.includes(h)?h:h===''?homeTab:'events';$('#home').classList.remove('hidden');renderHome();requestAnimationFrame(()=>goTab(t,false))}
 }
@@ -801,7 +829,7 @@ $('#rNote').addEventListener('input',()=>{dirty=true});
 let evLeaveArm=0;
 $('#leaveEv').addEventListener('click',async()=>{
   if(!evLeaveArm){evLeaveArm=1;$('#leaveEv').textContent='정말 나갈까요? 답장이 지워져요';setTimeout(()=>{evLeaveArm=0;$('#leaveEv').textContent='이 행사에서 나가기'},4000);return}
-  try{const r=await editDoc('rsvps','r',me,o=>{delete o[cur]});rs={...rs,[me]:r};dirty=false;editMode=false;pick='yes';plus=0;$('#rNote').value='';renderEvent();$('#rMsg').textContent='행사에서 나갔어요. 다시 답하면 다시 참여돼요.'}catch(e){sfx.err()}
+  try{const r=await editDoc('rsvps','r',me,o=>{delete o[cur]});rs={...rs,[me]:r};dirty=false;editMode=false;pick='yes';plus=0;$('#rNote').value='';renderEvent();$('#rMsg').textContent='행사에서 나갔어요. 다시 답하면 다시 참여돼요.';unSeen(cur);closeItem()}catch(e){sfx.err()}
 });
 $('#editR').addEventListener('click',()=>{editMode=true;dirty=false;$('#rMsg').textContent='';renderEvent();$('#rsvp').scrollIntoView({block:'start',behavior:'smooth'})});
 $('#rCancel').addEventListener('click',()=>{editMode=false;dirty=false;$('#rMsg').textContent='';renderEvent()});
@@ -842,6 +870,7 @@ function openForm(id){
   editing=id||null;const e=id?events[id]:{};
   $('#mT').textContent=id?'행사 수정':'새 행사';
   $('#fTitle').value=e.title||'';$('#fDate').value=e.date||'';$('#fTime').value=e.time||'';$('#fPlace').value=e.place||'';$('#fDesc').value=e.desc||'';$('#fPin').value='';
+  $('#fPinWrap').classList.toggle('hidden',!needPin());
   $('#fPinLab').textContent=id&&e.pin?'비밀번호 바꾸기 (비워 두면 그대로)':'주최자 비밀번호 (숫자 4자리)';
   acc=id?(e.acc|0):Math.floor(Math.random()*5);swUpdate();fVis=e.vis==='link'?'link':'all';$('#fHide').checked=!!e.hide;visUpdate();$('#fMsg').textContent='';
   $('#modal').classList.remove('hidden');$('#fTitle').focus();
@@ -860,11 +889,11 @@ $('#evForm').addEventListener('submit',async ev=>{
   if(!t||!d){m('행사 이름과 날짜는 꼭 적어 주세요.');return}
   const old=editing?events[editing]:null;
   if(pin&&!/^\d{4}$/.test(pin)){m('비밀번호는 숫자 4자리로 정해 주세요.');return}
-  if(!pin&&!(old&&old.pin)){m('수정·삭제할 때 쓸 숫자 4자리 비밀번호를 정해 주세요.');return}
+  if(needPin()&&!pin&&!(old&&old.pin)){m('수정·삭제할 때 쓸 숫자 4자리 비밀번호를 정해 주세요.');return}
   if(!db||!me){m('저장할 수 없어요. 로그인 상태를 확인해 주세요.');return}
   const id=editing||('e'+Math.random().toString(36).slice(2,10).replace(/[^a-z0-9]/g,'x'));
   $('#fSave').disabled=true;
-  const data={upd:editing?Date.now():((old&&old.upd)||0),hide:$('#fHide').checked,vis:fVis,title:t.slice(0,60),date:d,time:$('#fTime').value.trim().slice(0,30),place:$('#fPlace').value.trim().slice(0,80),desc:$('#fDesc').value.trim().slice(0,600),acc,created:old&&old.created||Date.now(),pin:pin?await hashPin(id,pin):old.pin};
+  const data={upd:editing?Date.now():((old&&old.upd)||0),hide:$('#fHide').checked,vis:fVis,title:t.slice(0,60),date:d,time:$('#fTime').value.trim().slice(0,30),place:$('#fPlace').value.trim().slice(0,80),desc:$('#fDesc').value.trim().slice(0,600),acc,created:old&&old.created||Date.now(),pin:pin?await hashPin(id,pin):((old&&old.pin)||null),code:(old&&old.code)||newCode()};
   try{
     const host=old&&old.host!=='legacy'?old.host:me;
     await editHost(host,ev=>{ev[id]=data});
@@ -970,7 +999,7 @@ function renderHome(){
   fitPager();
 }
 
-const visPolls=()=>Object.entries(polls).filter(([,P])=>!P.grp&&pollState(P)!=='past');
+const visPolls=()=>Object.entries(polls).filter(([id,P])=>!P.grp&&pollState(P)!=='past'&&(isPollMine(id)||(me&&respOf(me,id))||seen[id]));
 function renderPolls(){
   const arr=visPolls().sort((a,b)=>(+b[1].created||0)-(+a[1].created||0));
   $('#plist').innerHTML=arr.map(([id,P])=>{const t=tally(id);const chips=(me&&respOf(me,id)?'<span class="chip ans">칠함</span>':'');
@@ -989,9 +1018,9 @@ function renderPoll(){
   $('#pRange').textContent=rangeText(P);
   $('#pDescT').textContent=P.desc||'';
   const hn=acct(P.host);$('#pHostT').textContent=hn?'만든 사람 · '+hn:(isPollMine(pcur)?'만든 사람 · 나':'');
-  const pm=isPollMine(pcur),po=!!unlocked[pcur];
+  const pm=isPollMine(pcur);if(pm&&!needPin())unlocked[pcur]=true;const po=!!unlocked[pcur];
   $('#pHostBtn').classList.toggle('hidden',!pm||po);
-  $('#pLock').classList.toggle('hidden',!pm||!po);
+  $('#pLock').classList.toggle('hidden',!pm||!po||!needPin());
   $('#pFixEdit').classList.toggle('hidden',!((pm&&po)||(owner&&!pm))||!fixedOf(P).length||fixing);
   $('#pDel').classList.toggle('hidden',!((pm&&po)||(owner&&!pm)));
   for(const b of document.querySelectorAll('#pMode button'))b.setAttribute('aria-checked',b.dataset.m===pMode);
@@ -1097,7 +1126,7 @@ $('#pShare').addEventListener('click',async()=>{const url=BASE+'#'+pcur,box=$('#
 let pLeaveArm=0;
 $('#pLeave').addEventListener('click',async()=>{
   if(!pLeaveArm){pLeaveArm=1;$('#pLeave').textContent='정말 나갈까요? 칠한 칸이 지워져요';setTimeout(()=>{pLeaveArm=0;$('#pLeave').textContent='이 날짜 조율에서 나가기'},4000);return}
-  try{const a=await editDoc('avail','a',me,o=>{delete o[pcur]});av={...av,[me]:a};mySel=new Set();pDirty=false;pMode='me';renderPoll();$('#pSave').textContent='나갔어요. 다시 칠하면 다시 참여돼요.'}catch(e){sfx.err()}
+  try{const a=await editDoc('avail','a',me,o=>{delete o[pcur]});av={...av,[me]:a};mySel=new Set();pDirty=false;pMode='me';renderPoll();$('#pSave').textContent='나갔어요. 다시 칠하면 다시 참여돼요.';unSeen(pcur);closeItem()}catch(e){sfx.err()}
 });
 $('#pHostBtn').addEventListener('click',()=>{const P=polls[pcur];if(P)askPin(renderPoll,pcur,P.pin)});
 $('#pLock').addEventListener('click',()=>{delete unlocked[pcur];fixing=false;renderPoll()});
@@ -1113,7 +1142,7 @@ for(const s of ['#qFrom','#qTo'])$(s).innerHTML=Array.from({length:25},(_,h)=>`<
 function openPollForm(grp){
   pollGrp=grp||null;$('#qT').textContent=pollGrp?'다음 모임 날짜 정하기':'날짜 조율 만들기';
   const t=new Date(),e=new Date();e.setDate(e.getDate()+13);
-  $('#qTitle').value=pollGrp?(roundsOf(pollGrp).length+1)+'회차 모임':'';$('#qStart').value=ymd(t);$('#qEnd').value=ymd(e);$('#qFrom').value='10';$('#qTo').value='22';$('#qDesc').value='';$('#qPin').value='';$('#qMsg').textContent='';
+  $('#qTitle').value=pollGrp?(roundsOf(pollGrp).length+1)+'회차 모임':'';$('#qStart').value=ymd(t);$('#qEnd').value=ymd(e);$('#qFrom').value='10';$('#qTo').value='22';$('#qDesc').value='';$('#qPin').value='';$('#qPinWrap').classList.toggle('hidden',!needPin());$('#qMsg').textContent='';
   $('#pollModal').classList.remove('hidden');$('#qTitle').focus();
 }
 const closePollForm=()=>$('#pollModal').classList.add('hidden');
@@ -1127,12 +1156,12 @@ $('#pollForm').addEventListener('submit',async ev=>{
   if(!a||!b||b<a){m('끝 날짜가 시작 날짜보다 뒤여야 해요.');return}
   if((b-a)/864e5>61){m('기간은 두 달(62일)까지 정할 수 있어요.');return}
   if(to<=f){m('끝나는 시각이 시작 시각보다 뒤여야 해요.');return}
-  if(!/^\d{4}$/.test($('#qPin').value)){m('주최자 비밀번호를 숫자 4자리로 정해 주세요.');sfx.err();return}
+  if(needPin()&&!/^\d{4}$/.test($('#qPin').value)){m('주최자 비밀번호를 숫자 4자리로 정해 주세요.');sfx.err();return}
   if(!db||!me){m('로그인해야 만들 수 있어요.');return}
   const id='p'+Math.random().toString(36).slice(2,10).replace(/[^a-z0-9]/g,'x');
   const gAcc=pollGrp&&groups[pollGrp]?(groups[pollGrp].acc|0):null;
-  const qph=await hashPin(id,$('#qPin').value);
-  const data={pin:qph,grp:pollGrp||null,title:title.slice(0,60),start:$('#qStart').value,end:$('#qEnd').value,from:f,to,desc:$('#qDesc').value.trim().slice(0,300),acc:gAcc!==null?gAcc:Math.floor(Math.random()*5),created:Date.now()};
+  const qph=$('#qPin').value?await hashPin(id,$('#qPin').value):null;
+  const data={code:newCode(),pin:qph,grp:pollGrp||null,title:title.slice(0,60),start:$('#qStart').value,end:$('#qEnd').value,from:f,to,desc:$('#qDesc').value.trim().slice(0,300),acc:gAcc!==null?gAcc:Math.floor(Math.random()*5),created:Date.now()};
   $('#qSave').disabled=true;
   try{const ref=db.doc('pollhosts/'+me);const s=await ref.get();const pl={...(s.exists&&obj(s.data()&&s.data().pl)||{})};pl[id]=data;await ref.set({pl});closePollForm();sfx.chime();location.hash=id}
   catch(e){m('만들지 못했어요. 잠시 후 다시 시도해 주세요.')}
@@ -1146,8 +1175,8 @@ function rebuildGroups(){const n={};for(const uid in groupHosted){const gr=group
 const memOf=(u,gid)=>obj(gm[u]&&gm[u][gid]);
 function membersOf(gid){const out=[];for(const u in gm){const m=memOf(u,gid);if(m)out.push([u,m])}out.sort((a,b)=>(+a[1].at||0)-(+b[1].at||0));return out}
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const codeOf=id=>{const g=groups[id];return g&&typeof g.code==='string'&&/^[A-Z0-9]{6}$/.test(g.code)?g.code:String(id).slice(1,7).toUpperCase()};
-function newCode(){for(let k=0;k<50;k++){let c='';for(let i=0;i<6;i++)c+=CODECH[Math.floor(Math.random()*CODECH.length)];if(!Object.keys(groups).some(id=>codeOf(id)===c))return c}return 'X'+Date.now().toString(36).slice(-5).toUpperCase()}
+const codeOf=id=>{const g=groups[id]||events[id]||polls[id];return g&&typeof g.code==='string'&&/^[A-Z0-9]{6}$/.test(g.code)?g.code:String(id).slice(1,7).toUpperCase()};
+function newCode(){for(let k=0;k<50;k++){let c='';for(let i=0;i<6;i++)c+=CODECH[Math.floor(Math.random()*CODECH.length)];if(![...Object.keys(events),...Object.keys(polls),...Object.keys(groups)].some(id=>codeOf(id)===c))return c}return 'X'+Date.now().toString(36).slice(-5).toUpperCase()}
 const isGroupMine=id=>!!(groups[id]&&me&&groups[id].host===me);
 const isMember=id=>!!(me&&(memOf(me,id)||isGroupMine(id)));
 function pollState(P){
@@ -1156,7 +1185,7 @@ function pollState(P){
   return String(P.end||'')<td?'past':'live';
 }
 function roundsOf(gid){return Object.entries(polls).filter(([,P])=>P.grp===gid).sort((a,b)=>(+b[1].created||0)-(+a[1].created||0))}
-const visGroups=()=>Object.entries(groups).filter(([id])=>isMember(id)||owner);
+const visGroups=()=>Object.entries(groups).filter(([id])=>isMember(id)||seen[id]);
 
 function renderGroups(){
   const arr=visGroups().sort((a,b)=>(+b[1].created||0)-(+a[1].created||0));
@@ -1176,16 +1205,16 @@ function renderGroup(){
   const mem=membersOf(gcur),hn=acct(g.host);
   $('#gInfo').textContent=`멤버 ${mem.length}명`+(hn?' · 주최 '+hn:isGroupMine(gcur)?' · 주최 나':'');
   $('#gCodeT').textContent=codeOf(gcur);
-  const gmine=isGroupMine(gcur),gopen=!!unlocked[gcur];
+  const gmine=isGroupMine(gcur);if(gmine&&!needPin())unlocked[gcur]=true;const gopen=!!unlocked[gcur];
   $('#gHostBtn').classList.toggle('hidden',!gmine||gopen);
-  $('#gLock').classList.toggle('hidden',!gmine||!gopen);
+  $('#gLock').classList.toggle('hidden',!gmine||!gopen||!needPin());
   $('#gDel').classList.toggle('hidden',!((gmine&&gopen)||(owner&&!gmine)));
   $('#gMemRow').innerHTML=mem.map(([u,m])=>{const n=String(m.n||'멤버'),an=acct(u);return `<span class="gm" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===me?' <small>나</small>':''}${u===g.host?'<em>주최</em>':''}</span>`}).join('');
   const joined=isMember(gcur);
   $('#gJoin').classList.toggle('hidden',joined);
   if(!joined&&!$('#gJoinName').value)$('#gJoinName').value=savedName();
   $('#gLeave').classList.toggle('hidden',!(me&&memOf(me,gcur)&&!isGroupMine(gcur)));
-  $('#gNew').classList.toggle('hidden',!joined);
+  $('#gNew').classList.toggle('hidden',!(isGroupMine(gcur)||owner));
   const rs=roundsOf(gcur),live=rs.filter(([,P])=>pollState(P)!=='past').sort((a,b)=>(pollState(b[1])==='today')-(pollState(a[1])==='today')),past=rs.filter(([,P])=>pollState(P)==='past');
   $('#gRounds').innerHTML=live.length?live.map(([id,P])=>{const st=pollState(P),t=tally(id),fx=keyRuns(fixedOf(P));const notYet=mem.filter(([u])=>!respOf(u,id)).map(([,m])=>String(m.n||'멤버'));
     return `<a class="ecard${st==='today'?' isToday':''}" href="#${esc(id)}">${dotIf(id,P.host!==me?P.upd:0)}<div class="eBody"><h3>${esc(P.title||'모임')}</h3>${st==='today'?'<span class="chip todayChip">오늘</span>':''}${fx.length?`<p class="fixd">확정 · ${esc(fx.join(', '))}</p>`:`<p>${esc(rangeText(P))}</p><p class="cnt"><strong>${t.total}/${mem.length}명</strong> 칠함${notYet.length?' · 아직 안 칠함: '+esc(notYet.slice(0,6).join(', '))+(notYet.length>6?' 외 '+(notYet.length-6)+'명':''):''}</p>`}</div></a>`}).join(''):'<p class="note">예정된 모임이 없어요. 다음 모임 날짜를 정해 보세요.</p>';
@@ -1208,7 +1237,7 @@ $('#gJoinBtn').addEventListener('click',async()=>{
 });
 $('#gLeave').addEventListener('click',async()=>{
   if(!gLeaveArm){gLeaveArm=1;$('#gLeave').textContent='정말 나갈까요? 한 번 더 누르세요';setTimeout(()=>{gLeaveArm=0;$('#gLeave').textContent='모임 나가기'},4000);return}
-  try{await editMem(me,g=>{delete g[gcur]});location.hash='groups'}catch(e){}
+  try{await editMem(me,g=>{delete g[gcur]});unSeen(gcur);closeItem();location.hash='groups'}catch(e){}
 });
 $('#gDel').addEventListener('click',async()=>{
   if(!gDelArm){gDelArm=1;$('#gDel').textContent='정말 삭제할까요? 한 번 더 누르세요';setTimeout(()=>{gDelArm=0;$('#gDel').textContent='모임 삭제'},4000);return}
@@ -1225,13 +1254,13 @@ $('#gCodeBtn').addEventListener('click',()=>{$('#gCodeBtn').classList.add('hidde
 $('#gCodeClose').addEventListener('click',()=>{$('#gCodeBox').classList.add('hidden');$('#gCodeBtn').classList.remove('hidden')});
 $('#gCodeCopy').addEventListener('click',async()=>{const c=codeOf(gcur);try{await navigator.clipboard.writeText(c);$('#gCodeCopy').textContent='복사됨'}catch(e){$('#gCodeCopy').textContent=c}setTimeout(()=>{$('#gCodeCopy').textContent='복사'},2000)});
 $('#codeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)});
-$('#codeForm').addEventListener('submit',e=>{e.preventDefault();const c=$('#codeIn').value;const id=Object.keys(groups).find(id=>codeOf(id)===c);
+$('#codeForm').addEventListener('submit',e=>{e.preventDefault();const c=$('#codeIn').value;const id=[...Object.keys(events),...Object.keys(polls),...Object.keys(groups)].find(id=>codeOf(id)===c);
   if(c.length!==6){$('#codeMsg').textContent='코드 6자리를 넣어 주세요.';sfx.err();return}
-  if(!id){$('#codeMsg').textContent='그 코드의 모임이 없어요. 다시 확인해 주세요.';sfx.err();return}
+  if(!id){$('#codeMsg').textContent='그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.';sfx.err();return}
   $('#codeMsg').textContent='';$('#codeIn').value='';location.hash=id});
 
 /* create group */
-function openGroupForm(){$('#gfName').value='';$('#gfDesc').value='';$('#gfMe').value=savedName();$('#gfPin').value='';$('#gfMsg').textContent='';$('#gModal').classList.remove('hidden');$('#gfName').focus()}
+function openGroupForm(){$('#gfName').value='';$('#gfDesc').value='';$('#gfMe').value=savedName();$('#gfPin').value='';$('#gfPinWrap').classList.toggle('hidden',!needPin());$('#gfMsg').textContent='';$('#gModal').classList.remove('hidden');$('#gfName').focus()}
 const closeGroupForm=()=>$('#gModal').classList.add('hidden');
 $('#gfCancel').addEventListener('click',closeGroupForm);
 $('#gModal').addEventListener('click',e=>{if(e.target.id==='gModal')closeGroupForm()});
@@ -1241,12 +1270,12 @@ $('#gForm').addEventListener('submit',async ev=>{
   const name=$('#gfName').value.trim(),myn=$('#gfMe').value.trim();
   if(!name){m('모임 이름을 적어 주세요.');sfx.err();return}
   if(!myn){m('멤버들에게 보일 내 이름을 적어 주세요.');sfx.err();return}
-  const gpin=$('#gfPin').value;if(!/^\d{4}$/.test(gpin)){m('주최자 비밀번호를 숫자 4자리로 정해 주세요.');sfx.err();return}
+  const gpin=$('#gfPin').value;if(needPin()&&!/^\d{4}$/.test(gpin)){m('주최자 비밀번호를 숫자 4자리로 정해 주세요.');sfx.err();return}
   if(!db||!me){m('로그인해야 만들 수 있어요.');return}
   const id='g'+Math.random().toString(36).slice(2,10).replace(/[^a-z0-9]/g,'x');
   $('#gfSave').disabled=true;
   try{
-    const PINH=await hashPin(id,gpin);
+    const PINH=gpin?await hashPin(id,gpin):null;
     const gr=await editDoc('grouphosts','gr',me,o=>{o[id]={code:newCode(),pin:PINH,name:name.slice(0,40),desc:$('#gfDesc').value.trim().slice(0,200),acc:Math.floor(Math.random()*5),created:Date.now()}});
     groupHosted={...groupHosted,[me]:gr};
     await editMem(me,g=>{g[id]={n:myn.slice(0,30),at:Date.now()}});
@@ -1255,6 +1284,33 @@ $('#gForm').addEventListener('submit',async ev=>{
   }catch(e){m('만들지 못했어요. 잠시 후 다시 시도해 주세요.');sfx.err()}
   finally{$('#gfSave').disabled=false}
 });
+
+/* 참여 코드 보기 (행사·날짜 조율) */
+function hideCode(p){const b=$('#'+p+'CodeBox');if(b){b.classList.add('hidden');$('#'+p+'CodeBtn').classList.remove('hidden')}}
+for(const [p,getId] of [['e',()=>cur],['p',()=>pcur]]){
+  $('#'+p+'CodeBtn').addEventListener('click',()=>{$('#'+p+'CodeT').textContent=codeOf(getId());$('#'+p+'CodeBtn').classList.add('hidden');$('#'+p+'CodeBox').classList.remove('hidden')});
+  $('#'+p+'CodeClose').addEventListener('click',()=>hideCode(p));
+  $('#'+p+'CodeCopy').addEventListener('click',async()=>{const b=$('#'+p+'CodeCopy'),c=codeOf(getId());try{await navigator.clipboard.writeText(c);b.textContent='복사됨'}catch(e){b.textContent=c}setTimeout(()=>{b.textContent='복사'},2000)});
+}
+/* 갈게요·아마도·못 와요 눌러서 명단 거르기 */
+$('#counts').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;e.stopPropagation();evFilt=evFilt===b.dataset.f?null:b.dataset.f;renderEvent()});
+document.addEventListener('click',e=>{if(evFilt&&cur&&!e.target.closest('#counts')){evFilt=null;renderEvent()}});
+/* 각 이벤트 설정(톱니바퀴) */
+function openItem(kind){
+  const L={e:'이 행사 설정',p:'이 날짜 조율 설정',g:'이 모임 설정'};$('#iT').textContent=L[kind];
+  const can={e:!!(me&&cur&&rOf(me,cur)),p:!!(me&&pcur&&respOf(me,pcur)&&!isPollMine(pcur)),g:!!(me&&gcur&&memOf(me,gcur)&&!isGroupMine(gcur))};
+  $('#leaveEv').classList.toggle('hidden',!(kind==='e'&&can.e));$('#pLeave').classList.toggle('hidden',!(kind==='p'&&can.p));$('#gLeave').classList.toggle('hidden',!(kind==='g'&&can.g));
+  const host=kind==='e'?isMine(cur):kind==='p'?isPollMine(pcur):isGroupMine(gcur);
+  $('#iNote').textContent=can[kind]?'':host?'주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'아직 참여하지 않았어요.';
+  $('#itemModal').classList.remove('hidden');
+}
+function closeItem(){$('#itemModal').classList.add('hidden')}
+$('#evGear').addEventListener('click',()=>openItem('e'));
+$('#pGear').addEventListener('click',()=>openItem('p'));
+$('#gGear').addEventListener('click',()=>openItem('g'));
+$('#iClose').addEventListener('click',closeItem);
+$('#itemModal').addEventListener('click',e=>{if(e.target.id==='itemModal')closeItem()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeItem()});
 
 route();
 (async()=>{
