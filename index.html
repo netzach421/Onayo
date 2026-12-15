@@ -1410,7 +1410,7 @@ function renderGroup(){
   const joined=isMember(gcur),kickedMe=!!(me&&kickedOf(g).includes(me));
   $('#gJoin').classList.toggle('hidden',joined||kickedMe);
   $('#gKicked').classList.toggle('hidden',!kickedMe);
-  $('#gMain').classList.toggle('hidden',!(joined||isGroupMine(gcur)||owner));
+  $('#gMain').classList.toggle('hidden',!(joined||isGroupMine(gcur)));
   $('#gLeave').classList.toggle('hidden',!(me&&memOf(me,gcur)&&!isGroupMine(gcur)));
   $('#gNew').classList.toggle('hidden',!(isGroupMine(gcur)||owner));
   const rs=roundsOf(gcur),live=rs.filter(([,P])=>pollState(P)!=='past').sort((a,b)=>(pollState(b[1])==='today')-(pollState(a[1])==='today')),past=rs.filter(([,P])=>pollState(P)==='past');
