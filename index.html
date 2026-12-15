@@ -2,6 +2,9 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>오나요</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="description" content="모임과 행사용 온라인 초대장 겸 참석 확인(RSVP) 페이지. 누구나 행사를 만들고 숫자 비밀번호로 수정을 잠글 수 있으며, 손님이 이름과 참석 여부, 동행 인원, 한마디를 남기고 누가 오는지 명단을 구글 계정 이름과 함께 볼 수 있다. 내가 만든 행사와 답장한 행사를 따로 모아 볼 수 있다. 흰 바탕에 굵은 한글 타이포와 행사별 강조색을 쓴 모던한 디자인. 여러 사람이 되는 날짜와 시간을 달력 칸에 칠해 겹치는 시간을 찾는 일정 조율 기능도 있다. 스터디처럼 정기적으로 만나는 모임 방을 만들어 멤버를 초대하고 회차마다 날짜를 다시 정할 수도 있다. 파티 초대장, 참석자 명단, 웬투밋 같은 일정 투표와 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -386,7 +389,7 @@ textarea{resize:vertical}
 <div class="sheet">
 <h3 id="iT">설정</h3>
 <p class="note" id="iNote"></p>
-<div id="iHost" class="iHost hidden"><h4>주최자 메뉴</h4><div data-k="e"><button id="hostBtn" type="button" class="btn ghost wide">주최자 메뉴 열기</button><button id="editBtn" type="button" class="btn ghost wide hidden">수정</button><button id="delBtn" type="button" class="btn ghost wide hidden">삭제</button><button id="lockBtn" type="button" class="btn ghost wide hidden">잠그기</button><button id="adminDel" type="button" class="btn ghost wide">관리자 삭제</button></div><div data-k="p"><button id="pHostBtn" type="button" class="btn ghost wide hidden">주최자 메뉴 열기</button><button id="pFixEdit" type="button" class="btn ghost wide hidden">확정 수정</button><button id="pDel" type="button" class="btn ghost wide hidden">삭제</button><button id="pLock" type="button" class="btn ghost wide hidden">잠그기</button></div><div data-k="g"><button id="gHostBtn" type="button" class="btn ghost wide hidden">주최자 메뉴 열기</button><button id="gEdit" type="button" class="btn ghost wide hidden">모임 수정</button><button id="gDel" type="button" class="btn ghost wide hidden">모임 삭제</button><button id="gLock" type="button" class="btn ghost wide hidden">잠그기</button></div></div>
+<div id="iHost" class="iHost hidden"><h4>주최자 메뉴</h4><div data-k="e"><button id="hostBtn" type="button" class="btn ghost wide">주최자 메뉴 열기</button><button id="editBtn" type="button" class="btn ghost wide hidden">수정</button><button id="delBtn" type="button" class="btn ghost wide hidden">삭제</button><button id="lockBtn" type="button" class="btn ghost wide hidden">잠그기</button><button id="adminDel" type="button" class="btn ghost wide">관리자 삭제</button></div><div data-k="p"><button id="pHostBtn" type="button" class="btn ghost wide hidden">주최자 메뉴 열기</button><button id="pEdit" type="button" class="btn ghost wide hidden">수정</button><button id="pFixEdit" type="button" class="btn ghost wide hidden">확정 수정</button><button id="pDel" type="button" class="btn ghost wide hidden">삭제</button><button id="pLock" type="button" class="btn ghost wide hidden">잠그기</button></div><div data-k="g"><button id="gHostBtn" type="button" class="btn ghost wide hidden">주최자 메뉴 열기</button><button id="gEdit" type="button" class="btn ghost wide hidden">모임 수정</button><button id="gDel" type="button" class="btn ghost wide hidden">모임 삭제</button><button id="gLock" type="button" class="btn ghost wide hidden">잠그기</button></div></div>
 <div id="iMembers"></div>
 <div class="iBtns"><button type="button" class="btn ghost wide hidden" id="leaveEv">이 행사에서 나가기</button><button type="button" class="btn ghost wide hidden" id="pLeave">이 날짜 조율에서 나가기</button><button type="button" class="btn ghost wide hidden" id="gLeave">모임 나가기</button></div>
 <div class="actions"><button type="button" class="btn" id="iClose">닫기</button></div>
@@ -507,6 +510,7 @@ textarea{resize:vertical}
 <h3 id="gT">새 모임</h3>
 <label>모임 이름<input id="gfName" maxlength="40" placeholder="예: 한국사 스터디"></label>
 <label>소개 (선택)<textarea id="gfDesc" rows="2" maxlength="200" placeholder="예: 매주 한 번 두 시간씩 모여요"></textarea></label>
+<div class="lab">강조색<div class="swatches" id="gSw" role="radiogroup" aria-label="강조색"></div></div>
 <label id="gfPinWrap">주최자 비밀번호 (숫자 4자리)<input id="gfPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="모임 삭제할 때 필요해요"><span class="pinHint">로그인하지 않고 쓰는 사람만 정해요. 구글로 로그인하면 필요 없어요.</span></label>
 <label>내 이름<input id="gfMe" maxlength="30" autocomplete="name" placeholder="멤버들에게 보일 이름"></label>
 <p id="gfMsg" class="note"></p>
@@ -521,6 +525,7 @@ textarea{resize:vertical}
 <div class="row"><label>몇 시부터<select id="qFrom"></select></label><label>몇 시까지<select id="qTo"></select></label></div>
 <label id="qPinWrap">주최자 비밀번호 (숫자 4자리)<input id="qPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="확정 수정·삭제할 때 필요해요"><span class="pinHint">로그인하지 않고 쓰는 사람만 정해요. 구글로 로그인하면 필요 없어요.</span></label>
 <label>메모 (선택)<textarea id="qDesc" rows="2" maxlength="300" placeholder="예: 저녁 약속이라 오후만 골라 주세요"></textarea></label>
+<div class="lab" id="qSwWrap">강조색<div class="swatches" id="qSw" role="radiogroup" aria-label="강조색"></div></div>
 <p id="qMsg" class="note"></p>
 <div class="actions"><button type="button" id="qCancel" class="btn ghost">취소</button><button class="btn" id="qSave">만들기</button></div>
 </form>
@@ -652,7 +657,7 @@ let lang='ko';try{lang=localStorage.getItem('onayo-lang')||'ko'}catch(e){}
 const WDE={'일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat'};
 const MONE=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const I18N={
-'월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun','참여 코드':'Join code','참여 코드 6자리':'6-character join code','입장':'Go','멤버 관리':'Members','내보내기':'Remove','정말 내보낼까요?':'Remove?','내보낼 멤버가 없어요.':'No members to remove.','주최자가 이 모임에서 내보냈어요.':'The host removed you from this group.','주최자가 이 날짜 조율에서 내보내서 칠할 수 없어요.':'The host removed you from this poll.','내 일정':'My schedule','내 캘린더에 추가':'Add to my calendar','내 캘린더에 보낼 다가오는 일정이 없어요.':'No upcoming plans to export.','캘린더 보내기는 웹사이트 버전에서 돼요.':'Calendar export works on the website version.','캘린더 파일을 만들지 못했어요.':'Could not create the calendar file.','새 행사':'New event','새 날짜 조율':'New poll','새 모임':'New group','다가오는 일정':'Upcoming','이 날은 일정이 없어요.':'Nothing on this day.','다가오는 일정이 없어요.':'Nothing upcoming.','이전 달':'Previous month','다음 달':'Next month','다음 모임':'Next','로그인하지 않고 쓰는 사람만 정해요. 구글로 로그인하면 필요 없어요.':'Only for guests. Not needed when signed in with Google.','멤버 모두 보기':'Show all members','내가 고른 시간':'My picks','아직 고른 시간이 없어요.':'Nothing picked yet.','내 시간표':'My timetable','수정을 누르고 칸을 누르거나 쭉 문질러서 안 되는 시간(×)을 칠하세요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap Edit, then tap or drag to mark busy times (×). Repeats every week.','완료':'Done','새 날짜 조율':'New date poll','빈 칸을 누르거나 쭉 문질러서 안 되는 시간(×)을 칠하고, 완료를 눌러 저장하세요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap or drag to mark busy times (×), then tap Done. Repeats every week.','이전 주':'Previous week','다음 주':'Next week','종일':'All day','빈 칸을 누르면 안 되는 시간(×)이 돼요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap empty slots to mark busy (×). Repeats every week.','안 되는 시간을 날짜 조율·모임에 표시하기':'Show my busy times in polls & groups','켜면 칠할 때 내 안 되는 시간이 회색 ×로 보이고, 다른 멤버도 결과에서 볼 수 있어요.':'When on, your busy times show as gray × while painting, and members can see them in results.','저장했어요.':'Saved.','저장하지 못했어요.':"Couldn't save.",'로그인해야 저장돼요.':'Sign in to save.','진짜 안됨':'Really busy','안됨':'Busy','주최자 메뉴':'Host menu','모임 수정':'Edit group','이 행사 설정':'Event settings','이 날짜 조율 설정':'Poll settings','이 모임 설정':'Group settings','주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'As the host, delete it from the host menu instead.','아직 참여하지 않았어요.':"You haven't joined yet.",'그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.':'Nothing found with that code.','해당하는 사람이 없어요.':'No one here.','+ 새 행사':'+ New event','+ 날짜 조율':'+ New poll','+ 새 모임':'+ New group','+ 다음 모임 날짜 정하기':'+ Pick next date',
+'월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun','참여 코드':'Join code','참여 코드 6자리':'6-character join code','입장':'Go','멤버 관리':'Members','내보내기':'Remove','정말 내보낼까요?':'Remove?','내보낼 멤버가 없어요.':'No members to remove.','주최자가 이 모임에서 내보냈어요.':'The host removed you from this group.','주최자가 이 날짜 조율에서 내보내서 칠할 수 없어요.':'The host removed you from this poll.','내 일정':'My schedule','내 캘린더에 추가':'Add to my calendar','내 캘린더에 보낼 다가오는 일정이 없어요.':'No upcoming plans to export.','캘린더 보내기는 웹사이트 버전에서 돼요.':'Calendar export works on the website version.','캘린더 파일을 만들지 못했어요.':'Could not create the calendar file.','새 행사':'New event','새 날짜 조율':'New poll','새 모임':'New group','다가오는 일정':'Upcoming','이 날은 일정이 없어요.':'Nothing on this day.','다가오는 일정이 없어요.':'Nothing upcoming.','이전 달':'Previous month','다음 달':'Next month','다음 모임':'Next','로그인하지 않고 쓰는 사람만 정해요. 구글로 로그인하면 필요 없어요.':'Only for guests. Not needed when signed in with Google.','멤버 모두 보기':'Show all members','내가 고른 시간':'My picks','아직 고른 시간이 없어요.':'Nothing picked yet.','내 시간표':'My timetable','수정을 누르고 칸을 누르거나 쭉 문질러서 안 되는 시간(×)을 칠하세요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap Edit, then tap or drag to mark busy times (×). Repeats every week.','완료':'Done','새 날짜 조율':'New date poll','빈 칸을 누르거나 쭉 문질러서 안 되는 시간(×)을 칠하고, 완료를 눌러 저장하세요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap or drag to mark busy times (×), then tap Done. Repeats every week.','이전 주':'Previous week','다음 주':'Next week','종일':'All day','빈 칸을 누르면 안 되는 시간(×)이 돼요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap empty slots to mark busy (×). Repeats every week.','안 되는 시간을 날짜 조율·모임에 표시하기':'Show my busy times in polls & groups','켜면 칠할 때 내 안 되는 시간이 회색 ×로 보이고, 다른 멤버도 결과에서 볼 수 있어요.':'When on, your busy times show as gray × while painting, and members can see them in results.','저장했어요.':'Saved.','저장하지 못했어요.':"Couldn't save.",'로그인해야 저장돼요.':'Sign in to save.','진짜 안됨':'Really busy','안됨':'Busy','주최자 메뉴':'Host menu','모임 수정':'Edit group','날짜 조율 수정':'Edit poll','이 행사 설정':'Event settings','이 날짜 조율 설정':'Poll settings','이 모임 설정':'Group settings','주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'As the host, delete it from the host menu instead.','아직 참여하지 않았어요.':"You haven't joined yet.",'그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.':'Nothing found with that code.','해당하는 사람이 없어요.':'No one here.','+ 새 행사':'+ New event','+ 날짜 조율':'+ New poll','+ 새 모임':'+ New group','+ 다음 모임 날짜 정하기':'+ Pick next date',
 '행사':'Events','날짜 조율':'Dates','날짜 정하기':'Dates','모임':'Groups','전체':'All','내가 만든':'Mine','내가 답한':'Answered',
 '← 날짜 조율':'← Dates','← 행사':'← Events','← 모임':'← Groups',
 '갈게요':'Going','아마도':'Maybe','못 가요':"Can't go",'못 와요':"Can't come",'참석 인원(동행 포함)':'Attending (incl. guests)',
@@ -1183,6 +1188,7 @@ function renderPoll(){
   const pm=isPollMine(pcur);if(pm&&!needPin())unlocked[pcur]=true;const po=!!unlocked[pcur];
   $('#pHostBtn').classList.toggle('hidden',!pm||po);
   $('#pLock').classList.toggle('hidden',!pm||!po||!needPin());
+  $('#pEdit').classList.toggle('hidden',!((pm&&po)||(owner&&!pm)));
   $('#pFixEdit').classList.toggle('hidden',!((pm&&po)||(owner&&!pm))||!fixedOf(P).length||fixing);
   $('#pDel').classList.toggle('hidden',!((pm&&po)||(owner&&!pm)));
   for(const b of document.querySelectorAll('#pMode button'))b.setAttribute('aria-checked',b.dataset.m===pMode);
@@ -1301,6 +1307,7 @@ $('#pLeave').addEventListener('click',async()=>{
   if(!pLeaveArm){pLeaveArm=1;$('#pLeave').textContent='정말 나갈까요? 칠한 칸이 지워져요';setTimeout(()=>{pLeaveArm=0;$('#pLeave').textContent='이 날짜 조율에서 나가기'},4000);return}
   try{const a=await editDoc('avail','a',me,o=>{delete o[pcur]});av={...av,[me]:a};mySel=new Set();pDirty=false;pMode='me';renderPoll();$('#pSave').textContent='나갔어요. 다시 칠하면 다시 참여돼요.';unSeen(pcur);closeItem()}catch(e){sfx.err()}
 });
+$('#pEdit').addEventListener('click',()=>{if(pcur)openPollForm(null,pcur)});
 $('#pHostBtn').addEventListener('click',()=>{const P=polls[pcur];if(P)askPin(renderPoll,pcur,P.pin)});
 $('#pLock').addEventListener('click',()=>{delete unlocked[pcur];fixing=false;renderPoll()});
 $('#pFixEdit').addEventListener('click',()=>{const P=polls[pcur];if(!P)return;fixing=true;pMode='all';pSel=null;fixSel=new Set(fixedOf(P));renderPoll();$('#fixBox').scrollIntoView({block:'center',behavior:'smooth'})});
@@ -1312,10 +1319,18 @@ $('#pDel').addEventListener('click',async()=>{
 
 /* create poll */
 for(const s of ['#qFrom','#qTo'])$(s).innerHTML=Array.from({length:25},(_,h)=>`<option value="${h}">${hl(h)}</option>`).join('');
-function openPollForm(grp){
-  pollGrp=grp||null;$('#qT').textContent=pollGrp?'다음 모임 날짜 정하기':'새 날짜 조율';
+function mkSw(id,get,set){$('#'+id).innerHTML=ACC.map((c,i)=>`<button type="button" role="radio" data-i="${i}" style="background:${c}" aria-label="색 ${i+1}"></button>`).join('');
+  const up=()=>{for(const b of document.querySelectorAll('#'+id+' button'))b.setAttribute('aria-checked',+b.dataset.i===get())};
+  $('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);up()});return up}
+let qAcc=0,gAcc2=0,pollEditing=null;
+const qSwUp=mkSw('qSw',()=>qAcc,v=>{qAcc=v}),gSwUp=mkSw('gSw',()=>gAcc2,v=>{gAcc2=v});
+function openPollForm(grp,editId){
+  pollEditing=editId||null;const P0=editId?polls[editId]:null;
+  pollGrp=P0?(P0.grp||null):(grp||null);$('#qT').textContent=P0?'날짜 조율 수정':pollGrp?'다음 모임 날짜 정하기':'새 날짜 조율';
+  qAcc=P0?(P0.acc|0):Math.floor(Math.random()*5);qSwUp();$('#qSwWrap').classList.toggle('hidden',!!pollGrp);$('#qSave').textContent=P0?'저장':'만들기';
   const t=new Date(),e=new Date();e.setDate(e.getDate()+13);
-  $('#qTitle').value=pollGrp?(roundsOf(pollGrp).length+1)+'회차 모임':'';$('#qStart').value=ymd(t);$('#qEnd').value=ymd(e);$('#qFrom').value='10';$('#qTo').value='22';$('#qDesc').value='';$('#qPin').value='';$('#qPinWrap').classList.toggle('hidden',!needPin());$('#qMsg').textContent='';
+  $('#qTitle').value=pollGrp?(roundsOf(pollGrp).length+1)+'회차 모임':'';$('#qStart').value=ymd(t);$('#qEnd').value=ymd(e);$('#qFrom').value='10';$('#qTo').value='22';$('#qDesc').value='';$('#qPin').value='';$('#qPinWrap').classList.toggle('hidden',!needPin()||!!P0);$('#qMsg').textContent='';
+  if(P0){$('#qTitle').value=P0.title||'';$('#qStart').value=P0.start||'';$('#qEnd').value=P0.end||'';$('#qFrom').value=String(hInt(P0.from,10));$('#qTo').value=String(hInt(P0.to,22));$('#qDesc').value=P0.desc||''}
   $('#pollModal').classList.remove('hidden');$('#qTitle').focus();
 }
 const closePollForm=()=>$('#pollModal').classList.add('hidden');
@@ -1329,12 +1344,15 @@ $('#pollForm').addEventListener('submit',async ev=>{
   if(!a||!b||b<a){m('끝 날짜가 시작 날짜보다 뒤여야 해요.');return}
   if((b-a)/864e5>61){m('기간은 두 달(62일)까지 정할 수 있어요.');return}
   if(to<=f){m('끝나는 시각이 시작 시각보다 뒤여야 해요.');return}
+  if(pollEditing){const P0=polls[pollEditing];if(!P0||!db)return;$('#qSave').disabled=true;
+    try{const pl=await editDoc('pollhosts','pl',P0.host,o=>{if(o[pollEditing])o[pollEditing]={...o[pollEditing],title:title.slice(0,60),start:$('#qStart').value,end:$('#qEnd').value,from:f,to,desc:$('#qDesc').value.trim().slice(0,300),acc:P0.grp?(o[pollEditing].acc|0):qAcc,upd:Date.now()}});pollHosted={...pollHosted,[P0.host]:pl};rebuildPolls();rerender();closePollForm();sfx.chime()}
+    catch(e){m('저장하지 못했어요.');sfx.err()}finally{$('#qSave').disabled=false}return}
   if(needPin()&&!/^\d{4}$/.test($('#qPin').value)){m('주최자 비밀번호를 숫자 4자리로 정해 주세요.');sfx.err();return}
   if(!db||!me){m('로그인해야 만들 수 있어요.');return}
   const id='p'+Math.random().toString(36).slice(2,10).replace(/[^a-z0-9]/g,'x');
   const gAcc=pollGrp&&groups[pollGrp]?(groups[pollGrp].acc|0):null;
   const qph=$('#qPin').value?await hashPin(id,$('#qPin').value):null;
-  const data={code:newCode(),pin:qph,grp:pollGrp||null,title:title.slice(0,60),start:$('#qStart').value,end:$('#qEnd').value,from:f,to,desc:$('#qDesc').value.trim().slice(0,300),acc:gAcc!==null?gAcc:Math.floor(Math.random()*5),created:Date.now()};
+  const data={code:newCode(),pin:qph,grp:pollGrp||null,title:title.slice(0,60),start:$('#qStart').value,end:$('#qEnd').value,from:f,to,desc:$('#qDesc').value.trim().slice(0,300),acc:gAcc!==null?gAcc:qAcc,created:Date.now()};
   $('#qSave').disabled=true;
   try{const ref=db.doc('pollhosts/'+me);const s=await ref.get();const pl={...(s.exists&&obj(s.data()&&s.data().pl)||{})};pl[id]=data;await ref.set({pl});closePollForm();sfx.chime();location.hash=id}
   catch(e){m('만들지 못했어요. 잠시 후 다시 시도해 주세요.')}
@@ -1437,7 +1455,7 @@ $('#codeForm').addEventListener('submit',e=>{e.preventDefault();const c=$('#code
 
 /* create group */
 let gEditing=null;
-function openGroupForm(id){gEditing=id||null;const g0=id?groups[id]:null;$('#gT').textContent=id?'모임 수정':'새 모임';$('#gfSave').textContent=id?'저장':'만들기';$('#gfMe').closest('label').classList.toggle('hidden',!!id);$('#gfName').value=g0?(g0.name||''):'';$('#gfDesc').value=g0?(g0.desc||''):'';$('#gfMe').value=savedName();$('#gfPin').value='';$('#gfPinWrap').classList.toggle('hidden',!needPin()||!!id);$('#gfMsg').textContent='';$('#gModal').classList.remove('hidden');$('#gfName').focus()}
+function openGroupForm(id){gEditing=id||null;const g0=id?groups[id]:null;$('#gT').textContent=id?'모임 수정':'새 모임';$('#gfSave').textContent=id?'저장':'만들기';gAcc2=g0?(g0.acc|0):Math.floor(Math.random()*5);gSwUp();$('#gfMe').closest('label').classList.toggle('hidden',!!id);$('#gfName').value=g0?(g0.name||''):'';$('#gfDesc').value=g0?(g0.desc||''):'';$('#gfMe').value=savedName();$('#gfPin').value='';$('#gfPinWrap').classList.toggle('hidden',!needPin()||!!id);$('#gfMsg').textContent='';$('#gModal').classList.remove('hidden');$('#gfName').focus()}
 const closeGroupForm=()=>$('#gModal').classList.add('hidden');
 $('#gfCancel').addEventListener('click',closeGroupForm);
 $('#gModal').addEventListener('click',e=>{if(e.target.id==='gModal')closeGroupForm()});
@@ -1446,7 +1464,7 @@ $('#gForm').addEventListener('submit',async ev=>{
   ev.preventDefault();const m=x=>{$('#gfMsg').textContent=x};
   const name=$('#gfName').value.trim(),myn=$('#gfMe').value.trim();
   if(!name){m('모임 이름을 적어 주세요.');sfx.err();return}
-  if(gEditing){const g0=groups[gEditing];if(!g0||!db)return;$('#gfSave').disabled=true;try{const gr=await editDoc('grouphosts','gr',g0.host,o=>{if(o[gEditing])o[gEditing]={...o[gEditing],name:name.slice(0,40),desc:$('#gfDesc').value.trim().slice(0,200)}});groupHosted={...groupHosted,[g0.host]:gr};rebuildGroups();rerender();closeGroupForm();sfx.chime()}catch(e){m('저장하지 못했어요.');sfx.err()}finally{$('#gfSave').disabled=false}return}
+  if(gEditing){const g0=groups[gEditing];if(!g0||!db)return;$('#gfSave').disabled=true;try{const gr=await editDoc('grouphosts','gr',g0.host,o=>{if(o[gEditing])o[gEditing]={...o[gEditing],name:name.slice(0,40),desc:$('#gfDesc').value.trim().slice(0,200),acc:gAcc2}});groupHosted={...groupHosted,[g0.host]:gr};rebuildGroups();rerender();closeGroupForm();sfx.chime()}catch(e){m('저장하지 못했어요.');sfx.err()}finally{$('#gfSave').disabled=false}return}
   if(!myn){m('멤버들에게 보일 내 이름을 적어 주세요.');sfx.err();return}
   const gpin=$('#gfPin').value;if(needPin()&&!/^\d{4}$/.test(gpin)){m('주최자 비밀번호를 숫자 4자리로 정해 주세요.');sfx.err();return}
   if(!db||!me){m('로그인해야 만들 수 있어요.');return}
@@ -1454,7 +1472,7 @@ $('#gForm').addEventListener('submit',async ev=>{
   $('#gfSave').disabled=true;
   try{
     const PINH=gpin?await hashPin(id,gpin):null;
-    const gr=await editDoc('grouphosts','gr',me,o=>{o[id]={code:newCode(),pin:PINH,name:name.slice(0,40),desc:$('#gfDesc').value.trim().slice(0,200),acc:Math.floor(Math.random()*5),created:Date.now()}});
+    const gr=await editDoc('grouphosts','gr',me,o=>{o[id]={code:newCode(),pin:PINH,name:name.slice(0,40),desc:$('#gfDesc').value.trim().slice(0,200),acc:gAcc2,created:Date.now()}});
     groupHosted={...groupHosted,[me]:gr};
     await editMem(me,g=>{g[id]={n:myn.slice(0,30),at:Date.now()}});
     try{localStorage.setItem('onayo-name',myn)}catch(e){}
@@ -1504,7 +1522,7 @@ function openItem(kind){
   const hb=document.querySelectorAll('#iHost [data-k="'+kind+'"] button:not(.hidden)').length;$('#iHost').classList.toggle('hidden',!hb);
   $('#itemModal').classList.remove('hidden');
 }
-for(const id of ['editBtn','pFixEdit','gEdit'])$('#'+id).addEventListener('click',()=>closeItem());
+for(const id of ['editBtn','pEdit','pFixEdit','gEdit'])$('#'+id).addEventListener('click',()=>closeItem());
 window.addEventListener('hashchange',()=>closeItem());
 const _ro=new MutationObserver(()=>{if($('#itemModal').classList.contains('hidden'))return;for(const d of document.querySelectorAll('#iHost [data-k]:not(.hidden)')){$('#iHost').classList.toggle('hidden',!d.querySelectorAll('button:not(.hidden)').length)}});
 _ro.observe($('#iHost'),{subtree:true,attributes:true,attributeFilter:['class']});
