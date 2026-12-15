@@ -814,8 +814,8 @@ function renderPast(){
   $('#sPastN').textContent=items.length?items.length+'개':'';
   $('#sPast').innerHTML=items.length?items.slice(0,40).map(([d,id,t])=>{const dd=pd(d);return `<li><a href="#${esc(id)}">${esc(t)}</a> · ${dd?esc(dLabel(dd)):''}</li>`}).join(''):'<li>아직 지난 게 없어요.</li>';
 }
-function openSettings(){$('#sName').value=savedName();setUpdate();renderPast();acctUpdate();$('#setModal').classList.remove('hidden')}
-const closeSettings=()=>{const n=$('#sName').value.trim();try{if(n)localStorage.setItem('onayo-name',n.slice(0,30))}catch(e){}$('#setModal').classList.add('hidden')};
+function openSettings(){$('#sName').value=nickOf(me)||savedName();setUpdate();renderPast();acctUpdate();$('#setModal').classList.remove('hidden')}
+const closeSettings=()=>{const n=$('#sName').value.trim();try{if(n)localStorage.setItem('onayo-name',n.slice(0,30))}catch(e){}if(n&&n!==nickOf(me))saveNick(n);$('#setModal').classList.add('hidden')};
 $('#setBtn').addEventListener('click',openSettings);
 $('#sClose').addEventListener('click',closeSettings);
 $('#setForm').addEventListener('submit',e=>{e.preventDefault();closeSettings()});
@@ -843,6 +843,9 @@ const isMine=id=>{const e=events[id];return !!e&&((me&&e.host===me)||(e.host==='
 const clampP=v=>Math.max(0,Math.min(20,v|0));
 function countFor(id){let p=0,m=0,n=0;for(const u in rs){const r=rOf(u,id);if(!r)continue;if(r.s==='yes')p+=1+clampP(r.p);else if(r.s==='maybe')m++;else n++}return{p,m,n}}
 function savedName(){try{return localStorage.getItem('onayo-name')||''}catch(e){return ''}}
+function nickOf(u){const v=users&&users[u]&&users[u].nick;return typeof v==='string'&&v.trim()?v.trim().slice(0,30):''}
+function nm(u,stored,fb){return nickOf(u)||(stored?String(stored):'')||fb}
+async function saveNick(n){if(!db||!me)return;try{await db.doc('users/'+me).set({...(users[me]||{}),nick:n.slice(0,30)});users={...users,[me]:{...(users[me]||{}),nick:n.slice(0,30)}};rerender()}catch(e){}}
 
 /* account names */
 function needNames(ids){
@@ -929,10 +932,10 @@ function renderEvent(){
   const list=[];for(const u in rs){const r=rOf(u,cur);if(r&&(!hidden||u===me)&&(!evFilt||r.s===evFilt))list.push([u,r])}
   list.sort((a,b)=>ORD[a[1].s]-ORD[b[1].s]||(+a[1].at||0)-(+b[1].at||0));
   const canDel=isMine(cur)||owner;
-  $('#people').innerHTML=list.length?list.map(([u,r])=>{const p=clampP(r.p);const n=String(r.n||'이름 없음');const an=acct(u);
+  $('#people').innerHTML=list.length?list.map(([u,r])=>{const p=clampP(r.p);const n=nm(u,r.n,'이름 없음');const an=acct(u);
     return `<div class="person s-${r.s}${u===me?' me':''}"><div class="av">${esc(n.slice(0,1))}</div><div class="pi"><b>${esc(n)}${p&&r.s!=='no'?` <small>+${p}명</small>`:''}${u===e.host?'<span class="chip hostTag">주최</span>':''}</b><p class="acct">${esc(acctLabel(u))}</p>${r.m?`<p>${esc(r.m)}</p>`:''}</div><span class="tag">${ST[r.s]}</span>${canDel&&u!==me?`<button class="x" type="button" data-u="${esc(u)}" aria-label="${esc(n)} 답장 지우기">×</button>`:''}</div>`}).join('')+(hidden?'<p class="note" style="margin-top:12px">이 행사는 주최자만 참석 명단을 볼 수 있어요.</p>':''):(hidden?'<p class="note">이 행사는 주최자만 참석 명단을 볼 수 있어요.</p>':(evFilt?'<p class="note">해당하는 사람이 없어요.</p>':'<p class="note">아직 답한 사람이 없어요. 첫 번째로 답해 보세요!</p>'));
   const mine=me&&rOf(me,cur);
-  if(mine&&!dirty){pick=mine.s;plus=clampP(mine.p);$('#rName').value=String(mine.n||'');$('#rNote').value=String(mine.m||'')}
+  if(mine&&!dirty){pick=mine.s;plus=clampP(mine.p);$('#rName').value=nm(me,mine.n,'');$('#rNote').value=String(mine.m||'')}
   const done=!!mine&&!editMode;
   $('#doneBox').classList.toggle('hidden',!done);
   $('#rFields').classList.toggle('hidden',done);
@@ -940,7 +943,7 @@ function renderEvent(){
   $('#rSubmit').textContent=mine?'고친 내용 저장':'답장 보내기';
   $('#rCancel').classList.toggle('hidden',!mine);
   if(mine){const p=clampP(mine.p);
-    $('#doneName').textContent=String(mine.n||'')+' 님, '+ST[mine.s];
+    $('#doneName').textContent=nm(me,mine.n,'')+' 님, '+ST[mine.s];
     $('#doneTxt').textContent=[mine.s!=='no'&&p?'동행 '+p+'명':'',mine.m?'“'+String(mine.m)+'”':''].filter(Boolean).join(' · ')||'남긴 말 없음'}
   segUpdate();
 }
@@ -1181,8 +1184,8 @@ function renderPoll(){
   $('#pDescT').textContent=P.desc||'';
   const hn=acct(P.host);
   {const g=P.grp&&groups[P.grp];let mem;
-   if(g)mem=membersOf(P.grp).map(([u,m])=>[u,String(m.n||'멤버')]);
-   else{const t0=tally(pcur);mem=t0.who.map(([u,r])=>[u,String(r.n||'이름 없음')]);if(P.host&&!mem.some(([u])=>u===P.host))mem.unshift([P.host,String(hn||(P.host===me?(savedName()||'주최'):'주최'))])}
+   if(g)mem=membersOf(P.grp).map(([u,m])=>[u,nm(u,m.n,'멤버')]);
+   else{const t0=tally(pcur);mem=t0.who.map(([u,r])=>[u,nm(u,r.n,'이름 없음')]);if(P.host&&!mem.some(([u])=>u===P.host))mem.unshift([P.host,nickOf(P.host)||String(hn||(P.host===me?(savedName()||'주최'):'주최'))])}
    $('#pHostT').textContent=`멤버 ${mem.length}명`;
    $('#pMemRow').innerHTML=mem.map(([u,n])=>`<span class="gm${u===me?' me':''}" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===P.host?'<em>주최</em>':''}</span>`).join('');}
   const pm=isPollMine(pcur);if(pm&&!needPin())unlocked[pcur]=true;const po=!!unlocked[pcur];
@@ -1198,11 +1201,11 @@ function renderPoll(){
   $('#pLeave').classList.toggle('hidden',!(me&&respOf(me,pcur)&&!isPollMine(pcur)));
   $('#best').classList.toggle('hidden',pMode!=='all');
   $('#pLegend').classList.toggle('hidden',pMode!=='all');
-  if(!pDirty){const m=me&&respOf(me,pcur);mySel=new Set(m?m.s.filter(x=>typeof x==='string'):[]);if(m&&!pNameTouched)$('#pName').value=String(m.n||'')}
+  if(!pDirty){const m=me&&respOf(me,pcur);mySel=new Set(m?m.s.filter(x=>typeof x==='string'):[]);if(m&&!pNameTouched)$('#pName').value=nm(me,m.n,'')}
   const t=tally(pcur);
   if(paint===null)renderGrid(P,t);
   renderFix(P,t);renderBest(P,t);renderDetail(P,t);renderMine();
-  $('#pPeople').innerHTML=`<h3>참여한 사람 <small>${t.total}명</small></h3>`+(t.who.length?t.who.map(([u,r])=>{const n=String(r.n||'이름 없음'),an=acct(u);return `<div class="person${u===me?' me':''}"><div class="av">${esc(n.slice(0,1))}</div><div class="pi"><b>${esc(n)}</b><p class="acct">${esc(acctLabel(u))}</p></div><span class="tag">${r.s.length}칸</span></div>`}).join(''):'<p class="note">아직 칠한 사람이 없어요.</p>');
+  $('#pPeople').innerHTML=`<h3>참여한 사람 <small>${t.total}명</small></h3>`+(t.who.length?t.who.map(([u,r])=>{const n=nm(u,r.n,'이름 없음'),an=acct(u);return `<div class="person${u===me?' me':''}"><div class="av">${esc(n.slice(0,1))}</div><div class="pi"><b>${esc(n)}</b><p class="acct">${esc(acctLabel(u))}</p></div><span class="tag">${r.s.length}칸</span></div>`}).join(''):'<p class="note">아직 칠한 사람이 없어요.</p>');
 }
 
 function renderGrid(P,t){
@@ -1259,7 +1262,7 @@ function renderBest(P,t){
 function renderDetail(P,t){
   const box=$('#pDetail');if(pMode!=='all'||!pSel){box.classList.add('hidden');return}
   const ps=H2(pSel);const d=ps&&pd(ps.d),hr=ps?ps.h:0;if(!d){box.classList.add('hidden');return}
-  const yes=[],no=[];for(const [u,r] of t.who)(r.s.includes(pSel)?yes:no).push(String(r.n||'이름 없음'));
+  const yes=[],no=[];for(const [u,r] of t.who)(r.s.includes(pSel)?yes:no).push(nm(u,r.n,'이름 없음'));
   const wk0=d.getDay()+'_'+hr,bzN=[];{const memIds=P.grp&&groups[P.grp]?membersOf(P.grp):t.who;for(const [u,m] of memIds){const us=users[u];if(us&&us.shareBusy&&Array.isArray(us.busy)&&us.busy.includes(wk0)&&!(respOf(u,pcur)&&respOf(u,pcur).s.includes(pSel)))bzN.push(String(m.n||acct(u)||'멤버'))}}
   box.classList.remove('hidden');
   box.innerHTML=`<b>${esc(dLabel(d))} ${hm(ps.i)}~${hm(ps.i+1)} · ${yes.length}/${t.total}명</b><p><span class="ok">가능</span> ${yes.length?esc(yes.join(', ')):'없음'}</p><p><span class="ok no">안됨</span> ${no.length?esc(no.join(', ')):'없음'}</p>${bzN.length?`<p><span class="ok no">진짜 안됨</span> ${esc(bzN.join(', '))}</p>`:''}${isPollMine(pcur)?`<button type="button" class="btn" id="toEvent">이 시간으로 행사 만들기</button>`:''}`;
@@ -1278,7 +1281,7 @@ window.addEventListener('pointerup',endPaint);window.addEventListener('pointerca
 $('#pGrid').addEventListener('keydown',e=>{const c=e.target.closest('[data-k]');if(!c||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();
   if(pMode!=='me'){pSel=c.dataset.k;rerender();return}paint=!mySel.has(c.dataset.k);setCell(c);paint=null;queueSave()});
 $('#pName').addEventListener('input',()=>{pNameTouched=true;pDirty=true;queueSave()});
-function myPollName(){const P=polls[pcur];const gmn=P&&P.grp&&memOf(me,P.grp);return (gmn&&String(gmn.n||''))||savedName()||acct(me)||'이름 없음'}
+function myPollName(){const P=polls[pcur];const gmn=P&&P.grp&&memOf(me,P.grp);return nickOf(me)||(gmn&&String(gmn.n||''))||savedName()||acct(me)||'이름 없음'}
 function queueSave(){clearTimeout(saveT);saveT=setTimeout(savePoll,700)}
 async function savePoll(){
   const msg=t=>{$('#pSave').textContent=t};
@@ -1393,7 +1396,7 @@ function renderGroup(){
   if(!g){$('#gName').textContent=loaded?'모임을 찾을 수 없어요':'불러오는 중…';$('#gDescT').textContent='';$('#gInfo').textContent='';$('#gMemRow').innerHTML='';$('#gCodeT').textContent='';for(const x of ['#gDel','#gHostBtn','#gLock'])$(x).classList.add('hidden');return}
   $('#gv').style.setProperty('--ac',acOf(g));
   $('#gName').textContent=g.name||'이름 없는 모임';$('#gDescT').textContent=g.desc||'';
-  const mem=membersOf(gcur),hn=acct(g.host);
+  const mem=membersOf(gcur),hn=nickOf(g.host)||acct(g.host);
   $('#gInfo').textContent=`멤버 ${mem.length}명`+(hn?' · 주최 '+hn:isGroupMine(gcur)?' · 주최 '+(savedName()||''):'');
   $('#gCodeT').textContent=codeOf(gcur);
   const gmine=isGroupMine(gcur);if(gmine&&!needPin())unlocked[gcur]=true;const gopen=!!unlocked[gcur];
@@ -1401,7 +1404,7 @@ function renderGroup(){
   $('#gLock').classList.toggle('hidden',!gmine||!gopen||!needPin());
   $('#gEdit').classList.toggle('hidden',!(gmine&&gopen));
   $('#gDel').classList.toggle('hidden',!((gmine&&gopen)||(owner&&!gmine)));
-  $('#gMemRow').innerHTML=mem.map(([u,m])=>{const n=String(m.n||'멤버'),an=acct(u);return `<span class="gm${u===me?' me':''}" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===g.host?'<em>주최</em>':''}</span>`}).join('');
+  $('#gMemRow').innerHTML=mem.map(([u,m])=>{const n=nm(u,m.n,'멤버'),an=acct(u);return `<span class="gm${u===me?' me':''}" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===g.host?'<em>주최</em>':''}</span>`}).join('');
   const joined=isMember(gcur),kickedMe=!!(me&&kickedOf(g).includes(me));
   $('#gJoin').classList.toggle('hidden',joined||kickedMe);
   $('#gKicked').classList.toggle('hidden',!kickedMe);
@@ -1409,7 +1412,7 @@ function renderGroup(){
   $('#gLeave').classList.toggle('hidden',!(me&&memOf(me,gcur)&&!isGroupMine(gcur)));
   $('#gNew').classList.toggle('hidden',!(isGroupMine(gcur)||owner));
   const rs=roundsOf(gcur),live=rs.filter(([,P])=>pollState(P)!=='past').sort((a,b)=>(pollState(b[1])==='today')-(pollState(a[1])==='today')),past=rs.filter(([,P])=>pollState(P)==='past');
-  $('#gRounds').innerHTML=live.length?live.map(([id,P])=>{const st=pollState(P),t=tally(id),fx=keyRuns(fixedOf(P));const notYet=mem.filter(([u])=>!respOf(u,id)).map(([,m])=>String(m.n||'멤버'));
+  $('#gRounds').innerHTML=live.length?live.map(([id,P])=>{const st=pollState(P),t=tally(id),fx=keyRuns(fixedOf(P));const notYet=mem.filter(([u])=>!respOf(u,id)).map(([u,m])=>nm(u,m.n,'멤버'));
     return `<a class="ecard${st==='today'?' isToday':''}" href="#${esc(id)}">${dotIf(id,P.host!==me?P.upd:0)}<div class="eBody"><h3>${esc(P.title||'모임')}</h3>${st==='today'?'<span class="chip todayChip">오늘</span>':''}${fx.length?`<p class="fixd">${esc(fx.join(', '))}</p>`:`<p>${esc(rangeText(P))}</p><p class="cnt"><span class="chip paint"><b>${t.who.filter(([,r])=>r.s.length>0).length}/${mem.length}</b> <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-label="칠함"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${notYet.length?`<span class="notYet">아직: ${esc(notYet.slice(0,6).join(', '))}${notYet.length>6?' 외 '+(notYet.length-6)+'명':''}</span>`:''}</p>`}</div></a>`}).join(''):'<p class="note">예정된 모임이 없어요. 다음 모임 날짜를 정해 보세요.</p>';
   $('#gPast').classList.toggle('hidden',!past.length);
   $('#gPastN').textContent=past.length+'회';
@@ -1495,8 +1498,8 @@ document.addEventListener('click',e=>{if(evFilt&&cur&&!e.target.closest('#counts
 function renderKick(kind){
   const box=$('#iMembers');box.innerHTML='';
   let rows=[];
-  if(kind==='p'&&pcur&&(isPollMine(pcur)||owner)){rows=tally(pcur).who.filter(([u])=>u!==polls[pcur].host).map(([u,r])=>[u,String(r.n||'이름 없음')])}
-  else if(kind==='g'&&gcur&&(isGroupMine(gcur)||owner)){rows=membersOf(gcur).filter(([u])=>u!==groups[gcur].host).map(([u,m])=>[u,String(m.n||'멤버')])}
+  if(kind==='p'&&pcur&&(isPollMine(pcur)||owner)){rows=tally(pcur).who.filter(([u])=>u!==polls[pcur].host).map(([u,r])=>[u,nm(u,r.n,'이름 없음')])}
+  else if(kind==='g'&&gcur&&(isGroupMine(gcur)||owner)){rows=membersOf(gcur).filter(([u])=>u!==groups[gcur].host).map(([u,m])=>[u,nm(u,m.n,'멤버')])}
   else return;
   box.innerHTML='<h4>멤버 관리</h4>'+(rows.length?rows.map(([u,n])=>`<div class="kRow"><span>${esc(n)}<small>${esc(acctLabel(u))}</small></span><button type="button" data-kick="${esc(u)}">내보내기</button></div>`).join(''):'<p class="note">내보낼 멤버가 없어요.</p>');
   box.dataset.kind=kind;
@@ -1657,7 +1660,7 @@ route();
     db.collection('hosts').onSnapshot(s=>{gotHosts=true;loaded=true;clearTimeout(timer);const n={};for(const x of s.docs){const v=obj(x.data());if(v&&obj(v.ev))n[x.id]=v.ev}hosted=n;rebuild();rerender()},()=>{clearTimeout(timer);status('행사를 불러오지 못했어요.')});
     db.collection('events').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());if(v)n[x.id]=v}legacy=n;rebuild();rerender();if(!(s.metadata&&s.metadata.fromCache))migrate(s.docs)},()=>{});
     db.collection('grouphosts').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());if(v&&obj(v.gr))n[x.id]=v.gr}groupHosted=n;rebuildGroups();rerender()},()=>{});
-    db.collection('users').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());if(v)n[x.id]=v}users=n;const mine=me&&n[me];if(mine&&!ttDirty){myBusy=new Set(Array.isArray(mine.busy)?mine.busy.filter(k=>typeof k==='string'):[]);myShare=!!mine.shareBusy}rerender()},()=>{});
+    db.collection('users').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());if(v)n[x.id]=v}users=n;const mine=me&&n[me];if(mine&&typeof mine.nick==='string'&&mine.nick){try{localStorage.setItem('onayo-name',mine.nick.slice(0,30))}catch(e){}}if(mine&&!ttDirty){myBusy=new Set(Array.isArray(mine.busy)?mine.busy.filter(k=>typeof k==='string'):[]);myShare=!!mine.shareBusy}rerender()},()=>{});
     db.collection('gmem').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());n[x.id]=v&&obj(v.g)||{}}gm=n;rebuildGroups();rerender()},()=>{});
     db.collection('pollhosts').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());if(v&&obj(v.pl))n[x.id]=v.pl}pollHosted=n;rebuildPolls();rerender()},()=>{});
     db.collection('avail').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());n[x.id]=v&&obj(v.a)||{}}av=n;needNames(Object.keys(n));rerender()},()=>{});
