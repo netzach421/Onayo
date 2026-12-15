@@ -501,9 +501,9 @@ textarea{resize:vertical}
 <section class="wrap pBody" id="gBody">
 <p class="note hidden" id="gKicked">주최자가 이 모임에서 내보냈어요.</p>
 <div id="gJoin" class="card hidden"><h3>이 모임에 들어갈까요?</h3><div class="yn"><button type="button" class="btn big no" id="gJoinNo">아니요</button><button type="button" class="btn big yes" id="gJoinBtn">네</button></div><p class="note" id="gJoinMsg"></p></div>
-<div class="gHead"><h3>다음 모임</h3><button type="button" class="btn" id="gNew">+ 다음 모임 날짜 정하기</button></div>
+<div id="gMain"><div class="gHead"><h3>다음 모임</h3><button type="button" class="btn" id="gNew">+ 다음 모임 날짜 정하기</button></div>
 <div id="gRounds" class="grid g1"></div>
-<details id="gPast" class="card hidden"><summary>지난 모임<small id="gPastN"></small></summary><ul id="gPastList"></ul></details>
+<details id="gPast" class="card hidden"><summary>지난 모임<small id="gPastN"></small></summary><ul id="gPastList"></ul></details></div>
 </section>
 </main>
 <div id="gModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gT">
@@ -1410,6 +1410,7 @@ function renderGroup(){
   const joined=isMember(gcur),kickedMe=!!(me&&kickedOf(g).includes(me));
   $('#gJoin').classList.toggle('hidden',joined||kickedMe);
   $('#gKicked').classList.toggle('hidden',!kickedMe);
+  $('#gMain').classList.toggle('hidden',!(joined||isGroupMine(gcur)||owner));
   $('#gLeave').classList.toggle('hidden',!(me&&memOf(me,gcur)&&!isGroupMine(gcur)));
   $('#gNew').classList.toggle('hidden',!(isGroupMine(gcur)||owner));
   const rs=roundsOf(gcur),live=rs.filter(([,P])=>pollState(P)!=='past').sort((a,b)=>(pollState(b[1])==='today')-(pollState(a[1])==='today')),past=rs.filter(([,P])=>pollState(P)==='past');
