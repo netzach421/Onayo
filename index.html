@@ -28,7 +28,12 @@ button{cursor:pointer}
 
 <style>
 .hero{padding:40px 0 32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
-#newBtn{min-width:124px;margin-top:calc(31px + (clamp(40px,7vw,72px)*1.08 - 44px)/2);white-space:nowrap;background:var(--ac);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 35%,transparent)}
+#newBtn{width:54px;height:54px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;background:var(--ac);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 40%,transparent)}
+#newBtn .pl{display:grid;place-items:center}
+#newBtn.spin .pl{animation:plSpin .5s cubic-bezier(.3,.7,.2,1)}
+#newBtn.spin{animation:plPop .5s ease-out}
+@keyframes plSpin{from{transform:rotate(-180deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes plPop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:none}}
 .hero h1{font-size:clamp(40px,7vw,72px)}
 .hero h1 em{font-style:normal;color:var(--ac)}
 .hero h1.headIn{animation:headIn .28s ease-out}
@@ -72,6 +77,17 @@ button{cursor:pointer}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--ink);line-height:1.5}
 .chip.host{background:var(--ink);color:var(--bg)}
+.eSide{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.eSub{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;max-width:84px}
+.chip.ans.off{color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}
+.chip.ck{padding:3px 7px;display:inline-grid;place-items:center}
+.chip.paint{background:var(--ac);color:#fff}
+.chip.paint{display:inline-flex;align-items:center;gap:4px}
+.chip.paint b{font-weight:900}
+.notYet{color:var(--mute);font-size:14px;margin-left:8px}
+.nextM{color:var(--ink)!important;font-weight:700;margin-top:6px}
+.nmD{color:var(--ac)}
+.fixd .more{color:var(--mute);font-weight:600;font-size:14px}
 .chip.ans{color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}
 #status:empty{display:none}
 .today{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:8px}
@@ -83,9 +99,9 @@ button{cursor:pointer}
 .switch small:empty{display:none}
 .knob.anim{transition:transform .32s cubic-bezier(.3,.7,.2,1)}
 .knob{will-change:transform;position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);background:light-dark(#fff,#2c2c30);border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.08);transform:translateX(calc(var(--x,0) * 100%))}
-.pager2{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;align-items:flex-start;margin:0 -20px}
+.pager2{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;align-items:flex-start;margin:0 -20px}
 .pager2::-webkit-scrollbar{display:none}
-.pane{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:4px 20px 0}
+.pane{flex:0 0 100%;width:100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:4px 20px 0}
 .tabs button{border:0!important;background:var(--soft)!important;min-height:40px!important;font-size:14px}
 .tabs button[aria-selected=true]{background:var(--ink)!important}
 .todayRow{display:flex;align-items:center;gap:6px;margin-bottom:8px}.todayRow .today{margin:0}
@@ -97,7 +113,7 @@ button{cursor:pointer}
 .pastBox small{color:var(--mute);font-weight:500}
 .pastBox ul{margin:0;padding-left:18px;max-height:220px;overflow:auto}.pastBox li{margin:6px 0;color:var(--mute);font-size:15px}.pastBox li a{color:var(--ink);font-weight:700}
 .dot{position:absolute;top:12px;left:12px;width:11px;height:11px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2.5px var(--soft);z-index:1}
-#newBtn{margin-top:calc(40px + (clamp(40px,7vw,72px)*1.08 - 44px)/2)!important}
+#newBtn{margin-top:calc(40px + (clamp(40px,7vw,72px)*1.08 - 54px)/2)!important}
 .isToday{box-shadow:inset 0 0 0 2.5px var(--ac)}
 .todayChip{display:inline-block;background:var(--ac);color:#fff;margin:0 0 6px}
 .todayPill{display:inline-block;background:#fff;color:#111;font-size:14px;font-weight:800;padding:3px 12px;border-radius:999px;margin-bottom:12px}
@@ -119,21 +135,27 @@ button{cursor:pointer}
 .gCode{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .gCode b{font-size:20px;letter-spacing:.12em;background:rgba(0,0,0,.18);padding:2px 10px;border-radius:10px}
 .gCode button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:700}
-.codeBar{display:flex;gap:8px;margin-bottom:18px;max-width:440px}
+.codeRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 14px 6px}
+.calBtn{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:var(--soft);color:var(--mute);display:grid;place-items:center;padding:0;cursor:pointer}
+.codeBar{display:flex;align-items:center;gap:6px;width:270px;max-width:calc(100% - 60px);height:44px;margin:0;opacity:.6;padding:0 4px 0 14px;border-radius:14px;background:var(--soft);transition:box-shadow .2s}
+.codeBar:focus-within{box-shadow:inset 0 0 0 1.5px var(--line);opacity:1}
+.codeBar input{flex:1;min-width:0;border:0;background:transparent;padding:0;margin:0;height:24px;line-height:24px;display:block;-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);outline:0}
+.codeBar input::placeholder{letter-spacing:0;text-transform:none;font-weight:500;color:var(--mute);opacity:.8}
+.codeGo{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--mute);opacity:.5;display:grid;place-items:center;padding:0;transition:all .2s}
+.codeGo:not(:disabled){opacity:1;background:var(--ink);color:var(--bg);cursor:pointer}
+#codeMsg{margin:-4px 0 12px 16px;font-size:14px}
 #codeMsg:empty{display:none}
-.codeBar input{flex:1;padding:12px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);letter-spacing:.1em;text-transform:uppercase}
-.codeBar input:focus{border-color:var(--ac);outline:0}
 #gLeave{justify-self:start}
 #status{padding:24px;border:1.5px dashed var(--line);border-radius:22px;margin-bottom:24px}
 </style>
 <main id="home" class="wrap">
-<section class="hero" id="hero"><div><div class="todayRow"><p class="today" id="today"></p><button type="button" id="setBtn" class="snd" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><h1>초대하고,<br>누가 <em>오나요</em>?</h1></div><button id="newBtn" class="btn hidden" type="button">+ 새 행사</button></section>
-<div class="switch" id="hnav" role="tablist" aria-label="메뉴"><span class="knob" id="knob"></span><button type="button" role="tab" data-t="events">행사<small id="cEv"></small></button><button type="button" role="tab" data-t="dates">날짜 정하기<small id="cPo"></small></button><button type="button" role="tab" data-t="groups">모임<small id="cGr"></small></button></div>
-<form class="codeBar" id="codeForm" novalidate><input id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="참여 코드 6자리" aria-label="참여 코드"><button class="btn">들어가기</button></form>
-<p class="note" id="codeMsg" style="margin:-10px 0 14px"></p>
+<section class="hero" id="hero"><div><div class="todayRow"><p class="today" id="today"></p><button type="button" id="setBtn" class="snd" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><h1>초대하고,<br>누가 <em>오나요</em>?</h1></div><button id="newBtn" class="hidden" type="button" aria-label="새 행사" title="새 행사"><span class="pl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></section>
+<div class="codeRow"><form class="codeBar" id="codeForm" novalidate><input id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="참여 코드" aria-label="참여 코드 6자리"><button class="codeGo" aria-label="입장" disabled><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></form><button type="button" class="calBtn" id="calBtn" aria-label="내 일정" title="내 일정"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/></svg></button></div>
+<p class="note" id="codeMsg"></p>
+<div class="switch" id="hnav" role="tablist" aria-label="메뉴"><span class="knob" id="knob"></span><button type="button" role="tab" data-t="events">행사<small id="cEv"></small></button><button type="button" role="tab" data-t="dates">날짜 조율<small id="cPo"></small></button><button type="button" role="tab" data-t="groups">모임<small id="cGr"></small></button></div>
 <div class="pager2" id="pager">
 <div id="evSec" class="pane">
-<div class="tabs" id="tabs" role="tablist" aria-label="행사 보기"><button type="button" role="tab" data-f="all" aria-selected="true">전체</button><button type="button" role="tab" data-f="mine" aria-selected="false">내가 만든</button><button type="button" role="tab" data-f="ans" aria-selected="false">내가 답한</button></div>
+<div class="tabs hidden" id="tabs" role="tablist" aria-label="행사 보기"><button type="button" role="tab" data-f="all" aria-selected="true">전체</button><button type="button" role="tab" data-f="mine" aria-selected="false">내가 만든</button><button type="button" role="tab" data-f="ans" aria-selected="false">내가 답한</button></div>
 <p id="status" class="note">불러오는 중…</p>
 <div id="list" class="grid"></div>
 </div>
@@ -180,6 +202,13 @@ button{cursor:pointer}
 .pSaveMsg:empty{display:none}.pSaveMsg{font-weight:700;color:var(--ac)}
 .iBtns .btn{margin-top:8px}
 #iNote:empty{display:none}
+#iMembers:empty{display:none}
+#iMembers{margin:6px 0 10px}
+#iMembers h4{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.kRow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.kRow span{flex:1;font-weight:700}.kRow small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.kRow button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:700;font-size:13.5px}
+.kRow button.arm{border-color:#ff3b30;color:#ff3b30}
 .pDetail p{margin-top:8px;overflow-wrap:anywhere}.pDetail .btn{margin-top:14px}
 .ok.no{background:var(--mute)}
 .pDetail .ok{margin:0 6px 0 0}
@@ -187,7 +216,7 @@ button{cursor:pointer}
 </style>
 <main id="pv" class="hidden">
 <section class="evHero"><div class="wrap">
-<a href="#dates" class="back" id="pBack">← 날짜 정하기</a><button type="button" class="itemGear" id="pGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<a href="#dates" class="back" id="pBack">← 날짜 조율</a><button type="button" class="itemGear" id="pGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <h2 id="pTitle"></h2><p id="pRange" class="pRange"></p><p id="pDescT"></p><p id="pHostT" class="eHost"></p>
 <div class="ownerRow"><button id="pHostBtn" type="button" class="hidden">주최자 메뉴 열기</button><button id="pCodeBtn" type="button">참여 코드 보기</button><span id="pCodeBox" class="gCode hidden"><b id="pCodeT"></b><button type="button" id="pCodeCopy">복사</button><button type="button" id="pCodeClose">닫기</button></span><button id="pShare" type="button" class="iconBtn" aria-label="이 날짜 조율 링크 공유" title="링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="pFixEdit" type="button" class="hidden">확정 수정</button><button id="pDel" type="button" class="hidden">삭제</button><button id="pLock" type="button" class="hidden">잠그기</button><span class="hint" id="pShareMsg"></span></div>
 </div></section>
@@ -234,7 +263,7 @@ button{cursor:pointer}
 </style>
 <main id="ev" class="hidden">
 <section class="evHero"><div class="wrap">
-<a href="#" class="back">← 모든 행사</a><button type="button" class="itemGear" id="evGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<a href="#" class="back">← 행사</a><button type="button" class="itemGear" id="evGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <div class="evTop" id="evTop"><div><h2 id="eTitle"></h2><p id="eWhen"></p><p id="ePlace"></p><p id="eHost" class="eHost"></p></div></div>
 <p id="eDesc"></p>
 <div class="ownerRow hidden" id="ownerRow"><button id="hostBtn" type="button">주최자 메뉴 열기</button><button id="eCodeBtn" type="button">참여 코드 보기</button><span id="eCodeBox" class="gCode hidden"><b id="eCodeT"></b><button type="button" id="eCodeCopy">복사</button><button type="button" id="eCodeClose">닫기</button></span><button id="shareBtn" type="button" class="iconBtn" aria-label="이 행사 링크 공유" title="이 행사 링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="editBtn" type="button" class="hidden">수정</button><button id="delBtn" type="button" class="hidden">삭제</button><button id="lockBtn" type="button" class="hidden">잠그기</button><span class="hint" id="shareMsg"></span></div>
@@ -330,10 +359,45 @@ textarea{resize:vertical}
 <div class="sheet">
 <h3 id="iT">설정</h3>
 <p class="note" id="iNote"></p>
+<div id="iMembers"></div>
 <div class="iBtns"><button type="button" class="btn ghost wide hidden" id="leaveEv">이 행사에서 나가기</button><button type="button" class="btn ghost wide hidden" id="pLeave">이 날짜 조율에서 나가기</button><button type="button" class="btn ghost wide hidden" id="gLeave">모임 나가기</button></div>
 <div class="actions"><button type="button" class="btn" id="iClose">닫기</button></div>
 </div>
 </div>
+<div id="calModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cT">
+<div class="sheet calSheet">
+<div class="calHead"><h3 id="cT">내 일정</h3><span class="calActs"><button type="button" class="calSend" id="calSend" aria-label="내 캘린더에 추가" title="내 캘린더에 추가"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.5 13.5"/><path d="M21.5 2.5 14.5 21.5l-4-8-8-4z"/></svg></button><button type="button" class="btn ghost" id="calClose">닫기</button></span></div>
+<p class="note" id="calMsg"></p>
+<div class="calNav"><button type="button" id="calPrev" aria-label="이전 달">‹</button><b id="calMon"></b><button type="button" id="calNext" aria-label="다음 달">›</button></div>
+<div class="calGrid" id="calGrid"></div>
+<div id="calDay" class="calList"></div>
+<h4 class="calUpH">다가오는 일정</h4>
+<div id="calUp" class="calList"></div>
+</div>
+</div>
+<style>
+.calSheet{max-height:92vh;overflow:auto}
+.calHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.calHead h3{margin:0!important}
+.calActs{display:flex;align-items:center;gap:8px}
+.calSend{width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+#calMsg:empty{display:none}#calMsg{margin:0 0 8px;font-size:14px}
+.calNav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.calNav b{font-size:17px}
+.calNav button{width:40px;height:40px;border:0;border-radius:12px;background:var(--soft);font-size:22px;line-height:1;cursor:pointer}
+.calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calWd{text-align:center;font-size:12px;color:var(--mute);padding:2px 0 4px}
+.calD{position:relative;height:46px;border:0;border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;gap:4px;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.calD.today{color:var(--ac,#ff4d2e)}
+.calD.sel{background:var(--ink);color:var(--bg)}
+.calD i{display:flex;gap:3px}
+.calD i span{width:6px;height:6px;border-radius:50%}
+.calList{margin-top:12px}
+.calItem{display:flex;gap:12px;align-items:stretch;padding:10px 0;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
+.calItem .bar{flex:none;width:4px;border-radius:2px}
+.calItem b{display:block}
+.calItem small{color:var(--mute);font-size:13.5px}
+.calUpH{margin:18px 0 0;font-size:14px;color:var(--mute)}
+</style>
 <div id="setModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sT">
 <form id="setForm" class="sheet" novalidate>
 <h3 id="sT">설정</h3>
@@ -365,6 +429,7 @@ textarea{resize:vertical}
 <div class="ownerRow"><button id="gHostBtn" type="button" class="hidden">주최자 메뉴 열기</button><button id="gCodeBtn" type="button">참여 코드 보기</button><span id="gCodeBox" class="gCode hidden"><b id="gCodeT"></b><button type="button" id="gCodeCopy">복사</button><button type="button" id="gCodeClose">닫기</button></span><button id="gShare" type="button" class="iconBtn" aria-label="모임 초대 링크 공유" title="초대 링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="gDel" type="button" class="hidden">모임 삭제</button><button id="gLock" type="button" class="hidden">잠그기</button><span class="hint" id="gShareMsg"></span></div>
 </div></section>
 <section class="wrap pBody" id="gBody">
+<p class="note hidden" id="gKicked">주최자가 이 모임에서 내보냈어요.</p>
 <div id="gJoin" class="card hidden"><h3>이 모임에 참여할까요?</h3><div class="meBar"><label>내 이름<input id="gJoinName" maxlength="30" autocomplete="name" placeholder="멤버들에게 보일 이름"></label></div><button type="button" class="btn big" id="gJoinBtn">참여하기</button><p class="note" id="gJoinMsg"></p></div>
 <div class="gHead"><h3>다음 모임</h3><button type="button" class="btn" id="gNew">+ 다음 모임 날짜 정하기</button></div>
 <div id="gRounds" class="grid g1"></div>
@@ -507,9 +572,9 @@ let lang='ko';try{lang=localStorage.getItem('onayo-lang')||'ko'}catch(e){}
 const WDE={'일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat'};
 const MONE=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const I18N={
-'월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun','이 행사 설정':'Event settings','이 날짜 조율 설정':'Poll settings','이 모임 설정':'Group settings','주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'As the host, delete it from the host menu instead.','아직 참여하지 않았어요.':"You haven't joined yet.",'그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.':'Nothing found with that code.','해당하는 사람이 없어요.':'No one here.','+ 새 행사':'+ New event','+ 날짜 조율':'+ New poll','+ 새 모임':'+ New group','+ 다음 모임 날짜 정하기':'+ Pick next date',
-'행사':'Events','날짜 정하기':'Dates','모임':'Groups','전체':'All','내가 만든':'Mine','내가 답한':'Answered',
-'← 날짜 정하기':'← Dates','← 모든 행사':'← All events','← 모임':'← Groups',
+'월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun','참여 코드':'Join code','참여 코드 6자리':'6-character join code','입장':'Go','멤버 관리':'Members','내보내기':'Remove','정말 내보낼까요?':'Remove?','내보낼 멤버가 없어요.':'No members to remove.','주최자가 이 모임에서 내보냈어요.':'The host removed you from this group.','주최자가 이 날짜 조율에서 내보내서 칠할 수 없어요.':'The host removed you from this poll.','내 일정':'My schedule','내 캘린더에 추가':'Add to my calendar','내 캘린더에 보낼 다가오는 일정이 없어요.':'No upcoming plans to export.','캘린더 보내기는 웹사이트 버전에서 돼요.':'Calendar export works on the website version.','캘린더 파일을 만들지 못했어요.':'Could not create the calendar file.','새 행사':'New event','새 날짜 조율':'New poll','새 모임':'New group','다가오는 일정':'Upcoming','이 날은 일정이 없어요.':'Nothing on this day.','다가오는 일정이 없어요.':'Nothing upcoming.','이전 달':'Previous month','다음 달':'Next month','이 행사 설정':'Event settings','이 날짜 조율 설정':'Poll settings','이 모임 설정':'Group settings','주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'As the host, delete it from the host menu instead.','아직 참여하지 않았어요.':"You haven't joined yet.",'그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.':'Nothing found with that code.','해당하는 사람이 없어요.':'No one here.','+ 새 행사':'+ New event','+ 날짜 조율':'+ New poll','+ 새 모임':'+ New group','+ 다음 모임 날짜 정하기':'+ Pick next date',
+'행사':'Events','날짜 조율':'Dates','날짜 정하기':'Dates','모임':'Groups','전체':'All','내가 만든':'Mine','내가 답한':'Answered',
+'← 날짜 조율':'← Dates','← 행사':'← Events','← 모임':'← Groups',
 '갈게요':'Going','아마도':'Maybe','못 가요':"Can't go",'못 와요':"Can't come",'참석 인원(동행 포함)':'Attending (incl. guests)',
 '오실 건가요?':'Are you coming?','이름':'Name','함께 오는 사람':'Bringing','명':'','한마디 (선택)':'Message (optional)',
 '답장 보내기':'Send reply','고친 내용 저장':'Save changes','답장 완료':'Replied','답장 고치기':'Edit reply','이 행사에서 나가기':'Leave this event',
@@ -569,14 +634,14 @@ const I18N={
 const RULES=[
   [/\((일|월|화|수|목|금|토)\)/g,(m,d)=>'('+WDE[d]+')'],
   [/^(\d+)월 \((\w+)\)$/,(m,mo,d)=>MONE[+mo-1]+' ('+d+')'],
-  [/(\d{4})년 /g,'$1 '],
+  [/^(\d{4})년 (\d+)월$/,(m,y,mo)=>MONE[+mo-1]+' '+y],[/^외 (\d+)개$/,'+$1 more'],[/^일정 (\d+)개를 담은 파일을 만들었어요\. 열면 폰 캘린더에 추가할 수 있어요\.$/,'Created a file with $1 plans. Open it to add them to your calendar.'],[/(\d{4})년 /g,'$1 '],
   [/^(.+) 님, 갈게요$/,'$1 · Going'],[/^(.+) 님, 아마도$/,'$1 · Maybe'],[/^(.+) 님, 못 가요$/,"$1 · Can't go"],
   [/동행 (\d+)명/g,'+$1 guests'],[/^\+(\d+)명$/,'+$1'],
   [/^ 참석 예정( · 아마도 (\d+))?$/,(m,a,n)=>' going'+(n?' · '+n+' maybe':'')],
   [/^모두 되는 시간 · (\d+)명$/,"Everyone's free · $1"],
   [/^모두 되는 시간은 없어요 · 가장 많이 되는 시간 (\d+)\/(\d+)명$/,'No time works for all · best $1/$2'],
   [/(\d+)\/(\d+)명/g,'$1/$2'],[/^(\d+)명$/,'$1'],[/^(\d+)칸$/,'$1 slots'],[/^(\d+)회$/,'$1'],[/^(\d+)개$/,'$1'],
-  [/ 칠함/g,' painted'],[/아직 안 칠함: /g,'not yet: '],[/ 외 (\d+)개/g,' +$1 more'],[/ 외 (\d+)명/g,' +$1'],
+  [/^칠함 $/,'Painted '],[/ 칠함/g,' painted'],[/^아직: /,'Not yet: '],[/아직 안 칠함: /g,'not yet: '],[/ 외 (\d+)개/g,' +$1 more'],[/ 외 (\d+)명/g,' +$1'],
   [/^확정 · /,'Fixed · '],[/^다음 모임 · /,'Next · '],[/(\d+)회차 모임/g,'Meeting #$1'],
   [/^멤버 (\d+)명/,'$1 members'],[/ · 주최 나$/,' · Host: me'],[/ · 주최 /,' · Host '],
   [/^만든 사람 · /,'Created by '],[/^주최 · /,'Host · '],[/^구글 계정 · /,'Google · '],
@@ -740,7 +805,7 @@ function renderList(){
   $('#list').innerHTML=[...up,...past].map(([id,e])=>{const d=pd(e.date),c=countFor(id),mine=me&&rOf(me,id);
     const chips=(false?'<button type="button" class="chip lk lockChip" aria-label="링크 전용 행사"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>링크 전용</span></button>':'')+(mine?`<span class="chip ans">${ST[mine.s]}</span>`:'');
     const isT=e.date===td;
-    return `<a class="ecard${isT?' isToday':''}${isMine(id)?' mine':''}" href="#${esc(id)}" style="--ac:${acOf(e)}">${dotIf(id,e.host!==me?e.upd:0)}${isMine(id)?'<span class="chip host corner">주최</span>':''}<div class="eDate"><b>${d?d.getDate():'?'}</b><span>${d?(d.getMonth()+1)+'월 ('+WD[d.getDay()]+')':'미정'}</span></div><div class="eBody"><h3>${esc(e.title||'제목 없음')}</h3>${isT?'<span class="chip todayChip">오늘</span>':''}<p>${esc([e.time,e.place].filter(Boolean).join(' · '))}</p><p class="cnt"><strong>${c.p}명</strong> 참석 예정${c.m?' · 아마도 '+c.m:''}</p>${chips?`<div class="chips">${chips}</div>`:''}</div></a>`}).join('');
+    return `<a class="ecard${isT?' isToday':''}${isMine(id)?' mine':''}" href="#${esc(id)}" style="--ac:${acOf(e)}">${dotIf(id,e.host!==me?e.upd:0)}${isMine(id)?'<span class="chip host corner">주최</span>':''}<div class="eSide"><div class="eDate"><b>${d?d.getDate():'?'}</b><span>${d?(d.getMonth()+1)+'월 ('+WD[d.getDay()]+')':'미정'}</span></div>${chips?`<div class="eSub">${chips}</div>`:''}</div><div class="eBody"><h3>${esc(e.title||'제목 없음')}</h3>${isT?'<span class="chip todayChip">오늘</span>':''}<p>${esc([d?dLabel(d):'',e.time,e.place].filter(Boolean).join(' · '))}</p><p class="cnt"><strong>${c.p}명</strong> 참석 예정${c.m?' · 아마도 '+c.m:''}</p></div></a>`}).join('');
   if(loaded)status(arr.length?'':(filt==='mine'?'아직 만든 행사가 없어요. 위의 ‘+ 새 행사’로 첫 초대장을 만들어 보세요.':filt==='ans'?'아직 답장한 행사가 없어요.':'아직 열린 행사가 없어요. 위의 ‘+ 새 행사’로 첫 초대장을 만들어 보세요.'));
 }
 
@@ -962,7 +1027,8 @@ function pDays(P){const a=pd(P.start),b=pd(P.end);if(!a)return [];const out=[];c
 function pHours(P){const f=hInt(P.from,10),t=hInt(P.to,22);const out=[];for(let h=f;h<Math.max(t,f+1)&&h<24;h++)out.push(h);return out}
 const isPollMine=id=>!!(polls[id]&&me&&polls[id].host===me);
 function respOf(u,id){const r=obj(av[u]&&av[u][id]);return r&&Array.isArray(r.s)?r:null}
-function tally(id){const cnt={};let total=0;const who=[];for(const u in av){const r=respOf(u,id);if(!r)continue;total++;who.push([u,r]);for(const k of r.s)if(typeof k==='string')cnt[k]=(cnt[k]||0)+1}return{cnt,total,who}}
+const kickedOf=o=>o&&Array.isArray(o.kicked)?o.kicked:[];
+function tally(id){const cnt={};let total=0;const who=[];const kk=kickedOf(polls[id]);for(const u in av){const r=respOf(u,id);if(!r||kk.includes(u))continue;total++;who.push([u,r]);for(const k of r.s)if(typeof k==='string')cnt[k]=(cnt[k]||0)+1}return{cnt,total,who}}
 const dLabel=d=>`${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})`;
 function rangeText(P){const ds=pDays(P);if(!ds.length)return '';const a=ds[0],b=ds[ds.length-1];return `${dLabel(a)} ~ ${dLabel(b)} · ${hl(hInt(P.from,10))}~${hl(hInt(P.to,22))}`}
 
@@ -978,7 +1044,7 @@ function headUpdate(){if(headNow===homeTab)return;const first=!headNow;headNow=h
   el.innerHTML=`${esc(h[0])}<br>${esc(h[1])}<em>${esc(h[2])}</em>?`;if(!first){el.classList.remove('headIn');void el.offsetWidth;el.classList.add('headIn')}}
 function navUpdate(){headUpdate();
   for(const b of document.querySelectorAll('#hnav button'))b.setAttribute('aria-selected',b.dataset.t===homeTab);
-  $('#newBtn').textContent=homeTab==='dates'?'+ 날짜 조율':homeTab==='groups'?'+ 새 모임':'+ 새 행사';
+  {const nb=$('#newBtn'),lb=homeTab==='dates'?'새 날짜 조율':homeTab==='groups'?'새 모임':'새 행사';if(nb.getAttribute('aria-label')!==lb){nb.setAttribute('aria-label',lb);nb.title=lb;if(nb.dataset.t){nb.classList.remove('spin');void nb.offsetWidth;nb.classList.add('spin')}nb.dataset.t=homeTab}}
 }
 const TABS=['events','dates','groups'];
 const pager=$('#pager');
@@ -988,7 +1054,12 @@ let prog=false,progT=0;
 const endProg=()=>{prog=false;$('#knob').classList.remove('anim')};
 function goTab(t,smooth){if(t!==homeTab&&smooth)sfx.swish();homeTab=t;navUpdate();const x=Math.max(0,TABS.indexOf(t));const k=$('#knob');k.classList.toggle('anim',!!smooth);k.style.setProperty('--x',x);prog=!!smooth;clearTimeout(progT);if(smooth)progT=setTimeout(endProg,700);try{pager.scrollTo({left:x*pager.clientWidth,behavior:smooth?'smooth':'instant'})}catch(e){pager.scrollLeft=x*pager.clientWidth}fitPager()}
 pager.addEventListener('scrollend',()=>{if(prog){clearTimeout(progT);endProg()}});
-pager.addEventListener('scroll',()=>{if(prog)return;const x=Math.max(0,Math.min(2,pager.scrollLeft/Math.max(1,pager.clientWidth)));$('#knob').style.setProperty('--x',x);const t=TABS[Math.round(x)];if(t!==homeTab){homeTab=t;navUpdate();fitPager();sfx.swish()}},{passive:true});
+let dragging=false,snapT=0;
+pager.addEventListener('touchstart',()=>{dragging=true},{passive:true});
+pager.addEventListener('touchend',()=>{dragging=false;clearTimeout(snapT);snapT=setTimeout(snapFix,70)},{passive:true});
+pager.addEventListener('scrollend',()=>{clearTimeout(snapT);snapFix()});
+function snapFix(){if(dragging||prog)return;const w=pager.clientWidth;if(!w)return;const i=Math.max(0,Math.min(2,Math.round(pager.scrollLeft/w)));const target=i*w;if(Math.abs(pager.scrollLeft-target)>1)pager.scrollTo({left:target,behavior:'smooth'})}
+pager.addEventListener('scroll',()=>{clearTimeout(snapT);snapT=setTimeout(snapFix,70);if(prog)return;const x=Math.max(0,Math.min(2,pager.scrollLeft/Math.max(1,pager.clientWidth)));$('#knob').style.setProperty('--x',x);const t=TABS[Math.round(x)];if(t!==homeTab){homeTab=t;navUpdate();fitPager();sfx.swish()}},{passive:true});
 $('#hnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.t,true)});
 const paneRO=new ResizeObserver(fitPager);paneRO.observe($('#evSec'));paneRO.observe($('#pSec'));paneRO.observe($('#gSec'));
 window.addEventListener('resize',()=>{if(!$('#home').classList.contains('hidden'))goTab(homeTab,false)});
@@ -999,12 +1070,12 @@ function renderHome(){
   fitPager();
 }
 
-const visPolls=()=>Object.entries(polls).filter(([id,P])=>!P.grp&&pollState(P)!=='past'&&(isPollMine(id)||(me&&respOf(me,id))||seen[id]));
+const visPolls=()=>Object.entries(polls).filter(([id,P])=>!P.grp&&pollState(P)!=='past'&&(isPollMine(id)||(me&&respOf(me,id))||seen[id])&&!kickedOf(P).includes(me));
 function renderPolls(){
   const arr=visPolls().sort((a,b)=>(+b[1].created||0)-(+a[1].created||0));
-  $('#plist').innerHTML=arr.map(([id,P])=>{const t=tally(id);const chips=(me&&respOf(me,id)?'<span class="chip ans">칠함</span>':'');
+  $('#plist').innerHTML=arr.map(([id,P])=>{const t=tally(id);const chips='';const painted=t.who.filter(([,r])=>r.s.length>0).length;const mineP=!!(me&&respOf(me,id)&&respOf(me,id).s.length);
     const isT=pollState(P)==='today';
-    return `<a class="ecard${isT?' isToday':''}${isPollMine(id)?' mine':''}" href="#${esc(id)}" style="--ac:${acOf(P)}">${dotIf(id,P.host!==me?P.upd:0)}${isPollMine(id)?'<span class="chip host corner">주최</span>':''}<div class="eDate"><b>${t.total}</b><span>명 참여</span></div><div class="eBody"><h3>${esc(P.title||'제목 없음')}</h3>${isT?'<span class="chip todayChip">오늘</span>':''}<p>${esc(rangeText(P))}</p>${(()=>{const r=keyRuns(fixedOf(P));return r.length?`<p class="fixd">확정 · ${esc(r[0])}${r.length>1?' 외 '+(r.length-1)+'개':''}</p>`:''})()}${chips?`<div class="chips">${chips}</div>`:''}</div></a>`}).join('');
+    return `<a class="ecard${isT?' isToday':''}${isPollMine(id)?' mine':''}" href="#${esc(id)}" style="--ac:${acOf(P)}">${dotIf(id,P.host!==me?P.upd:0)}${isPollMine(id)?'<span class="chip host corner">주최</span>':''}<div class="eSide"><div class="eDate"><b>${t.total}</b><span>명 참여</span></div><div class="eSub"><span class="chip ans${t.total&&painted===t.total?'':' off'}">${painted}/${t.total}</span>${true?'<span class="chip ans ck'+(mineP?'':' off')+'"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-label="칠함"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':''}</div></div><div class="eBody"><h3>${esc(P.title||'제목 없음')}</h3>${isT?'<span class="chip todayChip">오늘</span>':''}${(()=>{const r=keyRuns(fixedOf(P));return r.length?`<p class="fixd">${r.slice(0,2).map(esc).join('<br>')}${r.length>2?'<br><span class="more">외 '+(r.length-2)+'개</span>':''}</p>`:`<p>${esc(rangeText(P))}</p>`})()}${chips?`<div class="chips">${chips}</div>`:''}</div></a>`}).join('');
   $('#pstatus').textContent=loaded&&!arr.length?'아직 날짜 조율이 없어요. 위의 ‘+ 날짜 조율’로 만들어 보세요.':'';
 }
 
@@ -1013,7 +1084,7 @@ function renderPoll(){
   $('#pBody').classList.toggle('hidden',!P);
   if(!P){$('#pTitle').textContent=loaded?'날짜 조율을 찾을 수 없어요':'불러오는 중…';for(const s of ['#pRange','#pDescT','#pHostT'])$(s).textContent='';$('#pDel').classList.add('hidden');return}
   $('#pv').style.setProperty('--ac',acOf(P.grp&&groups[P.grp]||P));
-  const gb=P.grp&&groups[P.grp];$('#pBack').href=gb?'#'+P.grp:'#dates';$('#pBack').textContent=gb?'← '+(gb.name||'모임'):'← 날짜 정하기';
+  const gb=P.grp&&groups[P.grp];$('#pBack').href=gb?'#'+P.grp:'#dates';$('#pBack').textContent=gb?'← '+(gb.name||'모임'):'← 날짜 조율';
   $('#pTitle').textContent=P.title||'제목 없음';
   $('#pRange').textContent=rangeText(P);
   $('#pDescT').textContent=P.desc||'';
@@ -1106,6 +1177,7 @@ async function savePoll(){
   const msg=t=>{$('#pSave').textContent=t};
   if(!db||!me){msg('로그인해야 저장돼요.');return}
   const n=$('#pName').value.trim()||myPollName();
+  if(kickedOf(polls[pcur]).includes(me)){msg('주최자가 이 날짜 조율에서 내보내서 칠할 수 없어요.');return}
   if(saving){saveAgain=true;return}
   saving=true;msg('저장하는 중…');const id=pcur;
   try{const ref=db.doc('avail/'+me);const s=await ref.get();const a={...(s.exists&&obj(s.data()&&s.data().a)||{})};
@@ -1173,27 +1245,27 @@ let groups={},groupHosted={},gm={},gcur=null,pollGrp=null,gDelArm=0,gLeaveArm=0;
 const TD=()=>ymd(today());
 function rebuildGroups(){const n={};for(const uid in groupHosted){const gr=groupHosted[uid];for(const id in gr){const g=obj(gr[id]);if(g)n[id]={...g,host:uid}}}groups=n;needNames([...Object.values(n).map(g=>g.host),...Object.keys(gm)])}
 const memOf=(u,gid)=>obj(gm[u]&&gm[u][gid]);
-function membersOf(gid){const out=[];for(const u in gm){const m=memOf(u,gid);if(m)out.push([u,m])}out.sort((a,b)=>(+a[1].at||0)-(+b[1].at||0));return out}
+function membersOf(gid){const out=[];const kk=kickedOf(groups[gid]);for(const u in gm){const m=memOf(u,gid);if(m&&!kk.includes(u))out.push([u,m])}out.sort((a,b)=>(+a[1].at||0)-(+b[1].at||0));return out}
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const codeOf=id=>{const g=groups[id]||events[id]||polls[id];return g&&typeof g.code==='string'&&/^[A-Z0-9]{6}$/.test(g.code)?g.code:String(id).slice(1,7).toUpperCase()};
 function newCode(){for(let k=0;k<50;k++){let c='';for(let i=0;i<6;i++)c+=CODECH[Math.floor(Math.random()*CODECH.length)];if(![...Object.keys(events),...Object.keys(polls),...Object.keys(groups)].some(id=>codeOf(id)===c))return c}return 'X'+Date.now().toString(36).slice(-5).toUpperCase()}
 const isGroupMine=id=>!!(groups[id]&&me&&groups[id].host===me);
-const isMember=id=>!!(me&&(memOf(me,id)||isGroupMine(id)));
+const isMember=id=>!!(me&&((memOf(me,id)&&!kickedOf(groups[id]).includes(me))||isGroupMine(id)));
 function pollState(P){
   const td=TD();const fx=fixedOf(P).map(k=>k.split('_')[0]).filter(d=>pd(d));
   if(fx.length)return fx.includes(td)?'today':fx.some(d=>d>td)?'live':'past';
   return String(P.end||'')<td?'past':'live';
 }
 function roundsOf(gid){return Object.entries(polls).filter(([,P])=>P.grp===gid).sort((a,b)=>(+b[1].created||0)-(+a[1].created||0))}
-const visGroups=()=>Object.entries(groups).filter(([id])=>isMember(id)||seen[id]);
+const visGroups=()=>Object.entries(groups).filter(([id,g])=>(isMember(id)||seen[id])&&!kickedOf(g).includes(me));
 
 function renderGroups(){
   const arr=visGroups().sort((a,b)=>(+b[1].created||0)-(+a[1].created||0));
   $('#glist').innerHTML=arr.map(([id,g])=>{const mem=membersOf(id).length;const live=roundsOf(id).filter(([,P])=>pollState(P)!=='past');
     const fixedLive=live.filter(([,P])=>fixedOf(P).length).map(([,P])=>[...fixedOf(P)].sort()[0]).sort();
     const td=live.some(([,P])=>pollState(P)==='today');
-    const nextTxt=fixedLive.length?'다음 모임 · '+(keyRuns([fixedLive[0]])[0]||''):live.length?'날짜 정하는 중':'예정된 모임 없음';
-    return `<a class="ecard${isGroupMine(id)?' mine':''}${td?' isToday':''}" href="#${esc(id)}" style="--ac:${acOf(g)}">${dotIf(id,Math.max(0,...roundsOf(id).map(([,P])=>P.host!==me?Math.max(+P.upd||0,+P.created||0):0)))}${isGroupMine(id)?'<span class="chip host corner">주최</span>':''}<div class="eDate"><b>${mem}</b><span>명 멤버</span></div><div class="eBody"><h3>${esc(g.name||'이름 없는 모임')}</h3>${td?'<span class="chip todayChip">오늘 모임</span>':''}<p${fixedLive.length?' class="fixd"':''}>${esc(nextTxt)}</p></div></a>`}).join('');
+    const nextTxt=fixedLive.length?'':live.length?'날짜 정하는 중':'예정된 모임 없음';const nextD=fixedLive.length?(keyRuns([fixedLive[0]])[0]||''):'';
+    return `<a class="ecard${isGroupMine(id)?' mine':''}${td?' isToday':''}" href="#${esc(id)}" style="--ac:${acOf(g)}">${dotIf(id,Math.max(0,...roundsOf(id).map(([,P])=>P.host!==me?Math.max(+P.upd||0,+P.created||0):0)))}${isGroupMine(id)?'<span class="chip host corner">주최</span>':''}<div class="eDate"><b>${mem}</b><span>명 멤버</span></div><div class="eBody"><h3>${esc(g.name||'이름 없는 모임')}</h3>${td?'<span class="chip todayChip">오늘 모임</span>':''}<p class="nextM">${nextD?`다음 모임 · <span class="nmD">${esc(nextD)}</span>`:esc(nextTxt)}</p></div></a>`}).join('');
   $('#gstatus').textContent=loaded&&!arr.length?'아직 들어간 모임이 없어요. ‘+ 새 모임’으로 만들고 링크로 멤버를 초대해 보세요.':'';
 }
 
@@ -1210,14 +1282,15 @@ function renderGroup(){
   $('#gLock').classList.toggle('hidden',!gmine||!gopen||!needPin());
   $('#gDel').classList.toggle('hidden',!((gmine&&gopen)||(owner&&!gmine)));
   $('#gMemRow').innerHTML=mem.map(([u,m])=>{const n=String(m.n||'멤버'),an=acct(u);return `<span class="gm" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===me?' <small>나</small>':''}${u===g.host?'<em>주최</em>':''}</span>`}).join('');
-  const joined=isMember(gcur);
-  $('#gJoin').classList.toggle('hidden',joined);
+  const joined=isMember(gcur),kickedMe=!!(me&&kickedOf(g).includes(me));
+  $('#gJoin').classList.toggle('hidden',joined||kickedMe);
+  $('#gKicked').classList.toggle('hidden',!kickedMe);
   if(!joined&&!$('#gJoinName').value)$('#gJoinName').value=savedName();
   $('#gLeave').classList.toggle('hidden',!(me&&memOf(me,gcur)&&!isGroupMine(gcur)));
   $('#gNew').classList.toggle('hidden',!(isGroupMine(gcur)||owner));
   const rs=roundsOf(gcur),live=rs.filter(([,P])=>pollState(P)!=='past').sort((a,b)=>(pollState(b[1])==='today')-(pollState(a[1])==='today')),past=rs.filter(([,P])=>pollState(P)==='past');
   $('#gRounds').innerHTML=live.length?live.map(([id,P])=>{const st=pollState(P),t=tally(id),fx=keyRuns(fixedOf(P));const notYet=mem.filter(([u])=>!respOf(u,id)).map(([,m])=>String(m.n||'멤버'));
-    return `<a class="ecard${st==='today'?' isToday':''}" href="#${esc(id)}">${dotIf(id,P.host!==me?P.upd:0)}<div class="eBody"><h3>${esc(P.title||'모임')}</h3>${st==='today'?'<span class="chip todayChip">오늘</span>':''}${fx.length?`<p class="fixd">확정 · ${esc(fx.join(', '))}</p>`:`<p>${esc(rangeText(P))}</p><p class="cnt"><strong>${t.total}/${mem.length}명</strong> 칠함${notYet.length?' · 아직 안 칠함: '+esc(notYet.slice(0,6).join(', '))+(notYet.length>6?' 외 '+(notYet.length-6)+'명':''):''}</p>`}</div></a>`}).join(''):'<p class="note">예정된 모임이 없어요. 다음 모임 날짜를 정해 보세요.</p>';
+    return `<a class="ecard${st==='today'?' isToday':''}" href="#${esc(id)}">${dotIf(id,P.host!==me?P.upd:0)}<div class="eBody"><h3>${esc(P.title||'모임')}</h3>${st==='today'?'<span class="chip todayChip">오늘</span>':''}${fx.length?`<p class="fixd">${esc(fx.join(', '))}</p>`:`<p>${esc(rangeText(P))}</p><p class="cnt"><span class="chip paint"><b>${t.who.filter(([,r])=>r.s.length>0).length}/${mem.length}</b> <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-label="칠함"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${notYet.length?`<span class="notYet">아직: ${esc(notYet.slice(0,6).join(', '))}${notYet.length>6?' 외 '+(notYet.length-6)+'명':''}</span>`:''}</p>`}</div></a>`}).join(''):'<p class="note">예정된 모임이 없어요. 다음 모임 날짜를 정해 보세요.</p>';
   $('#gPast').classList.toggle('hidden',!past.length);
   $('#gPastN').textContent=past.length+'회';
   $('#gPastList').innerHTML=past.map(([id,P])=>{const fx=keyRuns(fixedOf(P));return `<li><a href="#${esc(id)}">${esc(P.title||'모임')}</a> · ${esc(fx.length?fx.join(', '):'확정 안 됨')}</li>`}).join('');
@@ -1253,11 +1326,11 @@ $('#gLock').addEventListener('click',()=>{delete unlocked[gcur];renderGroup()});
 $('#gCodeBtn').addEventListener('click',()=>{$('#gCodeBtn').classList.add('hidden');$('#gCodeBox').classList.remove('hidden')});
 $('#gCodeClose').addEventListener('click',()=>{$('#gCodeBox').classList.add('hidden');$('#gCodeBtn').classList.remove('hidden')});
 $('#gCodeCopy').addEventListener('click',async()=>{const c=codeOf(gcur);try{await navigator.clipboard.writeText(c);$('#gCodeCopy').textContent='복사됨'}catch(e){$('#gCodeCopy').textContent=c}setTimeout(()=>{$('#gCodeCopy').textContent='복사'},2000)});
-$('#codeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)});
+$('#codeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);$('.codeGo').disabled=e.target.value.length!==6;$('#codeMsg').textContent=''});
 $('#codeForm').addEventListener('submit',e=>{e.preventDefault();const c=$('#codeIn').value;const id=[...Object.keys(events),...Object.keys(polls),...Object.keys(groups)].find(id=>codeOf(id)===c);
   if(c.length!==6){$('#codeMsg').textContent='코드 6자리를 넣어 주세요.';sfx.err();return}
   if(!id){$('#codeMsg').textContent='그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.';sfx.err();return}
-  $('#codeMsg').textContent='';$('#codeIn').value='';location.hash=id});
+  $('#codeMsg').textContent='';$('#codeIn').value='';$('.codeGo').disabled=true;location.hash=id});
 
 /* create group */
 function openGroupForm(){$('#gfName').value='';$('#gfDesc').value='';$('#gfMe').value=savedName();$('#gfPin').value='';$('#gfPinWrap').classList.toggle('hidden',!needPin());$('#gfMsg').textContent='';$('#gModal').classList.remove('hidden');$('#gfName').focus()}
@@ -1296,12 +1369,32 @@ for(const [p,getId] of [['e',()=>cur],['p',()=>pcur]]){
 $('#counts').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;e.stopPropagation();evFilt=evFilt===b.dataset.f?null:b.dataset.f;renderEvent()});
 document.addEventListener('click',e=>{if(evFilt&&cur&&!e.target.closest('#counts')){evFilt=null;renderEvent()}});
 /* 각 이벤트 설정(톱니바퀴) */
+function renderKick(kind){
+  const box=$('#iMembers');box.innerHTML='';
+  let rows=[];
+  if(kind==='p'&&pcur&&(isPollMine(pcur)||owner)){rows=tally(pcur).who.filter(([u])=>u!==polls[pcur].host).map(([u,r])=>[u,String(r.n||'이름 없음')])}
+  else if(kind==='g'&&gcur&&(isGroupMine(gcur)||owner)){rows=membersOf(gcur).filter(([u])=>u!==groups[gcur].host).map(([u,m])=>[u,String(m.n||'멤버')])}
+  else return;
+  box.innerHTML='<h4>멤버 관리</h4>'+(rows.length?rows.map(([u,n])=>`<div class="kRow"><span>${esc(n)}<small>${esc(acctLabel(u))}</small></span><button type="button" data-kick="${esc(u)}">내보내기</button></div>`).join(''):'<p class="note">내보낼 멤버가 없어요.</p>');
+  box.dataset.kind=kind;
+}
+$('#iMembers').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-kick]');if(!b)return;
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='정말 내보낼까요?';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='내보내기'}},4000);return}
+  const u=b.dataset.kick,kind=$('#iMembers').dataset.kind;b.disabled=true;
+  try{
+    if(kind==='p'){const P=polls[pcur];const pl=await editDoc('pollhosts','pl',P.host,o=>{if(o[pcur])o[pcur]={...o[pcur],kicked:[...new Set([...kickedOf(o[pcur]),u])]}});pollHosted={...pollHosted,[P.host]:pl};rebuildPolls()}
+    else{const g=groups[gcur];const gr=await editDoc('grouphosts','gr',g.host,o=>{if(o[gcur])o[gcur]={...o[gcur],kicked:[...new Set([...kickedOf(o[gcur]),u])]}});groupHosted={...groupHosted,[g.host]:gr};rebuildGroups()}
+    sfx.chime();rerender();renderKick(kind);
+  }catch(err){b.disabled=false;sfx.err()}
+});
 function openItem(kind){
   const L={e:'이 행사 설정',p:'이 날짜 조율 설정',g:'이 모임 설정'};$('#iT').textContent=L[kind];
   const can={e:!!(me&&cur&&rOf(me,cur)),p:!!(me&&pcur&&respOf(me,pcur)&&!isPollMine(pcur)),g:!!(me&&gcur&&memOf(me,gcur)&&!isGroupMine(gcur))};
   $('#leaveEv').classList.toggle('hidden',!(kind==='e'&&can.e));$('#pLeave').classList.toggle('hidden',!(kind==='p'&&can.p));$('#gLeave').classList.toggle('hidden',!(kind==='g'&&can.g));
   const host=kind==='e'?isMine(cur):kind==='p'?isPollMine(pcur):isGroupMine(gcur);
-  $('#iNote').textContent=can[kind]?'':host?'주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'아직 참여하지 않았어요.';
+  $('#iNote').textContent=can[kind]?'':host?(kind==='e'?'주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':''):'아직 참여하지 않았어요.';
+  renderKick(kind);
   $('#itemModal').classList.remove('hidden');
 }
 function closeItem(){$('#itemModal').classList.add('hidden')}
@@ -1311,6 +1404,66 @@ $('#gGear').addEventListener('click',()=>openItem('g'));
 $('#iClose').addEventListener('click',closeItem);
 $('#itemModal').addEventListener('click',e=>{if(e.target.id==='itemModal')closeItem()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeItem()});
+
+/* 내 일정 캘린더 */
+let calY=0,calM=0,calSel='';
+function runsOf(hs){hs=[...new Set(hs)].sort((a,b)=>a-b);const out=[];let s0=hs[0],p=hs[0];for(let i=1;i<=hs.length;i++){if(hs[i]===p+1){p=hs[i];continue}out.push(hl(s0)+'~'+hl(p+1));s0=p=hs[i]}return out}
+function calItems(){
+  const out=[];
+  for(const [id,e] of Object.entries(events)){if(!pd(e.date))continue;const r=me&&rOf(me,id);if(isMine(id)||(r&&r.s==='yes'))out.push({d:e.date,t:e.time||'',title:e.title||'행사',id,ac:acOf(e),k:'행사'})}
+  for(const [id,P] of Object.entries(polls)){
+    const fx=fixedOf(P);if(!fx.length||kickedOf(P).includes(me))continue;
+    const g=P.grp&&groups[P.grp];
+    const ok=P.grp?!!(g&&isMember(P.grp)):(isPollMine(id)||!!(me&&respOf(me,id)));if(!ok)continue;
+    const by={};for(const k of fx){const [d,h]=String(k).split('_');if(pd(d)&&/^\d+$/.test(h))(by[d]=by[d]||[]).push(+h)}
+    for(const d in by)out.push({d,t:runsOf(by[d]).join(', '),title:(g?(g.name||'모임')+' · ':'')+(P.title||'날짜 조율'),id,ac:acOf(g||P),k:g?'모임':'날짜 조율'});
+  }
+  return out.sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+}
+const itemHtml=x=>{const d=pd(x.d);return `<a class="calItem" href="#${esc(x.id)}"><span class="bar" style="background:${x.ac}"></span><span><b>${esc(x.title)}</b><small>${esc([d?dLabel(d):'',x.t,x.k].filter(Boolean).join(' · '))}</small></span></a>`};
+function renderCal(){
+  const items=calItems(),by={};for(const x of items)(by[x.d]=by[x.d]||[]).push(x);
+  $('#calMon').textContent=`${calY}년 ${calM+1}월`;
+  const first=new Date(calY,calM,1),days=new Date(calY,calM+1,0).getDate(),td=ymd(today());
+  let h=WD.map(w=>`<div class="calWd">${w}</div>`).join('')+'<div></div>'.repeat(first.getDay());
+  for(let n=1;n<=days;n++){const k=ymd(new Date(calY,calM,n)),xs=by[k]||[];
+    h+=`<button type="button" class="calD${k===td?' today':''}${k===calSel?' sel':''}" data-d="${k}">${n}<i>${xs.slice(0,3).map(x=>`<span style="background:${x.ac}"></span>`).join('')}</i></button>`}
+  $('#calGrid').innerHTML=h;
+  const sel=by[calSel]||[];const sd=pd(calSel);
+  $('#calDay').innerHTML=sd?`<h4 class="calUpH" style="margin-top:4px">${esc(dLabel(sd))}</h4>`+(sel.length?sel.map(itemHtml).join(''):'<p class="note" style="padding:8px 0">이 날은 일정이 없어요.</p>'):'';
+  const up=items.filter(x=>x.d>=td).slice(0,6);
+  $('#calUp').innerHTML=up.length?up.map(itemHtml).join(''):'<p class="note" style="padding:8px 0">다가오는 일정이 없어요.</p>';
+}
+function icsText(){
+  const td=ymd(today()),it=calItems().filter(x=>x.d>=td),esc2=t=>String(t).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//onayo//KR','CALSCALE:GREGORIAN'];
+  it.forEach((x,i)=>{const d=x.d.replace(/-/g,'');const base={uid:x.id+'-'+d+'-'+i+'@onayo',sum:x.title};
+    const ranges=[...String(x.t).matchAll(/(\d{2}):00~(\d{2}):00/g)];
+    const one=/^(\d{1,2}):(\d{2})$/.exec(String(x.t).trim());
+    const push=(s,e)=>{L.push('BEGIN:VEVENT','UID:'+base.uid+'-'+L.length,'DTSTAMP:'+stamp,...(s?['DTSTART:'+d+'T'+s,'DTEND:'+(e.length>6?e:d+'T'+e)]:['DTSTART;VALUE=DATE:'+d]),'SUMMARY:'+esc2(base.sum),'DESCRIPTION:'+esc2(x.k+(x.t?' · '+x.t:'')),'END:VEVENT')};
+    if(ranges.length)ranges.forEach(r=>{let e=+r[2];const ed=e>=24?(()=>{const n=pd(x.d);n.setDate(n.getDate()+1);return ymd(n).replace(/-/g,'')+'T000000'})():String(e).padStart(2,'0')+'0000';push(r[1]+'0000',ed)});
+    else if(one){const h=+one[1],mi=one[2],eh=Math.min(h+2,23);push(String(h).padStart(2,'0')+mi+'00',String(eh).padStart(2,'0')+mi+'00')}
+    else push('','');
+  });
+  L.push('END:VCALENDAR');return {text:L.join('\r\n'),n:it.length};
+}
+$('#calSend')&&0;
+function openCal(){const t=today();calY=t.getFullYear();calM=t.getMonth();calSel=ymd(t);renderCal();$('#calModal').classList.remove('hidden')}
+const closeCal=()=>{$('#calModal').classList.add('hidden');$('#calMsg').textContent=''};
+$('#calBtn').addEventListener('click',openCal);
+$('#calSend').addEventListener('click',()=>{
+  const {text,n}=icsText(),msg=t=>{$('#calMsg').textContent=t};
+  if(!n){msg('내 캘린더에 보낼 다가오는 일정이 없어요.');return}
+  if(!window.onayoAccount){msg('캘린더 보내기는 웹사이트 버전에서 돼요.');return}
+  try{const url=URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='onayo.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    msg('일정 '+n+'개를 담은 파일을 만들었어요. 열면 폰 캘린더에 추가할 수 있어요.')}catch(e){msg('캘린더 파일을 만들지 못했어요.')}
+});
+$('#calClose').addEventListener('click',closeCal);
+$('#calModal').addEventListener('click',e=>{if(e.target.id==='calModal'){closeCal();return}if(e.target.closest('.calItem'))closeCal();const b=e.target.closest('[data-d]');if(b){calSel=b.dataset.d;renderCal()}});
+$('#calPrev').addEventListener('click',()=>{calM--;if(calM<0){calM=11;calY--}renderCal()});
+$('#calNext').addEventListener('click',()=>{calM++;if(calM>11){calM=0;calY++}renderCal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCal()});
 
 route();
 (async()=>{
