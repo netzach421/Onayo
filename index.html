@@ -1182,6 +1182,7 @@ function renderPoll(){
   $('#pBody').classList.toggle('hidden',!P);
   if(!P){$('#pTitle').textContent=loaded?'날짜 조율을 찾을 수 없어요':'불러오는 중…';for(const s of ['#pRange','#pDescT','#pHostT'])$(s).textContent='';$('#pDel').classList.add('hidden');return}
   $('#pv').style.setProperty('--ac',acOf(P.grp&&groups[P.grp]||P));
+  $('#pCodePill').classList.toggle('hidden',!!P.grp);if(P.grp)hideCode('p');
   const gb=P.grp&&groups[P.grp];$('#pBack').href=gb?'#'+P.grp:'#dates';$('#pBack').textContent=gb?'← '+(gb.name||'모임'):'← 날짜 조율';
   $('#pTitle').textContent=P.title||'제목 없음';
   $('#pRange').textContent=rangeText(P);
@@ -1453,7 +1454,7 @@ $('#gHostBtn').addEventListener('click',()=>{const g=groups[gcur];if(g)askPin(re
 $('#gLock').addEventListener('click',()=>{delete unlocked[gcur];renderGroup()});
 $('#gCodeCopy').addEventListener('click',async()=>{const c=codeOf(gcur);try{await navigator.clipboard.writeText(c);$('#gCodeCopy').textContent='복사됨'}catch(e){$('#gCodeCopy').textContent=c}setTimeout(()=>{$('#gCodeCopy').textContent='복사'},2000)});
 $('#codeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);$('.codeGo').disabled=e.target.value.length!==6;$('#codeMsg').textContent=''});
-$('#codeForm').addEventListener('submit',e=>{e.preventDefault();const c=$('#codeIn').value;const id=[...Object.keys(events),...Object.keys(polls),...Object.keys(groups)].find(id=>codeOf(id)===c);
+$('#codeForm').addEventListener('submit',e=>{e.preventDefault();const c=$('#codeIn').value;const id=[...Object.keys(events),...Object.keys(polls).filter(k=>!polls[k].grp),...Object.keys(groups)].find(id=>codeOf(id)===c);
   if(c.length!==6){$('#codeMsg').textContent='코드 6자리를 넣어 주세요.';sfx.err();return}
   if(!id){$('#codeMsg').textContent='그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.';sfx.err();return}
   $('#codeMsg').textContent='';$('#codeIn').value='';$('.codeGo').disabled=true;location.hash=id});
