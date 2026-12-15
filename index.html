@@ -85,8 +85,9 @@ button{cursor:pointer}
 .chip.paint{display:inline-flex;align-items:center;gap:4px}
 .chip.paint b{font-weight:900}
 .notYet{color:var(--mute);font-size:14px;margin-left:8px}
-.nextM{color:var(--ink)!important;font-weight:700;margin-top:6px}
-.nmD{color:var(--ac)}
+.nextM{color:var(--mute)!important;font-weight:700;margin-top:6px}
+.nmD{color:var(--ac);display:block;font-size:17px;white-space:nowrap;margin-top:2px}
+.eBody .fixd{font-size:17px;line-height:1.4}
 .fixd .more{color:var(--mute);font-weight:600;font-size:14px}
 .chip.ans{color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}
 #status:empty{display:none}
@@ -127,17 +128,28 @@ button{cursor:pointer}
 #gPast summary{cursor:pointer;font-weight:800;font-size:18px;min-height:32px}
 #gPast summary small{color:var(--mute);font-weight:500;margin-left:4px}
 #gPast ul{margin:10px 0 0;padding-left:20px}#gPast li{margin:6px 0;color:var(--mute)}#gPast li a{color:var(--ink);font-weight:700}
-.gMemRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.memWrap{display:flex;align-items:flex-start;gap:8px;margin-top:16px}
+.gMemRow{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px 2px}
+.gMemRow.ov:not(.all){-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.gMemRow::-webkit-scrollbar{display:none}
+.gMemRow.all{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.gMemRow .gm{flex:none;white-space:nowrap}
+.memMore{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;margin-top:2px}
+.memMore svg{transition:transform .2s}
+.memMore[aria-expanded=true] svg{transform:rotate(180deg)}
 .gm{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.18);font-size:14px;font-weight:700}
 .gm i{width:26px;height:26px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900}
 .gm small{font-weight:500;opacity:.8}
+.pinHint{display:block;margin-top:6px;font-size:12.5px;font-weight:400;color:var(--mute)}
+.gm.me{box-shadow:0 0 0 2px #fff}
 .gm em{font-style:normal;font-size:11px;background:#111;color:#fff;padding:1px 7px;border-radius:999px}
 .gCode{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .gCode b{font-size:20px;letter-spacing:.12em;background:rgba(0,0,0,.18);padding:2px 10px;border-radius:10px}
 .gCode button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:700}
-.codeRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 14px 6px}
+.codeRow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0 14px 6px}
 .calBtn{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:var(--soft);color:var(--mute);display:grid;place-items:center;padding:0;cursor:pointer}
-.codeBar{display:flex;align-items:center;gap:6px;width:270px;max-width:calc(100% - 60px);height:44px;margin:0;opacity:.6;padding:0 4px 0 14px;border-radius:14px;background:var(--soft);transition:box-shadow .2s}
+.rBtns{display:flex;gap:8px;flex:none}
+.codeBar{display:flex;align-items:center;gap:6px;flex:1;width:auto;max-width:240px;height:44px;margin:0;opacity:.6;padding:0 4px 0 14px;border-radius:14px;background:var(--soft);transition:box-shadow .2s}
 .codeBar:focus-within{box-shadow:inset 0 0 0 1.5px var(--line);opacity:1}
 .codeBar input{flex:1;min-width:0;border:0;background:transparent;padding:0;margin:0;height:24px;line-height:24px;display:block;-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);outline:0}
 .codeBar input::placeholder{letter-spacing:0;text-transform:none;font-weight:500;color:var(--mute);opacity:.8}
@@ -150,7 +162,7 @@ button{cursor:pointer}
 </style>
 <main id="home" class="wrap">
 <section class="hero" id="hero"><div><div class="todayRow"><p class="today" id="today"></p><button type="button" id="setBtn" class="snd" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><h1>초대하고,<br>누가 <em>오나요</em>?</h1></div><button id="newBtn" class="hidden" type="button" aria-label="새 행사" title="새 행사"><span class="pl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></section>
-<div class="codeRow"><form class="codeBar" id="codeForm" novalidate><input id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="참여 코드" aria-label="참여 코드 6자리"><button class="codeGo" aria-label="입장" disabled><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></form><button type="button" class="calBtn" id="calBtn" aria-label="내 일정" title="내 일정"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/></svg></button></div>
+<div class="codeRow"><form class="codeBar" id="codeForm" novalidate><input id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="참여 코드" aria-label="참여 코드 6자리"><button class="codeGo" aria-label="입장" disabled><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></form><span class="rBtns"><button type="button" class="calBtn" id="ttBtn" aria-label="내 시간표" title="내 시간표"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 9h17M9 3.5v17"/><path d="M13 13h4M13 16.5h2"/></svg></button><button type="button" class="calBtn" id="calBtn" aria-label="내 일정" title="내 일정"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/></svg></button></span></div>
 <p class="note" id="codeMsg"></p>
 <div class="switch" id="hnav" role="tablist" aria-label="메뉴"><span class="knob" id="knob"></span><button type="button" role="tab" data-t="events">행사<small id="cEv"></small></button><button type="button" role="tab" data-t="dates">날짜 조율<small id="cPo"></small></button><button type="button" role="tab" data-t="groups">모임<small id="cGr"></small></button></div>
 <div class="pager2" id="pager">
@@ -173,7 +185,7 @@ button{cursor:pointer}
 .pIntro{margin-bottom:18px}
 #pstatus:empty{display:none}
 #pstatus{padding:24px;border:1.5px dashed var(--line);border-radius:22px;margin-bottom:24px}
-.pRange{font-size:clamp(17px,2.4vw,21px);font-weight:700;margin-top:10px}
+.pRange{font-size:clamp(17px,2.4vw,21px);font-weight:400;margin-top:10px}
 #pDescT{margin-top:14px;white-space:pre-line}#pDescT:empty{display:none}
 #pTitle{font-size:clamp(30px,5vw,48px);margin-top:14px}
 .pBody{padding-top:24px;padding-bottom:64px;display:grid;gap:16px}
@@ -188,21 +200,30 @@ button{cursor:pointer}
 .pager .btn{width:44px;padding:0;font-size:22px}
 #pPage{font-weight:700;font-size:15px;text-align:center}
 .pGrid{display:grid;gap:3px}
-.pGrid.me{touch-action:none;user-select:none;-webkit-user-select:none}
+.pGrid.me{user-select:none;-webkit-user-select:none}
+.pGrid.me .c{touch-action:none}
+.pGrid .th,.pGrid .dh,.pGrid .cw{touch-action:pan-y}
+.pGrid .th{align-self:stretch;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;margin-right:4px;border-radius:10px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--soft) 60%,transparent))}
 .dh{text-align:center;font-size:12px;line-height:1.25;color:var(--mute);padding-bottom:4px}
 .dh b{display:block;font-size:14px;color:var(--ink)}
 .th{font-size:12px;color:var(--mute);text-align:right;padding-right:6px;align-self:center}
 .c{height:32px;border-radius:8px;background:var(--soft);font-size:12px;font-weight:700;display:grid;place-items:center;cursor:pointer;transition:background .1s}
+.cw{display:flex;flex-direction:column;gap:2px;height:44px}
+.cw .c{height:auto;flex:1;min-height:0;font-size:10.5px;line-height:1}
+.cw .c.a{border-radius:8px 8px 3px 3px}.cw .c.b{border-radius:3px 3px 8px 8px}
+.cw .c.bz::after{font-size:12px}
 .pGrid.me .c.on{background:var(--ac)}
 .c.all{box-shadow:inset 0 0 0 2.5px var(--ink)}
 .c.sel{outline:3px solid var(--ink);outline-offset:1px}
 .legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .legend i{width:120px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--ac))}
 .lgAll{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 2.5px var(--ink);margin-left:12px}
+.pMine{background:var(--soft);border-radius:16px;padding:14px 16px}.pMine b{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}.pMine ul{margin:0;padding-left:18px}.pMine li{font-weight:700;margin:2px 0}
 .pSaveMsg:empty{display:none}.pSaveMsg{font-weight:700;color:var(--ac)}
 .iBtns .btn{margin-top:8px}
 #iNote:empty{display:none}
 #iMembers:empty{display:none}
+.iHost{margin:4px 0 12px}.iHost h4{margin:0 0 4px;font-size:14px;color:var(--mute)}.iHost .btn{margin-top:8px}
 #iMembers{margin:6px 0 10px}
 #iMembers h4{margin:0 0 6px;font-size:14px;color:var(--mute)}
 .kRow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
@@ -217,8 +238,8 @@ button{cursor:pointer}
 <main id="pv" class="hidden">
 <section class="evHero"><div class="wrap">
 <a href="#dates" class="back" id="pBack">← 날짜 조율</a><button type="button" class="itemGear" id="pGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-<h2 id="pTitle"></h2><p id="pRange" class="pRange"></p><p id="pDescT"></p><p id="pHostT" class="eHost"></p><div class="gMemRow" id="pMemRow"></div>
-<div class="ownerRow"><button id="pHostBtn" type="button" class="hidden">주최자 메뉴 열기</button><button id="pCodeBtn" type="button">참여 코드 보기</button><span id="pCodeBox" class="gCode hidden"><b id="pCodeT"></b><button type="button" id="pCodeCopy">복사</button><button type="button" id="pCodeClose">닫기</button></span><button id="pShare" type="button" class="iconBtn" aria-label="이 날짜 조율 링크 공유" title="링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="pFixEdit" type="button" class="hidden">확정 수정</button><button id="pDel" type="button" class="hidden">삭제</button><button id="pLock" type="button" class="hidden">잠그기</button><span class="hint" id="pShareMsg"></span></div>
+<h2 id="pTitle"></h2><p id="pRange" class="pRange"></p><p id="pDescT"></p><p id="pHostT" class="eHost"></p><div class="memWrap"><div class="gMemRow" id="pMemRow"></div><button type="button" class="memMore hidden" data-for="pMemRow" aria-label="멤버 모두 보기" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="ownerRow"><button id="pCodeBtn" type="button">참여 코드 보기</button><span id="pCodeBox" class="gCode hidden"><b id="pCodeT"></b><button type="button" id="pCodeCopy">복사</button><button type="button" id="pCodeClose">닫기</button></span><button id="pShare" type="button" class="iconBtn" aria-label="이 날짜 조율 링크 공유" title="링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><span class="hint" id="pShareMsg"></span></div>
 </div></section>
 <section class="wrap pBody" id="pBody">
 <div class="seg pmode" id="pMode" role="radiogroup" aria-label="보기"><button type="button" role="radio" data-m="me">내 시간 칠하기</button><button type="button" role="radio" data-m="all">모두의 결과</button></div>
@@ -229,6 +250,7 @@ button{cursor:pointer}
 <div id="pGrid" class="pGrid"></div>
 <div id="pLegend" class="legend"></div>
 <div id="pDetail" class="card pDetail hidden"></div>
+<div id="pMine" class="pMine"></div>
 <p class="note pSaveMsg" id="pSave"></p>
 <div class="card" id="pPeople"></div>
 </section>
@@ -266,8 +288,8 @@ button{cursor:pointer}
 <a href="#" class="back">← 행사</a><button type="button" class="itemGear" id="evGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <div class="evTop" id="evTop"><div><h2 id="eTitle"></h2><p id="eWhen"></p><p id="ePlace"></p><p id="eHost" class="eHost"></p></div></div>
 <p id="eDesc"></p>
-<div class="ownerRow hidden" id="ownerRow"><button id="hostBtn" type="button">주최자 메뉴 열기</button><button id="eCodeBtn" type="button">참여 코드 보기</button><span id="eCodeBox" class="gCode hidden"><b id="eCodeT"></b><button type="button" id="eCodeCopy">복사</button><button type="button" id="eCodeClose">닫기</button></span><button id="shareBtn" type="button" class="iconBtn" aria-label="이 행사 링크 공유" title="이 행사 링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="editBtn" type="button" class="hidden">수정</button><button id="delBtn" type="button" class="hidden">삭제</button><button id="lockBtn" type="button" class="hidden">잠그기</button><span class="hint" id="shareMsg"></span></div>
-<div class="ownerRow hidden" id="adminRow"><button id="adminDel" type="button">관리자 삭제</button><span class="hint">사이트 관리자에게만 보여요</span></div>
+<div class="ownerRow hidden" id="ownerRow"><button id="eCodeBtn" type="button">참여 코드 보기</button><span id="eCodeBox" class="gCode hidden"><b id="eCodeT"></b><button type="button" id="eCodeCopy">복사</button><button type="button" id="eCodeClose">닫기</button></span><button id="shareBtn" type="button" class="iconBtn" aria-label="이 행사 링크 공유" title="이 행사 링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><span class="hint" id="shareMsg"></span></div>
+<div class="ownerRow hidden" id="adminRow"><span class="hint">사이트 관리자에게만 보여요</span></div>
 </div></section>
 
 <style>
@@ -349,7 +371,7 @@ textarea{resize:vertical}
 <div class="lab hidden">누가 볼 수 있나요<div class="seg vis" id="fVis" role="radiogroup" aria-label="공개 범위"><button type="button" role="radio" data-v="all">누구나</button><button type="button" role="radio" data-v="link">링크 받은 사람만</button></div><span class="note" id="visNote" style="font-weight:400"></span></div>
 <label class="chk"><input type="checkbox" id="fHide"> 주최자만 멤버 보기</label>
 <div class="lab">강조색<div class="swatches" id="sw" role="radiogroup" aria-label="강조색"></div></div>
-<label id="fPinWrap"><span id="fPinLab">주최자 비밀번호 (숫자 4자리)</span><input id="fPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="수정·삭제할 때 필요해요"></label>
+<label id="fPinWrap"><span id="fPinLab">주최자 비밀번호 (숫자 4자리)</span><input id="fPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="수정·삭제할 때 필요해요"><span class="pinHint">로그인하지 않고 쓰는 사람만 정해요. 구글로 로그인하면 필요 없어요.</span></label>
 <p id="fMsg" class="note"></p>
 <div class="actions"><button type="button" id="mCancel" class="btn ghost">취소</button><button class="btn" id="fSave">저장</button></div>
 </form>
@@ -359,6 +381,7 @@ textarea{resize:vertical}
 <div class="sheet">
 <h3 id="iT">설정</h3>
 <p class="note" id="iNote"></p>
+<div id="iHost" class="iHost hidden"><h4>주최자 메뉴</h4><div data-k="e"><button id="hostBtn" type="button" class="btn ghost wide">주최자 메뉴 열기</button><button id="editBtn" type="button" class="btn ghost wide hidden">수정</button><button id="delBtn" type="button" class="btn ghost wide hidden">삭제</button><button id="lockBtn" type="button" class="btn ghost wide hidden">잠그기</button><button id="adminDel" type="button" class="btn ghost wide">관리자 삭제</button></div><div data-k="p"><button id="pHostBtn" type="button" class="btn ghost wide hidden">주최자 메뉴 열기</button><button id="pFixEdit" type="button" class="btn ghost wide hidden">확정 수정</button><button id="pDel" type="button" class="btn ghost wide hidden">삭제</button><button id="pLock" type="button" class="btn ghost wide hidden">잠그기</button></div><div data-k="g"><button id="gHostBtn" type="button" class="btn ghost wide hidden">주최자 메뉴 열기</button><button id="gEdit" type="button" class="btn ghost wide hidden">모임 수정</button><button id="gDel" type="button" class="btn ghost wide hidden">모임 삭제</button><button id="gLock" type="button" class="btn ghost wide hidden">잠그기</button></div></div>
 <div id="iMembers"></div>
 <div class="iBtns"><button type="button" class="btn ghost wide hidden" id="leaveEv">이 행사에서 나가기</button><button type="button" class="btn ghost wide hidden" id="pLeave">이 날짜 조율에서 나가기</button><button type="button" class="btn ghost wide hidden" id="gLeave">모임 나가기</button></div>
 <div class="actions"><button type="button" class="btn" id="iClose">닫기</button></div>
@@ -398,6 +421,44 @@ textarea{resize:vertical}
 .calItem small{color:var(--mute);font-size:13.5px}
 .calUpH{margin:18px 0 0;font-size:14px;color:var(--mute)}
 </style>
+<div id="ttModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ttT">
+<div class="sheet ttSheet">
+<div class="calHead"><h3 id="ttT">내 시간표</h3><span class="calActs"><button type="button" class="btn ghost" id="ttClose">닫기</button><button type="button" class="btn" id="ttEditBtn">수정</button><button type="button" class="btn hidden" id="ttDone">완료</button></span></div>
+<div class="calNav"><button type="button" id="ttPrev" aria-label="이전 주">‹</button><b id="ttWeek"></b><button type="button" id="ttNext" aria-label="다음 주">›</button></div>
+<p class="note ttHint" id="ttHint">수정을 누르고 칸을 누르거나 쭉 문질러서 안 되는 시간(×)을 칠하세요. 매주 같은 요일·시간에 똑같이 적용돼요.</p>
+<div class="ttGrid" id="ttGrid"></div>
+<label class="chk ttShare"><input type="checkbox" id="ttShare"><span>안 되는 시간을 날짜 조율·모임에 표시하기</span></label>
+<p class="pinHint" style="margin:0 0 4px">켜면 칠할 때 내 안 되는 시간이 회색 ×로 보이고, 다른 멤버도 결과에서 볼 수 있어요.</p>
+<p class="note" id="ttMsg"></p>
+</div>
+</div>
+<style>
+.ttSheet{max-width:640px;max-height:94vh;overflow:auto;padding:0 14px 20px}
+.ttSheet .calHead{position:sticky;top:0;z-index:2;background:var(--bg);padding:20px 4px 10px;margin:0}
+.ttHint{font-size:14px;margin:0 0 8px}
+.ttGrid{display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr));gap:3px;margin:8px 0 14px}
+.ttGrid.edit .ttC[data-w]{box-shadow:inset 0 0 0 1.5px var(--line)}
+.ttDh{text-align:center;font-size:12.5px;color:var(--mute);line-height:1.25;padding-bottom:6px}
+.ttDh b{display:block;color:var(--ink);font-size:15px}
+.ttDh.td b{color:#ff4d2e}
+.ttTh{position:relative;font-size:12px;color:var(--mute)}
+.ttTh span{position:absolute;right:6px;top:-9px;line-height:16px}
+.ttTh.mid span{color:var(--ink);font-weight:700}
+.ttTh.ad{font-size:11.5px;line-height:24px;text-align:right;padding-right:6px}
+.ttC[data-w]{touch-action:none;user-select:none;-webkit-user-select:none}
+.ttC{display:block;height:38px;border:0;border-radius:8px;background:var(--soft);padding:0 4px;font:inherit;font-size:12px;font-weight:700;line-height:38px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-decoration:none;cursor:pointer;position:relative}
+.ttC.bz{background:color-mix(in srgb,var(--mute) 25%,var(--soft))}
+.ttC.bz::after{content:"×";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:20px;font-weight:700}
+.ttAll{min-height:20px;display:flex;flex-direction:column;gap:2px}
+.ttChip{display:block;font-size:12px;font-weight:700;color:#fff;border-radius:5px;padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.ttShare{font-size:14px;margin:4px 0 2px}
+#ttMsg:empty{display:none}
+.c{position:relative}
+.c.bz{background:color-mix(in srgb,var(--mute) 22%,var(--soft))!important}
+.c.bz::after{content:"×";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:16px;font-weight:700}
+.pGrid.me .c.on.bz{background:var(--ac)!important}.pGrid.me .c.on.bz::after{display:none}
+.c.bzs::before{content:"×";position:absolute;top:0;right:3px;font-size:10px;line-height:12px;color:var(--mute)}
+</style>
 <div id="setModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sT">
 <form id="setForm" class="sheet" novalidate>
 <h3 id="sT">설정</h3>
@@ -425,8 +486,8 @@ textarea{resize:vertical}
 <section class="evHero"><div class="wrap">
 <a href="#groups" class="back">← 모임</a><button type="button" class="itemGear" id="gGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <h2 id="gName"></h2><p id="gDescT"></p><p id="gInfo" class="eHost"></p>
-<div class="gMemRow" id="gMemRow"></div>
-<div class="ownerRow"><button id="gHostBtn" type="button" class="hidden">주최자 메뉴 열기</button><button id="gCodeBtn" type="button">참여 코드 보기</button><span id="gCodeBox" class="gCode hidden"><b id="gCodeT"></b><button type="button" id="gCodeCopy">복사</button><button type="button" id="gCodeClose">닫기</button></span><button id="gShare" type="button" class="iconBtn" aria-label="모임 초대 링크 공유" title="초대 링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="gDel" type="button" class="hidden">모임 삭제</button><button id="gLock" type="button" class="hidden">잠그기</button><span class="hint" id="gShareMsg"></span></div>
+<div class="memWrap"><div class="gMemRow" id="gMemRow"></div><button type="button" class="memMore hidden" data-for="gMemRow" aria-label="멤버 모두 보기" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="ownerRow"><button id="gCodeBtn" type="button">참여 코드 보기</button><span id="gCodeBox" class="gCode hidden"><b id="gCodeT"></b><button type="button" id="gCodeCopy">복사</button><button type="button" id="gCodeClose">닫기</button></span><button id="gShare" type="button" class="iconBtn" aria-label="모임 초대 링크 공유" title="초대 링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><span class="hint" id="gShareMsg"></span></div>
 </div></section>
 <section class="wrap pBody" id="gBody">
 <p class="note hidden" id="gKicked">주최자가 이 모임에서 내보냈어요.</p>
@@ -438,10 +499,10 @@ textarea{resize:vertical}
 </main>
 <div id="gModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gT">
 <form id="gForm" class="sheet" novalidate>
-<h3 id="gT">새 모임 만들기</h3>
+<h3 id="gT">새 모임</h3>
 <label>모임 이름<input id="gfName" maxlength="40" placeholder="예: 한국사 스터디"></label>
 <label>소개 (선택)<textarea id="gfDesc" rows="2" maxlength="200" placeholder="예: 매주 한 번 두 시간씩 모여요"></textarea></label>
-<label id="gfPinWrap">주최자 비밀번호 (숫자 4자리)<input id="gfPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="모임 삭제할 때 필요해요"></label>
+<label id="gfPinWrap">주최자 비밀번호 (숫자 4자리)<input id="gfPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="모임 삭제할 때 필요해요"><span class="pinHint">로그인하지 않고 쓰는 사람만 정해요. 구글로 로그인하면 필요 없어요.</span></label>
 <label>내 이름<input id="gfMe" maxlength="30" autocomplete="name" placeholder="멤버들에게 보일 이름"></label>
 <p id="gfMsg" class="note"></p>
 <div class="actions"><button type="button" id="gfCancel" class="btn ghost">취소</button><button class="btn" id="gfSave">만들기</button></div>
@@ -449,11 +510,11 @@ textarea{resize:vertical}
 </div>
 <div id="pollModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qT">
 <form id="pollForm" class="sheet" novalidate>
-<h3 id="qT">날짜 조율 만들기</h3>
+<h3 id="qT">새 날짜 조율</h3>
 <label>제목<input id="qTitle" maxlength="60" placeholder="예: 1월 모임 날짜 정하기"></label>
 <div class="row"><label>시작 날짜<input type="date" id="qStart"></label><label>끝 날짜<input type="date" id="qEnd"></label></div>
 <div class="row"><label>몇 시부터<select id="qFrom"></select></label><label>몇 시까지<select id="qTo"></select></label></div>
-<label id="qPinWrap">주최자 비밀번호 (숫자 4자리)<input id="qPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="확정 수정·삭제할 때 필요해요"></label>
+<label id="qPinWrap">주최자 비밀번호 (숫자 4자리)<input id="qPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="확정 수정·삭제할 때 필요해요"><span class="pinHint">로그인하지 않고 쓰는 사람만 정해요. 구글로 로그인하면 필요 없어요.</span></label>
 <label>메모 (선택)<textarea id="qDesc" rows="2" maxlength="300" placeholder="예: 저녁 약속이라 오후만 골라 주세요"></textarea></label>
 <p id="qMsg" class="note"></p>
 <div class="actions"><button type="button" id="qCancel" class="btn ghost">취소</button><button class="btn" id="qSave">만들기</button></div>
@@ -546,7 +607,7 @@ const ADMIN_UID="EW6gxIcZSbP4y52NpBJWHejKdW33";
       },
       link:async()=>{
         if(inApp)return L('카카오톡·인스타 안에서는 구글 연결이 안 돼요. 사파리나 크롬으로 열어 주세요.','Not available in in-app browsers. Open in Safari/Chrome.');
-        try{const r=await cu.linkWithPopup(prov());cu=r.user;await fdb.doc('users/'+cu.uid).set({name:cu.displayName||'',at:Date.now()});return ''}
+        try{const r=await cu.linkWithPopup(prov());cu=r.user;await fdb.doc('users/'+cu.uid).set({name:cu.displayName||'',at:Date.now()},{merge:true});return ''}
         catch(e){
           if(e.code==='auth/credential-already-in-use'&&e.credential){await auth.signInWithCredential(e.credential);location.reload();return ''}
           if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){cu.linkWithRedirect(prov());return ''}
@@ -559,7 +620,7 @@ const ADMIN_UID="EW6gxIcZSbP4y52NpBJWHejKdW33";
       if(!u){gate.classList.remove('hidden');return}
       gate.classList.add('hidden');
       cu=u;uid=u.uid;
-      try{await fdb.doc('users/'+uid).set({name:u.isAnonymous?'':(u.displayName||''),at:Date.now()})}catch(e){}
+      try{await fdb.doc('users/'+uid).set({name:u.isAnonymous?'':(u.displayName||''),at:Date.now()},{merge:true})}catch(e){}
       resolveReady();
     });
   }
@@ -586,7 +647,7 @@ let lang='ko';try{lang=localStorage.getItem('onayo-lang')||'ko'}catch(e){}
 const WDE={'일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat'};
 const MONE=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const I18N={
-'월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun','참여 코드':'Join code','참여 코드 6자리':'6-character join code','입장':'Go','멤버 관리':'Members','내보내기':'Remove','정말 내보낼까요?':'Remove?','내보낼 멤버가 없어요.':'No members to remove.','주최자가 이 모임에서 내보냈어요.':'The host removed you from this group.','주최자가 이 날짜 조율에서 내보내서 칠할 수 없어요.':'The host removed you from this poll.','내 일정':'My schedule','내 캘린더에 추가':'Add to my calendar','내 캘린더에 보낼 다가오는 일정이 없어요.':'No upcoming plans to export.','캘린더 보내기는 웹사이트 버전에서 돼요.':'Calendar export works on the website version.','캘린더 파일을 만들지 못했어요.':'Could not create the calendar file.','새 행사':'New event','새 날짜 조율':'New poll','새 모임':'New group','다가오는 일정':'Upcoming','이 날은 일정이 없어요.':'Nothing on this day.','다가오는 일정이 없어요.':'Nothing upcoming.','이전 달':'Previous month','다음 달':'Next month','이 행사 설정':'Event settings','이 날짜 조율 설정':'Poll settings','이 모임 설정':'Group settings','주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'As the host, delete it from the host menu instead.','아직 참여하지 않았어요.':"You haven't joined yet.",'그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.':'Nothing found with that code.','해당하는 사람이 없어요.':'No one here.','+ 새 행사':'+ New event','+ 날짜 조율':'+ New poll','+ 새 모임':'+ New group','+ 다음 모임 날짜 정하기':'+ Pick next date',
+'월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat','일':'Sun','참여 코드':'Join code','참여 코드 6자리':'6-character join code','입장':'Go','멤버 관리':'Members','내보내기':'Remove','정말 내보낼까요?':'Remove?','내보낼 멤버가 없어요.':'No members to remove.','주최자가 이 모임에서 내보냈어요.':'The host removed you from this group.','주최자가 이 날짜 조율에서 내보내서 칠할 수 없어요.':'The host removed you from this poll.','내 일정':'My schedule','내 캘린더에 추가':'Add to my calendar','내 캘린더에 보낼 다가오는 일정이 없어요.':'No upcoming plans to export.','캘린더 보내기는 웹사이트 버전에서 돼요.':'Calendar export works on the website version.','캘린더 파일을 만들지 못했어요.':'Could not create the calendar file.','새 행사':'New event','새 날짜 조율':'New poll','새 모임':'New group','다가오는 일정':'Upcoming','이 날은 일정이 없어요.':'Nothing on this day.','다가오는 일정이 없어요.':'Nothing upcoming.','이전 달':'Previous month','다음 달':'Next month','다음 모임':'Next','로그인하지 않고 쓰는 사람만 정해요. 구글로 로그인하면 필요 없어요.':'Only for guests. Not needed when signed in with Google.','멤버 모두 보기':'Show all members','내가 고른 시간':'My picks','아직 고른 시간이 없어요.':'Nothing picked yet.','내 시간표':'My timetable','수정을 누르고 칸을 누르거나 쭉 문질러서 안 되는 시간(×)을 칠하세요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap Edit, then tap or drag to mark busy times (×). Repeats every week.','완료':'Done','새 날짜 조율':'New date poll','빈 칸을 누르거나 쭉 문질러서 안 되는 시간(×)을 칠하고, 완료를 눌러 저장하세요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap or drag to mark busy times (×), then tap Done. Repeats every week.','이전 주':'Previous week','다음 주':'Next week','종일':'All day','빈 칸을 누르면 안 되는 시간(×)이 돼요. 매주 같은 요일·시간에 똑같이 적용돼요.':'Tap empty slots to mark busy (×). Repeats every week.','안 되는 시간을 날짜 조율·모임에 표시하기':'Show my busy times in polls & groups','켜면 칠할 때 내 안 되는 시간이 회색 ×로 보이고, 다른 멤버도 결과에서 볼 수 있어요.':'When on, your busy times show as gray × while painting, and members can see them in results.','저장했어요.':'Saved.','저장하지 못했어요.':"Couldn't save.",'로그인해야 저장돼요.':'Sign in to save.','진짜 안됨':'Really busy','안됨':'Busy','주최자 메뉴':'Host menu','모임 수정':'Edit group','이 행사 설정':'Event settings','이 날짜 조율 설정':'Poll settings','이 모임 설정':'Group settings','주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':'As the host, delete it from the host menu instead.','아직 참여하지 않았어요.':"You haven't joined yet.",'그 코드의 행사·날짜 조율·모임이 없어요. 다시 확인해 주세요.':'Nothing found with that code.','해당하는 사람이 없어요.':'No one here.','+ 새 행사':'+ New event','+ 날짜 조율':'+ New poll','+ 새 모임':'+ New group','+ 다음 모임 날짜 정하기':'+ Pick next date',
 '행사':'Events','날짜 조율':'Dates','날짜 정하기':'Dates','모임':'Groups','전체':'All','내가 만든':'Mine','내가 답한':'Answered',
 '← 날짜 조율':'← Dates','← 행사':'← Events','← 모임':'← Groups',
 '갈게요':'Going','아마도':'Maybe','못 가요':"Can't go",'못 와요':"Can't come",'참석 인원(동행 포함)':'Attending (incl. guests)',
@@ -836,7 +897,7 @@ function renderOwner(){
   $('#hostBtn').classList.toggle('hidden',!mine||open);
   for(const s of ['#editBtn','#delBtn'])$(s).classList.toggle('hidden',!mine||!open);
   $('#lockBtn').classList.toggle('hidden',!mine||!open||!needPin());
-  $('#adminRow').classList.toggle('hidden',!(owner&&!mine));
+  $('#adminRow').classList.toggle('hidden',!(owner&&!mine));$('#adminDel').classList.toggle('hidden',!(owner&&!mine));
 }
 
 function renderEvent(){
@@ -1041,15 +1102,20 @@ const hInt=(v,d)=>{const n=parseInt(v,10);return Number.isFinite(n)?Math.max(0,M
 function pDays(P){const a=pd(P.start),b=pd(P.end);if(!a)return [];const out=[];const d=new Date(a);while(out.length<62&&(!b||d<=b)){out.push(new Date(d));if(!b)break;d.setDate(d.getDate()+1)}return out}
 function pHours(P){const f=hInt(P.from,10),t=hInt(P.to,22);const out=[];for(let h=f;h<Math.max(t,f+1)&&h<24;h++)out.push(h);return out}
 const isPollMine=id=>!!(polls[id]&&me&&polls[id].host===me);
-function respOf(u,id){const r=obj(av[u]&&av[u][id]);return r&&Array.isArray(r.s)?r:null}
+const H2=k=>{const m=/^(\d{4}-\d\d-\d\d)_(\d+)([ab]?)$/.exec(String(k));return m?{d:m[1],h:+m[2],i:(+m[2])*2+(m[3]==='b'?1:0),legacy:!m[3]}:null};
+const hm=i=>String(Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00');
+function expandKeys(a){const out=[];for(const k of a||[]){const p=H2(k);if(!p)continue;if(p.legacy)out.push(p.d+'_'+p.h+'a',p.d+'_'+p.h+'b');else out.push(String(k))}return out}
+const _rc=new WeakMap();
+function respOf(u,id){const r=obj(av[u]&&av[u][id]);if(!r||!Array.isArray(r.s))return null;let c=_rc.get(r);if(!c){c={...r,s:expandKeys(r.s)};_rc.set(r,c)}return c}
 const kickedOf=o=>o&&Array.isArray(o.kicked)?o.kicked:[];
 function tally(id){const cnt={};let total=0;const who=[];const kk=kickedOf(polls[id]);for(const u in av){const r=respOf(u,id);if(!r||kk.includes(u))continue;total++;who.push([u,r]);for(const k of r.s)if(typeof k==='string')cnt[k]=(cnt[k]||0)+1}return{cnt,total,who}}
 const dLabel=d=>`${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})`;
 function rangeText(P){const ds=pDays(P);if(!ds.length)return '';const a=ds[0],b=ds[ds.length-1];return `${dLabel(a)} ~ ${dLabel(b)} · ${hl(hInt(P.from,10))}~${hl(hInt(P.to,22))}`}
 
-function keyRuns(keys){const by={};for(const k of keys){const [d,h]=String(k).split('_');if(!pd(d)||!/^\d+$/.test(h))continue;(by[d]=by[d]||[]).push(+h)}
-  const out=[];for(const d of Object.keys(by).sort()){const hs=[...new Set(by[d])].sort((a,b)=>a-b);let s=hs[0],p=hs[0];for(let i=1;i<=hs.length;i++){if(hs[i]===p+1){p=hs[i];continue}out.push(`${dLabel(pd(d))} ${hl(s)}~${hl(p+1)}`);s=p=hs[i]}}return out}
-const fixedOf=P=>Array.isArray(P&&P.fixed)?P.fixed.filter(k=>typeof k==='string'):[];
+function halfRuns(is){const hs=[...new Set(is)].sort((a,b)=>a-b);const out=[];let s=hs[0],p=hs[0];for(let i=1;i<=hs.length;i++){if(hs[i]===p+1){p=hs[i];continue}out.push(hm(s)+'~'+hm(p+1));s=p=hs[i]}return out}
+function keyRuns(keys){const by={};for(const k of expandKeys(keys)){const p=H2(k);if(!p||!pd(p.d))continue;(by[p.d]=by[p.d]||[]).push(p.i)}
+  const out=[];for(const d of Object.keys(by).sort())for(const r of halfRuns(by[d]))out.push(`${dLabel(pd(d))} ${r}`);return out}
+const fixedOf=P=>Array.isArray(P&&P.fixed)?expandKeys(P.fixed.filter(k=>typeof k==='string')):[];
 function rebuildPolls(){const n={};for(const uid in pollHosted){const pl=pollHosted[uid];for(const id in pl){const p=obj(pl[id]);if(p)n[id]={...p,host:uid}}}polls=n;needNames([...Object.values(n).map(p=>p.host),...Object.keys(av)])}
 
 const HEADS={ko:{events:['초대하고,','누가 ','오나요'],dates:['겹치는 날,','그날 ','오나요'],groups:['또 만나요,','언제 ','오나요']},
@@ -1108,7 +1174,7 @@ function renderPoll(){
    if(g)mem=membersOf(P.grp).map(([u,m])=>[u,String(m.n||'멤버')]);
    else{const t0=tally(pcur);mem=t0.who.map(([u,r])=>[u,String(r.n||'이름 없음')]);if(P.host&&!mem.some(([u])=>u===P.host))mem.unshift([P.host,String(hn||(P.host===me?(savedName()||'나'):'주최'))])}
    $('#pHostT').textContent=`멤버 ${mem.length}명`+(hn?' · 주최 '+hn:(isPollMine(pcur)?' · 주최 나':''));
-   $('#pMemRow').innerHTML=mem.map(([u,n])=>`<span class="gm" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===me?' <small>나</small>':''}${u===P.host?'<em>주최</em>':''}</span>`).join('');}
+   $('#pMemRow').innerHTML=mem.map(([u,n])=>`<span class="gm${u===me?' me':''}" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===P.host?'<em>주최</em>':''}</span>`).join('');}
   const pm=isPollMine(pcur);if(pm&&!needPin())unlocked[pcur]=true;const po=!!unlocked[pcur];
   $('#pHostBtn').classList.toggle('hidden',!pm||po);
   $('#pLock').classList.toggle('hidden',!pm||!po||!needPin());
@@ -1117,13 +1183,14 @@ function renderPoll(){
   for(const b of document.querySelectorAll('#pMode button'))b.setAttribute('aria-checked',b.dataset.m===pMode);
   $('#meBar').classList.toggle('hidden',pMode!=='me');
   $('#pSave').classList.toggle('hidden',pMode!=='me');
+  $('#pPeople').classList.toggle('hidden',pMode!=='all');
   $('#pLeave').classList.toggle('hidden',!(me&&respOf(me,pcur)&&!isPollMine(pcur)));
   $('#best').classList.toggle('hidden',pMode!=='all');
   $('#pLegend').classList.toggle('hidden',pMode!=='all');
   if(!pDirty){const m=me&&respOf(me,pcur);mySel=new Set(m?m.s.filter(x=>typeof x==='string'):[]);if(m&&!pNameTouched)$('#pName').value=String(m.n||'')}
   const t=tally(pcur);
   if(paint===null)renderGrid(P,t);
-  renderFix(P,t);renderBest(P,t);renderDetail(P,t);
+  renderFix(P,t);renderBest(P,t);renderDetail(P,t);renderMine();
   $('#pPeople').innerHTML=`<h3>참여한 사람 <small>${t.total}명</small></h3>`+(t.who.length?t.who.map(([u,r])=>{const n=String(r.n||'이름 없음'),an=acct(u);return `<div class="person"><div class="av">${esc(n.slice(0,1))}</div><div class="pi"><b>${esc(n)}${u===me?' <small>· 나</small>':''}</b><p class="acct">${esc(acctLabel(u))}</p></div><span class="tag">${r.s.length}칸</span></div>`}).join(''):'<p class="note">아직 칠한 사람이 없어요.</p>');
 }
 
@@ -1135,15 +1202,22 @@ function renderGrid(P,t){
   $('#pPage').textContent=ds.length?`${dLabel(ds[0])} ~ ${dLabel(ds[ds.length-1])}`:'';
   $('.pager').classList.toggle('hidden',pages<2);
   const fxSet=new Set(fixedOf(P));
+  const myBz=myShare?myBusy:null;
+  const memIds=P.grp&&groups[P.grp]?membersOf(P.grp).map(([u])=>u):[...new Set([...t.who.map(([u])=>u),P.host])];
+  const bzMem=memIds.filter(u=>users[u]&&users[u].shareBusy&&Array.isArray(users[u].busy)).map(u=>[u,new Set(users[u].busy)]);
   const g=$('#pGrid');g.classList.toggle('me',pMode==='me');
-  g.style.gridTemplateColumns=`48px repeat(${ds.length},minmax(0,1fr))`;
+  g.style.gridTemplateColumns=`58px repeat(${ds.length},minmax(0,1fr))`;
   let h='<div></div>'+ds.map(d=>`<div class="dh"><b>${d.getMonth()+1}/${d.getDate()}</b>${WD[d.getDay()]}</div>`).join('');
+  const respC={};for(const [u] of t.who)respC[u]=new Set(respOf(u,pcur).s);
   for(const hr of hrs){
-    h+=`<div class="th">${hl(hr)}</div>`+ds.map(d=>{const k=ymd(d)+'_'+hr;
-      if(pMode==='me')return `<div class="c${mySel.has(k)?' on':''}" data-k="${k}" role="button" tabindex="0" aria-pressed="${mySel.has(k)}" aria-label="${dLabel(d)} ${hl(hr)}"></div>`;
-      const n=t.cnt[k]||0,pct=t.total?Math.round(n/t.total*100):0;
-      const fxOn=fixing?fixSel.has(k):fxSet.has(k);
-      return `<div class="c${n&&n===t.total?' all':''}${pSel===k?' sel':''}${fxOn?' fx':''}" data-k="${k}" role="button" tabindex="0" aria-label="${dLabel(d)} ${hl(hr)} ${n}명 가능" style="background:color-mix(in srgb,var(--ac) ${pct}%,var(--soft));${pct>55?'color:#fff':''}">${n||''}</div>`}).join('');
+    h+=`<div class="th">${hl(hr)}</div>`+ds.map(d=>{const wk=d.getDay()+'_'+hr;
+      const half=sfx2=>{const k=ymd(d)+'_'+hr+sfx2,lab=`${dLabel(d)} ${hm(hr*2+(sfx2==='b'?1:0))}`;
+        if(pMode==='me')return `<div class="c ${sfx2}${mySel.has(k)?' on':''}${myBz&&myBz.has(wk)?' bz':''}" data-k="${k}" role="button" tabindex="0" aria-pressed="${mySel.has(k)}" aria-label="${lab}"></div>`;
+        const n=t.cnt[k]||0,pct=t.total?Math.round(n/t.total*100):0;
+        const fxOn=fixing?fixSel.has(k):fxSet.has(k);
+        const bzs=bzMem.some(([u,set])=>set.has(wk)&&!(respC[u]&&respC[u].has(k)));
+        return `<div class="c ${sfx2}${n&&n===t.total?' all':''}${pSel===k?' sel':''}${fxOn?' fx':''}${bzs?' bzs':''}" data-k="${k}" role="button" tabindex="0" aria-label="${lab} ${n}명 가능" style="background:color-mix(in srgb,var(--ac) ${pct}%,var(--soft));${pct>55?'color:#fff':''}">${n||''}</div>`};
+      return `<div class="cw">${half('a')}${half('b')}</div>`}).join('');
   }
   g.innerHTML=h;
   $('#pLegend').innerHTML=`<span>0명</span><i></i><span>${t.total}명</span><span class="lgAll"></span><span>모두 가능</span>`;
@@ -1163,24 +1237,26 @@ $('#fixBox').addEventListener('click',async e=>{const b=e.target.closest('[data-
   if(a==='save'){b.disabled=true;try{const ref=db.doc('pollhosts/'+P.host);const s=await ref.get();const pl={...(s.exists&&obj(s.data()&&s.data().pl)||{})};if(pl[pcur]){pl[pcur]={...pl[pcur],fixed:[...fixSel].slice(0,500),upd:Date.now()};await ref.set({pl})}sfx.chime();fixing=false;pollHosted={...pollHosted,[P.host]:pl};rebuildPolls();renderPoll()}catch(err){b.disabled=false;b.textContent='저장 실패, 다시 눌러 주세요'}}
 });
 function slotRuns(P,t,need){
-  const out=[];for(const d of pDays(P)){let s=null;const hrs=pHours(P);for(let i=0;i<=hrs.length;i++){const hr=hrs[i];const ok=hr!==undefined&&(t.cnt[ymd(d)+'_'+hr]||0)>=need;if(ok&&s===null)s=hr;if(!ok&&s!==null){out.push([d,s,hrs[i-1]+1]);s=null}}}return out;
+  const out=[];const hs=[];for(const hr of pHours(P))hs.push(hr*2,hr*2+1);for(const d of pDays(P)){let s=null;for(let i=0;i<=hs.length;i++){const x=hs[i];const ok=x!==undefined&&(t.cnt[ymd(d)+'_'+(x>>1)+(x%2?'b':'a')]||0)>=need;if(ok&&s===null)s=x;if(!ok&&s!==null){out.push([d,s,hs[i-1]+1]);s=null}}}return out;
 }
 function renderBest(P,t){
   if(!t.total){$('#best').innerHTML='<p class="note">아직 아무도 시간을 칠하지 않았어요.</p>';return}
   let runs=slotRuns(P,t,t.total),head=`모두 되는 시간 · ${t.total}명`;
   if(!runs.length){const mx=Math.max(0,...Object.values(t.cnt));if(!mx){$('#best').innerHTML='<p class="note">아직 겹치는 시간이 없어요.</p>';return}runs=slotRuns(P,t,mx);head=`모두 되는 시간은 없어요 · 가장 많이 되는 시간 ${mx}/${t.total}명`}
-  $('#best').innerHTML=`<b>${esc(head)}</b><ul>${runs.slice(0,6).map(([d,a,b])=>`<li>${esc(dLabel(d))} ${hl(a)}~${hl(b)}</li>`).join('')}</ul>${runs.length>6?`<p class="note">외 ${runs.length-6}개</p>`:''}`;
+  $('#best').innerHTML=`<b>${esc(head)}</b><ul>${runs.slice(0,6).map(([d,a,b])=>`<li>${esc(dLabel(d))} ${hm(a)}~${hm(b)}</li>`).join('')}</ul>${runs.length>6?`<p class="note">외 ${runs.length-6}개</p>`:''}`;
 }
 function renderDetail(P,t){
   const box=$('#pDetail');if(pMode!=='all'||!pSel){box.classList.add('hidden');return}
-  const [ds,hs]=pSel.split('_');const d=pd(ds),hr=+hs;if(!d){box.classList.add('hidden');return}
+  const ps=H2(pSel);const d=ps&&pd(ps.d),hr=ps?ps.h:0;if(!d){box.classList.add('hidden');return}
   const yes=[],no=[];for(const [u,r] of t.who)(r.s.includes(pSel)?yes:no).push(String(r.n||'이름 없음'));
+  const wk0=d.getDay()+'_'+hr,bzN=[];{const memIds=P.grp&&groups[P.grp]?membersOf(P.grp):t.who;for(const [u,m] of memIds){const us=users[u];if(us&&us.shareBusy&&Array.isArray(us.busy)&&us.busy.includes(wk0)&&!(respOf(u,pcur)&&respOf(u,pcur).s.includes(pSel)))bzN.push(String(m.n||acct(u)||'멤버'))}}
   box.classList.remove('hidden');
-  box.innerHTML=`<b>${esc(dLabel(d))} ${hl(hr)}~${hl(hr+1)} · ${yes.length}/${t.total}명</b><p><span class="ok">가능</span> ${yes.length?esc(yes.join(', ')):'없음'}</p><p><span class="ok no">안 됨</span> ${no.length?esc(no.join(', ')):'없음'}</p>${isPollMine(pcur)?`<button type="button" class="btn" id="toEvent">이 시간으로 행사 만들기</button>`:''}`;
+  box.innerHTML=`<b>${esc(dLabel(d))} ${hm(ps.i)}~${hm(ps.i+1)} · ${yes.length}/${t.total}명</b><p><span class="ok">가능</span> ${yes.length?esc(yes.join(', ')):'없음'}</p><p><span class="ok no">안됨</span> ${no.length?esc(no.join(', ')):'없음'}</p>${bzN.length?`<p><span class="ok no">진짜 안됨</span> ${esc(bzN.join(', '))}</p>`:''}${isPollMine(pcur)?`<button type="button" class="btn" id="toEvent">이 시간으로 행사 만들기</button>`:''}`;
 }
 
 /* painting */
-function setCell(c){sfx.tick(paint);const k=c.dataset.k;if(paint)mySel.add(k);else mySel.delete(k);c.classList.toggle('on',paint);c.setAttribute('aria-pressed',paint);pDirty=true}
+function renderMine(){const box=$('#pMine');if(pMode!=='me'){box.classList.add('hidden');return}box.classList.remove('hidden');const r=keyRuns([...mySel]);box.innerHTML='<b>내가 고른 시간</b>'+(r.length?'<ul>'+r.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p class="note">아직 고른 시간이 없어요.</p>')}
+function setCell(c){sfx.tick(paint);const k=c.dataset.k;if(paint)mySel.add(k);else mySel.delete(k);c.classList.toggle('on',paint);c.setAttribute('aria-pressed',paint);pDirty=true;renderMine()}
 $('#pGrid').addEventListener('pointerdown',e=>{const c=e.target.closest('[data-k]');if(!c)return;
   if(pMode!=='me'&&fixing){const k=c.dataset.k;fixSel.has(k)?fixSel.delete(k):fixSel.add(k);streak=fixSel.size;sfx.tick(fixSel.has(k));const P=polls[pcur],t=tally(pcur);renderGrid(P,t);renderFix(P,t);return}
   if(pMode!=='me'){pSel=pSel===c.dataset.k?null:c.dataset.k;const P=polls[pcur],t=tally(pcur);renderGrid(P,t);renderDetail(P,t);return}
@@ -1211,7 +1287,7 @@ async function savePoll(){
 $('#pMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pMode=b.dataset.m;pSel=null;fixing=false;renderPoll()});
 $('#pPrev').addEventListener('click',()=>{pPage--;pSel=null;renderPoll()});
 $('#pNext').addEventListener('click',()=>{pPage++;pSel=null;renderPoll()});
-$('#pDetail').addEventListener('click',e=>{if(e.target.id!=='toEvent'||!pSel)return;const [ds,hs]=pSel.split('_');openForm(null);$('#fDate').value=ds;$('#fTime').value=hl(+hs);$('#fTitle').value=(polls[pcur]&&polls[pcur].title)||''});
+$('#pDetail').addEventListener('click',e=>{if(e.target.id!=='toEvent'||!pSel)return;const ps=H2(pSel);if(!ps)return;openForm(null);$('#fDate').value=ps.d;$('#fTime').value=hm(ps.i);$('#fTitle').value=(polls[pcur]&&polls[pcur].title)||''});
 $('#pShare').addEventListener('click',async()=>{const url=BASE+'#'+pcur,box=$('#pShareMsg');
   try{await navigator.clipboard.writeText(url);box.textContent='링크를 복사했어요. 카톡이나 문자에 붙여 넣어 보내세요.'}
   catch(e){box.textContent='아래 링크를 길게 눌러 복사해 주세요.';const i=document.createElement('input');i.readOnly=true;i.value=url;box.appendChild(i);i.select()}});
@@ -1232,7 +1308,7 @@ $('#pDel').addEventListener('click',async()=>{
 /* create poll */
 for(const s of ['#qFrom','#qTo'])$(s).innerHTML=Array.from({length:25},(_,h)=>`<option value="${h}">${hl(h)}</option>`).join('');
 function openPollForm(grp){
-  pollGrp=grp||null;$('#qT').textContent=pollGrp?'다음 모임 날짜 정하기':'날짜 조율 만들기';
+  pollGrp=grp||null;$('#qT').textContent=pollGrp?'다음 모임 날짜 정하기':'새 날짜 조율';
   const t=new Date(),e=new Date();e.setDate(e.getDate()+13);
   $('#qTitle').value=pollGrp?(roundsOf(pollGrp).length+1)+'회차 모임':'';$('#qStart').value=ymd(t);$('#qEnd').value=ymd(e);$('#qFrom').value='10';$('#qTo').value='22';$('#qDesc').value='';$('#qPin').value='';$('#qPinWrap').classList.toggle('hidden',!needPin());$('#qMsg').textContent='';
   $('#pollModal').classList.remove('hidden');$('#qTitle').focus();
@@ -1285,7 +1361,7 @@ function renderGroups(){
     const fixedLive=live.filter(([,P])=>fixedOf(P).length).map(([,P])=>[...fixedOf(P)].sort()[0]).sort();
     const td=live.some(([,P])=>pollState(P)==='today');
     const nextTxt=fixedLive.length?'':live.length?'날짜 정하는 중':'예정된 모임 없음';const nextD=fixedLive.length?(keyRuns([fixedLive[0]])[0]||''):'';
-    return `<a class="ecard${isGroupMine(id)?' mine':''}${td?' isToday':''}" href="#${esc(id)}" style="--ac:${acOf(g)}">${dotIf(id,Math.max(0,...roundsOf(id).map(([,P])=>P.host!==me?Math.max(+P.upd||0,+P.created||0):0)))}${isGroupMine(id)?'<span class="chip host corner">주최</span>':''}<div class="eDate"><b>${mem}</b><span>명 멤버</span></div><div class="eBody"><h3>${esc(g.name||'이름 없는 모임')}</h3>${td?'<span class="chip todayChip">오늘 모임</span>':''}<p class="nextM">${nextD?`다음 모임 · <span class="nmD">${esc(nextD)}</span>`:esc(nextTxt)}</p></div></a>`}).join('');
+    return `<a class="ecard${isGroupMine(id)?' mine':''}${td?' isToday':''}" href="#${esc(id)}" style="--ac:${acOf(g)}">${dotIf(id,Math.max(0,...roundsOf(id).map(([,P])=>P.host!==me?Math.max(+P.upd||0,+P.created||0):0)))}${isGroupMine(id)?'<span class="chip host corner">주최</span>':''}<div class="eDate"><b>${mem}</b><span>명 멤버</span></div><div class="eBody"><h3>${esc(g.name||'이름 없는 모임')}</h3>${td?'<span class="chip todayChip">오늘 모임</span>':''}<p class="nextM">${nextD?`다음 모임<span class="nmD">${esc(nextD)}</span>`:esc(nextTxt)}</p></div></a>`}).join('');
   $('#gstatus').textContent=loaded&&!arr.length?'아직 들어간 모임이 없어요. ‘+ 새 모임’으로 만들고 링크로 멤버를 초대해 보세요.':'';
 }
 
@@ -1300,8 +1376,9 @@ function renderGroup(){
   const gmine=isGroupMine(gcur);if(gmine&&!needPin())unlocked[gcur]=true;const gopen=!!unlocked[gcur];
   $('#gHostBtn').classList.toggle('hidden',!gmine||gopen);
   $('#gLock').classList.toggle('hidden',!gmine||!gopen||!needPin());
+  $('#gEdit').classList.toggle('hidden',!(gmine&&gopen));
   $('#gDel').classList.toggle('hidden',!((gmine&&gopen)||(owner&&!gmine)));
-  $('#gMemRow').innerHTML=mem.map(([u,m])=>{const n=String(m.n||'멤버'),an=acct(u);return `<span class="gm" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===me?' <small>나</small>':''}${u===g.host?'<em>주최</em>':''}</span>`}).join('');
+  $('#gMemRow').innerHTML=mem.map(([u,m])=>{const n=String(m.n||'멤버'),an=acct(u);return `<span class="gm${u===me?' me':''}" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===g.host?'<em>주최</em>':''}</span>`}).join('');
   const joined=isMember(gcur),kickedMe=!!(me&&kickedOf(g).includes(me));
   $('#gJoin').classList.toggle('hidden',joined||kickedMe);
   $('#gKicked').classList.toggle('hidden',!kickedMe);
@@ -1341,6 +1418,7 @@ $('#gShare').addEventListener('click',async()=>{const url=BASE+'#'+gcur,box=$('#
   try{await navigator.clipboard.writeText(url);box.textContent='초대 링크를 복사했어요. 멤버들에게 보내면 링크로 들어와서 참여할 수 있어요.'}
   catch(e){box.textContent='아래 링크를 길게 눌러 복사해 주세요.';const i=document.createElement('input');i.readOnly=true;i.value=url;box.appendChild(i);i.select()}});
 $('#gNew').addEventListener('click',()=>openPollForm(gcur));
+$('#gEdit').addEventListener('click',()=>openGroupForm(gcur));
 $('#gHostBtn').addEventListener('click',()=>{const g=groups[gcur];if(g)askPin(renderGroup,gcur,g.pin)});
 $('#gLock').addEventListener('click',()=>{delete unlocked[gcur];renderGroup()});
 $('#gCodeBtn').addEventListener('click',()=>{$('#gCodeBtn').classList.add('hidden');$('#gCodeBox').classList.remove('hidden')});
@@ -1353,7 +1431,8 @@ $('#codeForm').addEventListener('submit',e=>{e.preventDefault();const c=$('#code
   $('#codeMsg').textContent='';$('#codeIn').value='';$('.codeGo').disabled=true;location.hash=id});
 
 /* create group */
-function openGroupForm(){$('#gfName').value='';$('#gfDesc').value='';$('#gfMe').value=savedName();$('#gfPin').value='';$('#gfPinWrap').classList.toggle('hidden',!needPin());$('#gfMsg').textContent='';$('#gModal').classList.remove('hidden');$('#gfName').focus()}
+let gEditing=null;
+function openGroupForm(id){gEditing=id||null;const g0=id?groups[id]:null;$('#gT').textContent=id?'모임 수정':'새 모임';$('#gfSave').textContent=id?'저장':'만들기';$('#gfMe').closest('label').classList.toggle('hidden',!!id);$('#gfName').value=g0?(g0.name||''):'';$('#gfDesc').value=g0?(g0.desc||''):'';$('#gfMe').value=savedName();$('#gfPin').value='';$('#gfPinWrap').classList.toggle('hidden',!needPin()||!!id);$('#gfMsg').textContent='';$('#gModal').classList.remove('hidden');$('#gfName').focus()}
 const closeGroupForm=()=>$('#gModal').classList.add('hidden');
 $('#gfCancel').addEventListener('click',closeGroupForm);
 $('#gModal').addEventListener('click',e=>{if(e.target.id==='gModal')closeGroupForm()});
@@ -1362,6 +1441,7 @@ $('#gForm').addEventListener('submit',async ev=>{
   ev.preventDefault();const m=x=>{$('#gfMsg').textContent=x};
   const name=$('#gfName').value.trim(),myn=$('#gfMe').value.trim();
   if(!name){m('모임 이름을 적어 주세요.');sfx.err();return}
+  if(gEditing){const g0=groups[gEditing];if(!g0||!db)return;$('#gfSave').disabled=true;try{const gr=await editDoc('grouphosts','gr',g0.host,o=>{if(o[gEditing])o[gEditing]={...o[gEditing],name:name.slice(0,40),desc:$('#gfDesc').value.trim().slice(0,200)}});groupHosted={...groupHosted,[g0.host]:gr};rebuildGroups();rerender();closeGroupForm();sfx.chime()}catch(e){m('저장하지 못했어요.');sfx.err()}finally{$('#gfSave').disabled=false}return}
   if(!myn){m('멤버들에게 보일 내 이름을 적어 주세요.');sfx.err();return}
   const gpin=$('#gfPin').value;if(needPin()&&!/^\d{4}$/.test(gpin)){m('주최자 비밀번호를 숫자 4자리로 정해 주세요.');sfx.err();return}
   if(!db||!me){m('로그인해야 만들 수 있어요.');return}
@@ -1413,10 +1493,16 @@ function openItem(kind){
   const can={e:!!(me&&cur&&rOf(me,cur)),p:!!(me&&pcur&&respOf(me,pcur)&&!isPollMine(pcur)),g:!!(me&&gcur&&memOf(me,gcur)&&!isGroupMine(gcur))};
   $('#leaveEv').classList.toggle('hidden',!(kind==='e'&&can.e));$('#pLeave').classList.toggle('hidden',!(kind==='p'&&can.p));$('#gLeave').classList.toggle('hidden',!(kind==='g'&&can.g));
   const host=kind==='e'?isMine(cur):kind==='p'?isPollMine(pcur):isGroupMine(gcur);
-  $('#iNote').textContent=can[kind]?'':host?(kind==='e'?'주최자는 나가는 대신 주최자 메뉴에서 삭제할 수 있어요.':''):'아직 참여하지 않았어요.';
-  renderKick(kind);
+  $('#iNote').textContent=can[kind]||host?'':'아직 참여하지 않았어요.';
+  renderKick(kind);rerender();
+  for(const d of document.querySelectorAll('#iHost [data-k]'))d.classList.toggle('hidden',d.dataset.k!==kind);
+  const hb=document.querySelectorAll('#iHost [data-k="'+kind+'"] button:not(.hidden)').length;$('#iHost').classList.toggle('hidden',!hb);
   $('#itemModal').classList.remove('hidden');
 }
+for(const id of ['editBtn','pFixEdit','gEdit'])$('#'+id).addEventListener('click',()=>closeItem());
+window.addEventListener('hashchange',()=>closeItem());
+const _ro=new MutationObserver(()=>{if($('#itemModal').classList.contains('hidden'))return;for(const d of document.querySelectorAll('#iHost [data-k]:not(.hidden)')){$('#iHost').classList.toggle('hidden',!d.querySelectorAll('button:not(.hidden)').length)}});
+_ro.observe($('#iHost'),{subtree:true,attributes:true,attributeFilter:['class']});
 function closeItem(){$('#itemModal').classList.add('hidden')}
 $('#evGear').addEventListener('click',()=>openItem('e'));
 $('#pGear').addEventListener('click',()=>openItem('p'));
@@ -1435,8 +1521,8 @@ function calItems(){
     const fx=fixedOf(P);if(!fx.length||kickedOf(P).includes(me))continue;
     const g=P.grp&&groups[P.grp];
     const ok=P.grp?!!(g&&isMember(P.grp)):(isPollMine(id)||!!(me&&respOf(me,id)));if(!ok)continue;
-    const by={};for(const k of fx){const [d,h]=String(k).split('_');if(pd(d)&&/^\d+$/.test(h))(by[d]=by[d]||[]).push(+h)}
-    for(const d in by)out.push({d,t:runsOf(by[d]).join(', '),title:(g?(g.name||'모임')+' · ':'')+(P.title||'날짜 조율'),id,ac:acOf(g||P),k:g?'모임':'날짜 조율'});
+    const by={};for(const k of fx){const p=H2(k);if(p&&pd(p.d))(by[p.d]=by[p.d]||[]).push(p.i)}
+    for(const d in by)out.push({d,t:halfRuns(by[d]).join(', '),title:(g?(g.name||'모임')+' · ':'')+(P.title||'날짜 조율'),id,ac:acOf(g||P),k:g?'모임':'날짜 조율'});
   }
   return out.sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
 }
@@ -1459,10 +1545,10 @@ function icsText(){
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//onayo//KR','CALSCALE:GREGORIAN'];
   it.forEach((x,i)=>{const d=x.d.replace(/-/g,'');const base={uid:x.id+'-'+d+'-'+i+'@onayo',sum:x.title};
-    const ranges=[...String(x.t).matchAll(/(\d{2}):00~(\d{2}):00/g)];
+    const ranges=[...String(x.t).matchAll(/(\d{2}):(\d{2})~(\d{2}):(\d{2})/g)];
     const one=/^(\d{1,2}):(\d{2})$/.exec(String(x.t).trim());
     const push=(s,e)=>{L.push('BEGIN:VEVENT','UID:'+base.uid+'-'+L.length,'DTSTAMP:'+stamp,...(s?['DTSTART:'+d+'T'+s,'DTEND:'+(e.length>6?e:d+'T'+e)]:['DTSTART;VALUE=DATE:'+d]),'SUMMARY:'+esc2(base.sum),'DESCRIPTION:'+esc2(x.k+(x.t?' · '+x.t:'')),'END:VEVENT')};
-    if(ranges.length)ranges.forEach(r=>{let e=+r[2];const ed=e>=24?(()=>{const n=pd(x.d);n.setDate(n.getDate()+1);return ymd(n).replace(/-/g,'')+'T000000'})():String(e).padStart(2,'0')+'0000';push(r[1]+'0000',ed)});
+    if(ranges.length)ranges.forEach(r=>{let e=+r[3];const ed=e>=24?(()=>{const n=pd(x.d);n.setDate(n.getDate()+1);return ymd(n).replace(/-/g,'')+'T'+String(e-24).padStart(2,'0')+r[4]+'00'})():String(e).padStart(2,'0')+r[4]+'00';push(r[1]+r[2]+'00',ed)});
     else if(one){const h=+one[1],mi=one[2],eh=Math.min(h+2,23);push(String(h).padStart(2,'0')+mi+'00',String(eh).padStart(2,'0')+mi+'00')}
     else push('','');
   });
@@ -1485,6 +1571,56 @@ $('#calPrev').addEventListener('click',()=>{calM--;if(calM<0){calM=11;calY--}ren
 $('#calNext').addEventListener('click',()=>{calM++;if(calM>11){calM=0;calY++}renderCal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCal()});
 
+/* 멤버 줄: 가로 스크롤 + 화살표로 모두 보기 */
+function memFit(){for(const b of document.querySelectorAll('.memMore')){const r=$('#'+b.dataset.for);const open=r.classList.contains('all');const ov=r.scrollWidth>r.clientWidth+2;r.classList.toggle('ov',ov);b.classList.toggle('hidden',!open&&!ov)}}
+document.addEventListener('click',e=>{const b=e.target.closest('.memMore');if(!b)return;const r=$('#'+b.dataset.for);const open=!r.classList.contains('all');r.classList.toggle('all',open);b.setAttribute('aria-expanded',open);if(!open)r.scrollLeft=0});
+new MutationObserver(()=>requestAnimationFrame(memFit)).observe($('#gMemRow'),{childList:true});
+new MutationObserver(()=>requestAnimationFrame(memFit)).observe($('#pMemRow'),{childList:true});
+window.addEventListener('resize',memFit);
+
+/* 내 시간표 (에브리타임처럼) */
+let myBusy=new Set(),myShare=false,users={},ttW0=null,ttSaveT=0,ttDirty=false,ttEdit=new Set(),ttShareEdit=false,ttPaint=null,ttEditing=false;
+function weekStart(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function renderTT(){
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(ttW0);d.setDate(d.getDate()+i);return d});
+  $('#ttWeek').textContent=`${dLabel(days[0])} ~ ${dLabel(days[6])}`;
+  const map={},allday={},first=ymd(days[0]),last=ymd(new Date(days[6].getFullYear(),days[6].getMonth(),days[6].getDate()+1));
+  for(const x of calItems()){if(x.d<first||x.d>last)continue;
+    const rs=[...String(x.t).matchAll(/(\d{2}):(\d{2})~(\d{2}):(\d{2})/g)],one=/^(\d{1,2}):(\d{2})$/.exec(String(x.t).trim());
+    let hrs=[];if(rs.length)rs.forEach(r=>{const e=+r[3]+(+r[4]>0?1:0);for(let h=+r[1];h<e;h++)hrs.push(h)});else if(one)hrs=[+one[1],+one[1]+1];
+    if(!hrs.length){if(x.d<=ymd(days[6]))(allday[x.d]=allday[x.d]||[]).push(x);continue}
+    hrs.forEach(h=>{const k=x.d+'_'+h;if(!map[k])map[k]={x,first:!hrs.includes(h-1)}})}
+  const td=ymd(today());
+  let h='<div></div>'+days.map(d=>`<div class="ttDh${ymd(d)===td?' td':''}"><b>${WD[d.getDay()]}</b>${d.getMonth()+1}/${d.getDate()}</div>`).join('');
+  h+='<div class="ttTh ad">종일</div>'+days.map(d=>`<div class="ttAll">${(allday[ymd(d)]||[]).map(x=>`<a href="#${esc(x.id)}" class="ttChip" style="background:${x.ac}">${esc(x.title)}</a>`).join('')}</div>`).join('');
+  const HRS=[...Array(17)].map((_,i)=>i+7).concat([...Array(7)].map((_,i)=>i));
+  for(const hr of HRS){h+=`<div class="ttTh${hr===0?' mid':''}">${hr!==7?`<span>${hr}</span>`:''}</div>`;
+    for(const d0 of days){const d=hr<7?new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1):d0;const k=ymd(d)+'_'+hr,it=map[k],wk=d.getDay()+'_'+hr;
+      h+=it?`<a href="#${esc(it.x.id)}" class="ttC" style="background:${it.x.ac}">${it.first?esc(it.x.title):''}</a>`:`<button type="button" class="ttC${ttEdit.has(wk)?' bz':''}" data-w="${wk}" aria-label="${WD[d.getDay()]} ${hl(hr)}"></button>`}}
+  $('#ttGrid').innerHTML=h;$('#ttGrid').classList.toggle('edit',ttEditing);$('#ttShare').checked=ttShareEdit;$('#ttShare').disabled=!ttEditing;$('#ttEditBtn').classList.toggle('hidden',ttEditing);$('#ttDone').classList.toggle('hidden',!ttEditing)
+}
+function openTT(){ttW0=weekStart(today());ttEdit=new Set(myBusy);ttShareEdit=myShare;ttEditing=false;ttDirty=true;renderTT();$('#ttModal').classList.remove('hidden');requestAnimationFrame(()=>{const r=$('#ttGrid [data-w$="_8"]');const sh=$('.ttSheet');if(sh)sh.scrollTop=0})}
+const closeTT=()=>{$('#ttModal').classList.add('hidden');$('#ttMsg').textContent='';ttDirty=false;const mine=me&&users[me];if(mine){myBusy=new Set(Array.isArray(mine.busy)?mine.busy:[]);myShare=!!mine.shareBusy}};
+async function saveBusy(){
+  if(!db||!me){$('#ttMsg').textContent='로그인해야 저장돼요.';return}
+  try{const ref=db.doc('users/'+me);const s=await ref.get();const o={...(s.exists&&obj(s.data())||{})};o.busy=[...myBusy].slice(0,200);o.shareBusy=myShare;await ref.set(o);users={...users,[me]:o};ttDirty=false;$('#ttMsg').textContent='저장했어요.';rerender()}
+  catch(e){$('#ttMsg').textContent='저장하지 못했어요.'}
+}
+const queueBusy=()=>{};
+$('#ttBtn').addEventListener('click',openTT);
+$('#ttClose').addEventListener('click',closeTT);
+$('#ttModal').addEventListener('click',e=>{if(e.target.id==='ttModal'){closeTT();return}if(e.target.closest('#ttGrid a')){closeTT();return}});
+function ttSet(b){const w=b.dataset.w;if(ttEdit.has(w)===ttPaint)return;ttPaint?ttEdit.add(w):ttEdit.delete(w);b.classList.toggle('bz',ttPaint);sfx.tick(ttPaint)}
+$('#ttGrid').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-w]');if(!b||!ttEditing)return;e.preventDefault();streak=0;ttPaint=!ttEdit.has(b.dataset.w);ttSet(b)});
+$('#ttGrid').addEventListener('pointermove',e=>{if(ttPaint===null)return;const el=document.elementFromPoint(e.clientX,e.clientY);const b=el&&el.closest&&el.closest('#ttGrid [data-w]');if(b)ttSet(b)});
+window.addEventListener('pointerup',()=>{ttPaint=null});window.addEventListener('pointercancel',()=>{ttPaint=null});
+$('#ttEditBtn').addEventListener('click',()=>{ttEditing=true;ttDirty=true;$('#ttMsg').textContent='';renderTT()});
+$('#ttDone').addEventListener('click',async()=>{myBusy=new Set(ttEdit);myShare=ttShareEdit;$('#ttDone').disabled=true;await saveBusy();$('#ttDone').disabled=false;if($('#ttMsg').textContent==='저장했어요.'){sfx.chime();ttEditing=false;ttDirty=true;renderTT()}});
+$('#ttShare').addEventListener('change',e=>{ttShareEdit=e.target.checked});
+$('#ttPrev').addEventListener('click',()=>{ttW0.setDate(ttW0.getDate()-7);renderTT()});
+$('#ttNext').addEventListener('click',()=>{ttW0.setDate(ttW0.getDate()+7);renderTT()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTT()});
+
 route();
 (async()=>{
   if(!window.claude||!window.claude.use){status('불러오는 중…');return}
@@ -1498,6 +1634,7 @@ route();
     db.collection('hosts').onSnapshot(s=>{gotHosts=true;loaded=true;clearTimeout(timer);const n={};for(const x of s.docs){const v=obj(x.data());if(v&&obj(v.ev))n[x.id]=v.ev}hosted=n;rebuild();rerender()},()=>{clearTimeout(timer);status('행사를 불러오지 못했어요.')});
     db.collection('events').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());if(v)n[x.id]=v}legacy=n;rebuild();rerender();if(!(s.metadata&&s.metadata.fromCache))migrate(s.docs)},()=>{});
     db.collection('grouphosts').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());if(v&&obj(v.gr))n[x.id]=v.gr}groupHosted=n;rebuildGroups();rerender()},()=>{});
+    db.collection('users').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());if(v)n[x.id]=v}users=n;const mine=me&&n[me];if(mine&&!ttDirty){myBusy=new Set(Array.isArray(mine.busy)?mine.busy.filter(k=>typeof k==='string'):[]);myShare=!!mine.shareBusy}rerender()},()=>{});
     db.collection('gmem').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());n[x.id]=v&&obj(v.g)||{}}gm=n;rebuildGroups();rerender()},()=>{});
     db.collection('pollhosts').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());if(v&&obj(v.pl))n[x.id]=v.pl}pollHosted=n;rebuildPolls();rerender()},()=>{});
     db.collection('avail').onSnapshot(s=>{const n={};for(const x of s.docs){const v=obj(x.data());n[x.id]=v&&obj(v.a)||{}}av=n;needNames(Object.keys(n));rerender()},()=>{});
