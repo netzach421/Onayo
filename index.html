@@ -217,7 +217,7 @@ button{cursor:pointer}
 <main id="pv" class="hidden">
 <section class="evHero"><div class="wrap">
 <a href="#dates" class="back" id="pBack">← 날짜 조율</a><button type="button" class="itemGear" id="pGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-<h2 id="pTitle"></h2><p id="pRange" class="pRange"></p><p id="pDescT"></p><p id="pHostT" class="eHost"></p>
+<h2 id="pTitle"></h2><p id="pRange" class="pRange"></p><p id="pDescT"></p><p id="pHostT" class="eHost"></p><div class="gMemRow" id="pMemRow"></div>
 <div class="ownerRow"><button id="pHostBtn" type="button" class="hidden">주최자 메뉴 열기</button><button id="pCodeBtn" type="button">참여 코드 보기</button><span id="pCodeBox" class="gCode hidden"><b id="pCodeT"></b><button type="button" id="pCodeCopy">복사</button><button type="button" id="pCodeClose">닫기</button></span><button id="pShare" type="button" class="iconBtn" aria-label="이 날짜 조율 링크 공유" title="링크 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></button><button id="pFixEdit" type="button" class="hidden">확정 수정</button><button id="pDel" type="button" class="hidden">삭제</button><button id="pLock" type="button" class="hidden">잠그기</button><span class="hint" id="pShareMsg"></span></div>
 </div></section>
 <section class="wrap pBody" id="pBody">
@@ -404,7 +404,7 @@ textarea{resize:vertical}
 <div class="lab">버튼 소리<div class="seg s3" id="sSnd" role="radiogroup" aria-label="버튼 소리"><button type="button" role="radio" data-v="click">딸깍</button><button type="button" role="radio" data-v="tick">맑은 틱</button><button type="button" role="radio" data-v="off">끄기</button></div></div>
 <div class="lab">화면<div class="seg s3" id="sTheme" role="radiogroup" aria-label="화면"><button type="button" role="radio" data-v="auto">자동</button><button type="button" role="radio" data-v="light">밝게</button><button type="button" role="radio" data-v="dark">어둡게</button></div></div>
 <div class="lab">언어<div class="seg" id="sLang" role="radiogroup" aria-label="언어" style="grid-template-columns:repeat(2,minmax(0,1fr));background:var(--soft);margin-top:8px"><button type="button" role="radio" data-v="ko">한국어</button><button type="button" role="radio" data-v="en">English</button></div></div>
-<div class="lab hidden" id="sAcctWrap">계정<div class="acctBox"><span id="sAcct"></span><button type="button" class="btn ghost" id="sLink">구글 계정 연결</button></div><span class="note" id="sAcctMsg" style="font-weight:400"></span></div>
+<div class="lab hidden" id="sAcctWrap">계정<div class="acctBox"><span id="sAcct"></span><button type="button" class="btn ghost" id="sLink">구글 계정 연결</button><button type="button" class="btn ghost" id="sSwitch">다른 계정으로 바꾸기</button></div><span class="note" id="sAcctMsg" style="font-weight:400"></span></div>
 <label>내 기본 이름<input id="sName" maxlength="30" autocomplete="name" placeholder="답장하거나 참여할 때 자동으로 들어가요"></label>
 <details class="pastBox"><summary>지난 행사·날짜 보기 <small id="sPastN"></small></summary><ul id="sPast"></ul></details>
 <button type="button" class="btn ghost wide hidden" id="sLogout">로그아웃</button>
@@ -472,6 +472,7 @@ form select{height:50px;display:block;width:100%;margin-top:6px;padding:12px 14p
 <button type="button" class="btn ghost big" id="gAnon">로그인 없이 계속하기</button>
 <p class="note gateNote">로그인 없이 쓰면 이 폰(브라우저)에만 내 정보가 기억돼요. 나중에 설정에서 구글 계정을 연결할 수 있어요.</p>
 <p class="note" id="gateMsg"></p>
+<button type="button" class="btn ghost big hidden" id="gExt">사파리·크롬으로 열기</button>
 </div></div>
 <style>
 .gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
@@ -479,7 +480,7 @@ form select{height:50px;display:block;width:100%;margin-top:6px;padding:12px 14p
 .gateIn h1{font-size:56px}.gateIn h1 span{color:var(--ac)}
 .gateIn>p:first-of-type{margin:14px 0 26px;color:var(--mute);font-size:17px}
 #gLogin{background:var(--ink);color:var(--bg)}
-#gAnon{width:100%;min-height:52px;margin-top:10px}
+#gAnon,#gExt{width:100%;min-height:52px;margin-top:10px}
 .gateNote{margin-top:14px;font-size:13.5px}
 #gateMsg{margin-top:10px;color:var(--ac)}
 </style>
@@ -509,27 +510,40 @@ const ADMIN_UID="EW6gxIcZSbP4y52NpBJWHejKdW33";
     :c.includes('operation-not-allowed')||c.includes('admin-restricted')?L('Firebase Authentication에서 이 로그인 방법(Google/익명)을 켜야 해요.','Enable this sign-in method in Firebase Authentication.')
     :c.includes('popup-blocked')?L('팝업이 막혔어요. 설정 > Safari > 팝업 차단을 끄고 다시 눌러 주세요.','Popup blocked. Allow popups and try again.')
     :c.includes('network')?L('인터넷 연결을 확인해 주세요.','Check your connection.'):''};
-  const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+  const UA=navigator.userAgent;
+  const inApp=/KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER|DaumApps|everytimeApp|Snapchat|Twitter|; wv\)/i.test(UA);
+  const isKakao=/KAKAOTALK/i.test(UA),isAndroid=/Android/i.test(UA);
+  function openExternal(){const u=location.href;
+    if(isKakao){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return}
+    if(isAndroid){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';return}
+    msg.textContent=L('오른쪽 아래(또는 위) ⋯ 메뉴에서 ‘Safari로 열기’나 ‘다른 브라우저로 열기’를 눌러 주세요.','Use the ⋯ menu and choose “Open in Safari/browser”.')}
+  if(inApp){const b=document.getElementById('gExt');b.classList.remove('hidden');b.onclick=openExternal;
+    setTimeout(()=>{if(!msg.textContent)msg.textContent=L('카톡·인스타 같은 앱 안에서는 구글 로그인이 막혀요. 아래 버튼으로 사파리·크롬에서 열거나, 로그인 없이 계속해 주세요.','Google sign-in is blocked in in-app browsers. Open in Safari/Chrome or continue as a guest.')},0)}
   if(!window.firebase||String(FIREBASE_CONFIG.apiKey).includes('여기')){
     gate.classList.remove('hidden');msg.textContent=L('아직 Firebase 설정이 안 들어갔어요. 안내대로 FIREBASE_CONFIG를 채워 주세요.','Firebase is not set up yet. Fill in FIREBASE_CONFIG.');
     document.getElementById('gLogin').disabled=true;document.getElementById('gAnon').disabled=true;
   }else{
     firebase.initializeApp(FIREBASE_CONFIG);
     auth=firebase.auth();fdb=firebase.firestore();
-    const prov=()=>new firebase.auth.GoogleAuthProvider();
+    const prov=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p};
     auth.getRedirectResult().catch(async e=>{
       if(e.code==='auth/credential-already-in-use'&&e.credential){try{await auth.signInWithCredential(e.credential);location.reload()}catch(x){}}
       else msg.textContent=L('로그인하지 못했어요: ','Could not sign in: ')+(e.code||'');
     });
     document.getElementById('gLogin').onclick=async()=>{
       msg.textContent='';
-      if(inApp){msg.textContent=L('카카오톡·인스타 안에서는 구글 로그인이 막혀요. 오른쪽 위 메뉴에서 ‘다른 브라우저로 열기’를 누르거나, 로그인 없이 계속하기를 눌러 주세요.','Google sign-in is blocked inside in-app browsers. Open in Safari/Chrome, or continue without signing in.');return}
+      if(inApp){openExternal();return}
       try{await auth.signInWithPopup(prov())}catch(e){if(e.code==='auth/operation-not-supported-in-this-environment')auth.signInWithRedirect(prov());else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg.textContent=(why(e)||L('로그인하지 못했어요.','Could not sign in.'))+' ('+(e.code||e.message)+')'}
     };
     document.getElementById('gAnon').onclick=async()=>{msg.textContent='';try{await auth.signInAnonymously()}catch(e){msg.textContent=(why(e)||L('시작하지 못했어요.','Could not start.'))+' ('+(e.code||e.message)+')'}};
     window.onayoLogout=()=>auth.signOut().then(()=>location.reload());
     window.onayoAccount={
-      info:()=>({anon:!!(cu&&cu.isAnonymous),name:(cu&&cu.displayName)||''}),
+      info:()=>({anon:!!(cu&&cu.isAnonymous),name:(cu&&cu.displayName)||'',email:(cu&&cu.email)||''}),
+      switchAcc:async()=>{
+        if(inApp)return L('앱 안에서는 계정을 바꿀 수 없어요. 사파리나 크롬으로 열어 주세요.','Not available in in-app browsers.');
+        try{await auth.signInWithPopup(prov());location.reload();return ''}
+        catch(e){if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return '';if(e.code==='auth/operation-not-supported-in-this-environment'){auth.signInWithRedirect(prov());return ''}return (why(e)||L('바꾸지 못했어요.','Could not switch.'))+' ('+(e.code||'')+')'}
+      },
       link:async()=>{
         if(inApp)return L('카카오톡·인스타 안에서는 구글 연결이 안 돼요. 사파리나 크롬으로 열어 주세요.','Not available in in-app browsers. Open in Safari/Chrome.');
         try{const r=await cu.linkWithPopup(prov());cu=r.user;await fdb.doc('users/'+cu.uid).set({name:cu.displayName||'',at:Date.now()});return ''}
@@ -598,7 +612,7 @@ const I18N={
 '내 이름':'My name','참여하기':'Join','모임 나가기':'Leave group','모임 삭제':'Delete group','새 모임 만들기':'New group','모임 이름':'Group name','소개 (선택)':'Intro (optional)',
 '예정된 모임이 없어요. 다음 모임 날짜를 정해 보세요.':'Nothing planned. Pick the next date.','날짜 정하는 중':'Picking a date','예정된 모임 없음':'Nothing planned','명 멤버':'members','명 참여':'joined',
 '설정':'Settings','버튼 소리':'Button sound','딸깍':'Click','맑은 틱':'Soft tick','끄기':'Off','화면':'Theme','자동':'Auto','밝게':'Light','어둡게':'Dark','언어':'Language',
-'내 기본 이름':'My default name','지난 행사·날짜 보기':'Past events & dates','아직 지난 게 없어요.':'Nothing past yet.','로그아웃':'Sign out','계정':'Account','구글 계정 연결':'Link Google account',
+'내 기본 이름':'My default name','지난 행사·날짜 보기':'Past events & dates','아직 지난 게 없어요.':'Nothing past yet.','로그아웃':'Sign out','계정':'Account','구글 계정 연결':'Link Google account','다른 계정으로 바꾸기':'Switch account','사파리·크롬으로 열기':'Open in Safari/Chrome',
 '로그인 안 함 · 이 폰에만 기억돼요':'Guest · saved on this device only','계정 이름 확인 중…':'Loading account…','계정 이름 없음':'No account name','로그인 안 함':'Guest',
 '불러오는 중…':'Loading…','행사를 찾을 수 없어요':'Event not found','날짜 조율을 찾을 수 없어요':'Poll not found','모임을 찾을 수 없어요':'Group not found',
 '이 행사는 주최자만 참석 명단을 볼 수 있어요.':'Only the host can see the guest list.','아직 답한 사람이 없어요. 첫 번째로 답해 보세요!':'No replies yet. Be the first!',
@@ -739,8 +753,9 @@ $('#sSnd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#sTheme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.v;try{localStorage.setItem('onayo-theme',theme)}catch(e){}applyTheme();setUpdate()});
 function acctUpdate(){const A=window.onayoAccount;$('#sAcctWrap').classList.toggle('hidden',!A);$('#sAcctMsg').textContent='';
   if(!A){$('#sLogout').classList.add('hidden');return}const i=A.info();
-  $('#sAcct').textContent=i.anon?'로그인 안 함 · 이 폰에만 기억돼요':'구글 · '+(i.name||'');$('#sLink').classList.toggle('hidden',!i.anon);$('#sLogout').classList.toggle('hidden',i.anon)}
+  $('#sAcct').textContent=i.anon?'로그인 안 함 · 이 폰에만 기억돼요':'구글 · '+(i.name||'');$('#sLink').classList.toggle('hidden',!i.anon);$('#sSwitch').classList.toggle('hidden',i.anon||!A.switchAcc);$('#sLogout').classList.toggle('hidden',i.anon);if(!i.anon&&i.email)$('#sAcct').textContent='구글 · '+(i.name||'')+' ('+i.email+')'}
 $('#sLink').addEventListener('click',async()=>{const A=window.onayoAccount;if(!A)return;$('#sLink').disabled=true;const r=await A.link();$('#sLink').disabled=false;$('#sAcctMsg').textContent=r||'';acctUpdate();if(!r){names={};rerender()}});
+$('#sSwitch').addEventListener('click',async()=>{const A=window.onayoAccount;if(!A||!A.switchAcc)return;$('#sSwitch').disabled=true;const r=await A.switchAcc();$('#sSwitch').disabled=false;$('#sAcctMsg').textContent=r||''});
 $('#sLang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===lang)return;try{localStorage.setItem('onayo-lang',b.dataset.v)}catch(x){}location.reload()});
 $('#sLogout').addEventListener('click',()=>{window.onayoLogout&&window.onayoLogout()});
 
@@ -1088,7 +1103,12 @@ function renderPoll(){
   $('#pTitle').textContent=P.title||'제목 없음';
   $('#pRange').textContent=rangeText(P);
   $('#pDescT').textContent=P.desc||'';
-  const hn=acct(P.host);$('#pHostT').textContent=hn?'만든 사람 · '+hn:(isPollMine(pcur)?'만든 사람 · 나':'');
+  const hn=acct(P.host);
+  {const g=P.grp&&groups[P.grp];let mem;
+   if(g)mem=membersOf(P.grp).map(([u,m])=>[u,String(m.n||'멤버')]);
+   else{const t0=tally(pcur);mem=t0.who.map(([u,r])=>[u,String(r.n||'이름 없음')]);if(P.host&&!mem.some(([u])=>u===P.host))mem.unshift([P.host,String(hn||(P.host===me?(savedName()||'나'):'주최'))])}
+   $('#pHostT').textContent=`멤버 ${mem.length}명`+(hn?' · 주최 '+hn:(isPollMine(pcur)?' · 주최 나':''));
+   $('#pMemRow').innerHTML=mem.map(([u,n])=>`<span class="gm" title="${esc(acctLabel(u))}"><i>${esc(n.slice(0,1))}</i>${esc(n)}${u===me?' <small>나</small>':''}${u===P.host?'<em>주최</em>':''}</span>`).join('');}
   const pm=isPollMine(pcur);if(pm&&!needPin())unlocked[pcur]=true;const po=!!unlocked[pcur];
   $('#pHostBtn').classList.toggle('hidden',!pm||po);
   $('#pLock').classList.toggle('hidden',!pm||!po||!needPin());
